@@ -1,0 +1,282 @@
+import { motion } from 'framer-motion';
+import {
+  EXPLORE_CARDS,
+  HOME_STATS,
+  MARQUEE_SONGS,
+  ONE_BILLION_CLUB,
+} from '../data/siteData';
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08 },
+  },
+};
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+export default function HomePage({ onNavigate, onPlayTrackById }) {
+  const repeatedMarquee = [...MARQUEE_SONGS, ...MARQUEE_SONGS];
+
+  return (
+    <div className="space-y-20 sm:space-y-24">
+      {/* HERO SECTION */}
+      <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+          {/* Left Hero Copy */}
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="lg:col-span-7"
+          >
+            <motion.div variants={fadeUp}>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-white/80 uppercase">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-gradient-to-r from-[#ff1e8a] to-[#22d3ee]" />
+                Manmeet &amp; Harmeet Singh
+              </span>
+            </motion.div>
+
+            <motion.h1
+              variants={fadeUp}
+              className="mt-6 flex flex-col leading-[0.88] tracking-tight uppercase select-none"
+            >
+              <span className="font-display animate-beats-gradient text-[4.5rem] sm:text-[6.25rem] lg:text-[7.5rem]">
+                BEATS
+              </span>
+              <span className="font-display text-[4.5rem] text-white sm:text-[6.25rem] lg:text-[7.5rem]">
+                BADE
+              </span>
+              <span className="font-display text-[4.5rem] text-white sm:text-[6.25rem] lg:text-[7.5rem]">
+                BADE
+              </span>
+            </motion.h1>
+
+            <motion.p
+              variants={fadeUp}
+              className="mt-6 max-w-lg text-base leading-relaxed text-white/70 sm:text-lg"
+            >
+              Two brothers, one loud legacy. Bollywood&apos;s party anthems,
+              independent hits and a music universe, all from one jodi.
+            </motion.p>
+
+            <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center gap-3.5">
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => onNavigate('music')}
+                className="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-gradient-to-r from-[#ff1e8a] to-[#e11d74] px-6 py-3 text-sm font-bold text-white shadow-[0_0_30px_rgba(255,30,138,0.48)] transition-shadow hover:shadow-[0_0_40px_rgba(255,30,138,0.68)]"
+              >
+                <span>Play the vinyls</span>
+                <svg width="13" height="13" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                  <path d="M2.5 1.8L10 6L2.5 10.2V1.8Z" />
+                </svg>
+              </motion.button>
+
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => onNavigate('brothers')}
+                className="cursor-pointer rounded-full border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white/90 transition hover:border-white/40 hover:bg-white/10"
+              >
+                Meet the brothers
+              </motion.button>
+            </motion.div>
+          </motion.div>
+
+          {/* Right Hero Arch Frame */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92, y: 24 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
+            className="flex justify-center lg:col-span-5 lg:justify-end"
+          >
+            <div className="relative w-full max-w-[360px] sm:max-w-[390px]">
+              {/* Ambient multi-color neon aura */}
+              <div
+                aria-hidden="true"
+                className="absolute -inset-4 rounded-t-full rounded-b-[40px] bg-gradient-to-tr from-[#ff1e8a]/35 via-[#a855f7]/25 to-[#f59e0b]/30 opacity-80 blur-2xl"
+              />
+
+              {/* Subtle floating motion */}
+              <motion.div
+                animate={{ y: [0, -7, 0] }}
+                transition={{ repeat: Infinity, duration: 5.5, ease: 'easeInOut' }}
+                className="relative rounded-t-full rounded-b-[28px] bg-gradient-to-b from-[#ff1e8a] via-[#a855f7] to-[#f97316] p-[2.5px] shadow-[0_20px_60px_rgba(255,30,138,0.28)]"
+              >
+                <div className="overflow-hidden rounded-t-full rounded-b-[26px] bg-[#09080f] p-2">
+                  <div className="relative aspect-[4/4.6] overflow-hidden rounded-t-full rounded-b-[20px]">
+                    <img
+                      src="/meetbros.jpg"
+                      alt="Manmeet and Harmeet Singh - Meet Bros"
+                      className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#09080f]/80 via-[#09080f]/20 to-transparent" />
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* TILTED DIAGONAL MARQUEE */}
+      <section aria-label="Hit tracks marquee" className="overflow-hidden py-7">
+        <div className="marquee-wrapper -mx-4 -rotate-[1.4deg] bg-gradient-to-r from-[#ff1e8a] via-[#d946ef] to-[#7c3aed] py-3.5 shadow-[0_0_45px_rgba(255,30,138,0.3)] sm:-mx-6 lg:-mx-8">
+          <div className="animate-marquee items-center">
+            {repeatedMarquee.map((song, idx) => (
+              <div key={`${song}-${idx}`} className="flex items-center">
+                <span className="font-display px-5 text-xl tracking-wider text-white uppercase sm:text-2xl">
+                  {song}
+                </span>
+                <span className="text-sm text-white/85" aria-hidden="true">
+                  ✦
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* STATS STRIP */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-60px' }}
+          variants={containerVariants}
+          className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5"
+        >
+          {HOME_STATS.map((stat) => (
+            <motion.div
+              key={stat.label}
+              variants={fadeUp}
+              whileHover={{ y: -4 }}
+              className="group rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-5 backdrop-blur-sm transition-all duration-300 hover:border-[#facc15]/75 hover:bg-white/[0.05] hover:shadow-[0_0_26px_rgba(250,204,21,0.18)]"
+            >
+              <div className="font-display text-3xl tracking-wide text-white transition-colors group-hover:text-[#fef08a] sm:text-4xl">
+                {stat.value}
+              </div>
+              <div className="mt-1.5 text-xs font-medium text-white/55 sm:text-sm">
+                {stat.label}
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
+
+      {/* THE 1B CLUB */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.5 }}
+          className="mb-8 flex items-baseline gap-3"
+        >
+          <h2 className="font-display text-4xl tracking-wide text-white uppercase sm:text-5xl">
+            THE
+          </h2>
+          <span className="font-serif-accent text-4xl text-[#ff3b9a] sm:text-5xl">
+            1B club
+          </span>
+        </motion.div>
+
+        <div className="divide-y divide-white/10 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-sm">
+          {ONE_BILLION_CLUB.map((item, index) => (
+            <motion.button
+              key={item.id}
+              type="button"
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+              whileHover={{ x: 6 }}
+              onClick={() => onPlayTrackById(item.trackId)}
+              className="group flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-6 text-left transition-colors duration-200 hover:bg-white/[0.045] sm:px-8 sm:py-7"
+            >
+              <div>
+                <h3 className="font-display text-2xl tracking-wide text-white uppercase transition-colors group-hover:text-[#ff4da6] sm:text-4xl">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-xs font-semibold tracking-[0.18em] text-white/45 uppercase">
+                  {item.meta}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <span
+                  className={`font-display bg-gradient-to-r ${item.gradient} bg-clip-text text-3xl text-transparent sm:text-5xl`}
+                >
+                  {item.views}
+                </span>
+                <span className="hidden text-xs font-semibold text-white/35 transition-opacity group-hover:opacity-100 sm:inline-block sm:opacity-0">
+                  Play ▶
+                </span>
+              </div>
+            </motion.button>
+          ))}
+        </div>
+
+        <div className="mt-4">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-3.5 py-1 text-[11px] font-medium tracking-widest text-white/50 uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
+            YouTube &amp; Streaming Milestones
+          </span>
+        </div>
+      </section>
+
+      {/* EXPLORE KARO */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.5 }}
+          className="mb-8 flex items-baseline gap-3"
+        >
+          <h2 className="font-display text-4xl tracking-wide text-white uppercase sm:text-5xl">
+            EXPLORE
+          </h2>
+          <span className="font-serif-accent text-4xl text-[#ff3b9a] sm:text-5xl">
+            karo
+          </span>
+        </motion.div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {EXPLORE_CARDS.map((card, index) => (
+            <motion.button
+              key={card.id}
+              type="button"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: index * 0.06 }}
+              whileHover={{ y: -5 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => onNavigate(card.id)}
+              className={`group cursor-pointer rounded-2xl border border-white/12 bg-white/[0.025] p-6 text-left backdrop-blur-sm transition-all duration-300 ${card.glow}`}
+            >
+              <h3
+                className={`font-display text-2xl tracking-wide text-white uppercase transition-colors ${card.accent}`}
+              >
+                {card.title}
+              </h3>
+              <p className="mt-1.5 text-sm text-white/55">{card.subtitle}</p>
+            </motion.button>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

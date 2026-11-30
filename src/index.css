@@ -1,1 +1,131 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-serif-accent: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #06050a;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #06050a;
+  }
+}
+
+/* Custom typography helpers */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.015em;
+}
+
+.font-serif-accent {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+}
+
+/* Animated multi-hue gradient text for Hero "BEATS" */
+@keyframes beats-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-beats-gradient {
+  background: linear-gradient(
+    90deg,
+    #facc15 0%,
+    #4ade80 22%,
+    #22d3ee 45%,
+    #a855f7 68%,
+    #ff1e8a 86%,
+    #facc15 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: beats-gradient-shift 7s ease-in-out infinite;
+}
+
+/* Marquee continuous scroll */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Realistic pressed vinyl disc surface */
+.vinyl-surface {
+  background:
+    conic-gradient(
+      from 35deg,
+      rgba(255, 255, 255, 0.08) 0deg,
+      transparent 35deg,
+      rgba(255, 255, 255, 0.02) 95deg,
+      rgba(255, 255, 255, 0.11) 150deg,
+      transparent 195deg,
+      rgba(255, 255, 255, 0.03) 260deg,
+      rgba(255, 255, 255, 0.09) 320deg,
+      transparent 360deg
+    ),
+    repeating-radial-gradient(
+      circle at center,
+      #0c0b12 0px,
+      #0c0b12 2.5px,
+      #171622 3.2px,
+      #09080e 4.2px
+    );
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 0 24px rgba(0, 0, 0, 0.9),
+    0 18px 36px -12px rgba(0, 0, 0, 0.85);
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06050a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 30, 138, 0.45);
+}
