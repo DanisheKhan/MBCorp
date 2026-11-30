@@ -16,7 +16,7 @@ export function loadYouTubeIframeAPI() {
     return apiPromise;
   }
 
-  apiPromise = new Promise((resolve) => {
+  apiPromise = new Promise((resolve, reject) => {
     const previousReady = window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady = () => {
       if (typeof previousReady === 'function') {
@@ -32,6 +32,10 @@ export function loadYouTubeIframeAPI() {
       const tag = document.createElement('script');
       tag.src = 'https://www.youtube.com/iframe_api';
       tag.async = true;
+      tag.onerror = () => {
+        apiPromise = null;
+        reject(new Error('Failed to load YouTube IFrame API'));
+      };
       document.head.appendChild(tag);
     }
   });

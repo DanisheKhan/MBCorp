@@ -59,7 +59,7 @@ export default function UniversePage({ onNavigate }) {
           className="mx-auto h-8 w-[2px] bg-gradient-to-b from-[#ff1e8a] to-[#a855f7]"
         />
         {/* Horizontal gradient rail spanning across 5 column centers */}
-        <div className="relative mx-auto w-[calc(80%+13px)]">
+        <div className="relative mx-auto w-[calc(80%+10px)]">
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
@@ -84,7 +84,7 @@ export default function UniversePage({ onNavigate }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.35 + idx * 0.08 }}
-            className="flex flex-col items-center"
+            className="flex h-full flex-col items-center"
           >
             {/* Desktop vertical branch stem */}
             <div
@@ -105,7 +105,7 @@ export default function UniversePage({ onNavigate }) {
               index={idx}
               delay={0.05 * idx}
               accentColor={venture.accentColor}
-              className="h-full w-full"
+              className="w-full flex-1"
               cardClassName="p-5 text-center"
             >
               {({ isHovered }) => (

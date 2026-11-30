@@ -102,6 +102,7 @@ export function OrbitingCircles({
   radius = 110,
   duration = 26,
   reverse = false,
+  angleOffset = 0,
   className,
 }) {
   const orbitRef = useRef(null);
@@ -125,7 +126,7 @@ export function OrbitingCircles({
         style={{ '--orbit-duration': `${duration}s`, animationPlayState: playState }}
       >
         {items.map((item, idx) => {
-          const angle = (idx / items.length) * 360;
+          const angle = angleOffset + (idx / items.length) * 360;
           return (
             <div
               key={item.label}

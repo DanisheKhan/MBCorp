@@ -81,15 +81,15 @@ export default function HomeSonicBento({
             <div className="relative flex h-[280px] w-[280px] scale-[0.76] items-center justify-center sm:scale-100">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute h-40 w-40 rounded-full bg-gradient-to-tr from-[#ff1e8a]/25 via-[#a855f7]/20 to-[#22d3ee]/20 blur-2xl"
+                className="pointer-events-none absolute h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(255,30,138,0.22)_0%,rgba(168,85,247,0.14)_45%,transparent_72%)]"
               />
 
-              <OrbitingCircles items={SONIC_ORBIT_OUTER} radius={112} duration={26} />
+              <OrbitingCircles items={SONIC_ORBIT_OUTER} radius={116} duration={28} />
               <OrbitingCircles
                 items={SONIC_ORBIT_INNER}
                 radius={70}
-                duration={18}
-                reverse
+                duration={28}
+                angleOffset={45}
               />
 
               {/* Central Spinning Vinyl Hub */}
@@ -270,7 +270,7 @@ export default function HomeSonicBento({
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
             <Dock className="max-w-full overflow-x-auto sm:overflow-visible">
               {(mouseX) =>
                 CRATE_DOCK_ITEMS.map((item) => (
@@ -296,7 +296,7 @@ export default function HomeSonicBento({
               type="button"
               whileHover={{ x: 4 }}
               onClick={() => onOpenCrateCategory('Top Hits')}
-              className="cursor-pointer text-xs font-bold tracking-widest text-white/75 uppercase transition hover:text-[#ff4da6]"
+              className="shrink-0 whitespace-nowrap cursor-pointer text-xs font-bold tracking-widest text-white/75 uppercase transition hover:text-[#ff4da6]"
             >
               Browse All 25 Vinyls &rarr;
             </motion.button>

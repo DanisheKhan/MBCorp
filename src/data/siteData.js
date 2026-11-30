@@ -177,8 +177,8 @@ export const CRATE_TRACKS = {
       letter: 'C',
       color: '#facc15',
       glow: 'rgba(250, 204, 21, 0.55)',
-      youtubeId: 'muJqqFFKpdc',
-      youtubeUrl: youtubeWatchUrl('muJqqFFKpdc'),
+      youtubeId: 'f6vY6tYvKGA',
+      youtubeUrl: youtubeWatchUrl('f6vY6tYvKGA'),
     },
     {
       id: 'main-tera-boyfriend',
@@ -568,6 +568,7 @@ export const SONIC_ORBIT_INNER = [
   { label: 'Sufi Hook', color: '#bef264' },
   { label: 'Brass Riff', color: '#fb923c' },
   { label: 'Live DJ', color: '#38bdf8' },
+  { label: 'Vocal Chop', color: '#f472b6' },
 ];
 
 export const LIVE_SETLIST_CUES = [

@@ -11,6 +11,7 @@ import HomeErasSpotlight from '../components/HomeErasSpotlight';
 import { HoverEffectCard, HoverEffectGrid } from '../components/ui/aceternity-cards';
 import { BorderBeam, MiniEqualizer, NumberTicker } from '../components/ui/magic-ui';
 import { SectionHeader } from '../components/ui/layout-primitives';
+import { ShinyText } from '../components/ui/react-bits';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -27,6 +28,15 @@ const fadeUp = {
     y: 0,
     transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
   },
+};
+
+const MARQUEE_TRACK_IDS = {
+  'CHITTIYAAN KALAIYAAN': 'chittiyaan-kalaiyaan',
+  'CHAM CHAM': 'cham-cham',
+  'MAIN TERA BOYFRIEND': 'main-tera-boyfriend',
+  'BABY DOLL': 'baby-doll',
+  HANGOVER: 'hangover',
+  'DIL GALTI KAR BAITHA HAI': 'dil-galti-kar-baitha-hai',
 };
 
 export default function HomePage({
@@ -47,11 +57,28 @@ export default function HomePage({
     ...MARQUEE_SONGS,
   ];
 
+  const isHeroTrackPlaying = activeTrack?.id === 'chittiyaan-kalaiyaan';
+
   return (
     <div className="pb-16 sm:pb-20">
       {/* HERO SECTION */}
-      <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-20 lg:px-8 lg:pt-24">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+      <section className="relative mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-10 lg:px-8 lg:pt-10">
+        {/* Subtle Stage Grid Backdrop (Pure CSS, Zero Blur Cost) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -top-4 bottom-0 -z-10 overflow-hidden opacity-45"
+          style={{
+            maskImage:
+              'radial-gradient(ellipse 75% 70% at 50% 45%, black 35%, transparent 100%)',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 75% 70% at 50% 45%, black 35%, transparent 100%)',
+            backgroundImage:
+              'linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+          }}
+        />
+
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Hero Copy */}
           <motion.div
             variants={containerVariants}
@@ -59,43 +86,46 @@ export default function HomePage({
             animate="visible"
             className="lg:col-span-7"
           >
-            <motion.div variants={fadeUp}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-white/80 uppercase">
+            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0b0915]/85 px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-white/85 uppercase">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-gradient-to-r from-[#ff1e8a] to-[#22d3ee]" />
                 Manmeet &amp; Harmeet Singh
+              </span>
+              <span className="rounded-full border border-[#ff1e8a]/30 bg-[#ff1e8a]/10 px-3 py-1 text-[10px] font-bold tracking-[0.18em] uppercase">
+                <ShinyText>MB Corp · Est. 2010</ShinyText>
               </span>
             </motion.div>
 
             <motion.h1
               variants={fadeUp}
-              className="mt-6 flex flex-col leading-[0.88] tracking-tight uppercase select-none"
+              className="mt-4 flex flex-col leading-[0.87] tracking-tight uppercase select-none sm:mt-5"
             >
-              <span className="font-display animate-beats-gradient text-[4.5rem] sm:text-[6.25rem] lg:text-[7.5rem]">
+              <span className="font-display animate-beats-gradient text-[4.25rem] drop-shadow-[0_12px_32px_rgba(255,30,138,0.22)] sm:text-[5.75rem] lg:text-[6.5rem] xl:text-[7.25rem]">
                 BEATS
               </span>
-              <span className="font-display text-[4.5rem] text-white sm:text-[6.25rem] lg:text-[7.5rem]">
+              <span className="font-display text-[4.25rem] text-white sm:text-[5.75rem] lg:text-[6.5rem] xl:text-[7.25rem]">
                 BADE
               </span>
-              <span className="font-display text-[4.5rem] text-white sm:text-[6.25rem] lg:text-[7.5rem]">
+              <span className="font-display text-[4.25rem] text-white sm:text-[5.75rem] lg:text-[6.5rem] xl:text-[7.25rem]">
                 BADE
               </span>
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
-              className="mt-6 max-w-lg text-base leading-relaxed text-white/70 sm:text-lg"
+              className="mt-4 max-w-lg text-base leading-relaxed text-white/70 sm:mt-5 sm:text-lg"
             >
               Two brothers, one loud legacy. Bollywood&apos;s party anthems,
               independent hits and a music universe, all from one jodi.
             </motion.p>
 
-            <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center gap-3.5">
+            <motion.div variants={fadeUp} className="mt-6 flex flex-wrap items-center gap-3.5">
               <motion.button
                 type="button"
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => onNavigate('music')}
-                className="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-gradient-to-r from-[#ff1e8a] to-[#e11d74] px-6 py-3 text-sm font-bold text-white shadow-[0_0_30px_rgba(255,30,138,0.48)] transition-shadow hover:shadow-[0_0_40px_rgba(255,30,138,0.68)]"
+                className="inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-white/20 bg-gradient-to-r from-[#ff1e8a] via-[#d946ef] to-[#7c3aed] px-6 py-3 text-sm font-extrabold tracking-wide text-white shadow-[0_0_30px_rgba(255,30,138,0.42),inset_0_1px_0_rgba(255,255,255,0.25)] transition-shadow hover:shadow-[0_0_40px_rgba(255,30,138,0.65)]"
               >
                 <span>Play the vinyls</span>
                 <svg width="13" height="13" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
@@ -108,10 +138,29 @@ export default function HomePage({
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => onNavigate('brothers')}
-                className="cursor-pointer rounded-full border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white/90 transition hover:border-white/40 hover:bg-white/10"
+                className="cursor-pointer rounded-full border border-white/15 bg-[#0b0915]/85 px-6 py-3 text-sm font-semibold text-white/90 transition hover:border-white/35 hover:bg-white/10"
               >
                 Meet the brothers
               </motion.button>
+            </motion.div>
+
+            {/* Quick Milestone Strip */}
+            <motion.div
+              variants={fadeUp}
+              className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-4 text-xs font-semibold text-white/60"
+            >
+              <span className="inline-flex items-center gap-2 text-white/80">
+                <MiniEqualizer active color="#ff1e8a" />
+                <span>Bollywood &amp; Indie Sound</span>
+              </span>
+              <span className="text-white/25" aria-hidden="true">
+                &middot;
+              </span>
+              <span>60+ Film Albums</span>
+              <span className="text-white/25" aria-hidden="true">
+                &middot;
+              </span>
+              <span>1B+ Club Anthems</span>
             </motion.div>
           </motion.div>
 
@@ -120,31 +169,64 @@ export default function HomePage({
             initial={{ opacity: 0, scale: 0.92, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
-            className="flex justify-center lg:col-span-5 lg:justify-end"
+            className="flex justify-center pt-3 lg:col-span-5 lg:justify-end lg:pt-0"
           >
-            <div className="relative w-full max-w-[360px] sm:max-w-[390px]">
-              {/* Ambient multi-color neon aura (pre-blended radial gradient) */}
+            <div className="relative w-full max-w-[340px] sm:max-w-[380px]">
+              {/* Ambient multi-color neon aura (pre-blended radial gradient, no hard clip edge) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-8 rounded-t-full rounded-b-[48px] opacity-85"
+                className="pointer-events-none absolute -inset-12 opacity-90"
                 style={{
                   background:
-                    'radial-gradient(circle at 50% 45%, rgba(255,30,138,0.28) 0%, rgba(168,85,247,0.18) 42%, rgba(245,158,11,0.14) 65%, transparent 76%)',
+                    'radial-gradient(circle at 50% 48%, rgba(255,30,138,0.24) 0%, rgba(168,85,247,0.18) 38%, rgba(34,211,238,0.10) 58%, transparent 74%)',
                 }}
               />
 
-              {/* Subtle floating motion (GPU-composited CSS) */}
-              <div className="animate-float-slow relative rounded-t-full rounded-b-[28px] bg-gradient-to-b from-[#ff1e8a] via-[#a855f7] to-[#f97316] p-[2.5px] shadow-[0_20px_60px_rgba(255,30,138,0.28)]">
-                <div className="overflow-hidden rounded-t-full rounded-b-[26px] bg-[#09080f] p-2">
-                  <div className="relative aspect-[4/4.6] overflow-hidden rounded-t-full rounded-b-[20px]">
+              {/* Subtle floating motion wrapping apex badge + arch card together */}
+              <div className="animate-float-slow relative z-10">
+                {/* Centered Apex Streams Badge */}
+                <div className="pointer-events-none absolute -top-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-[#0b0915]/95 px-4 py-1.5 shadow-[0_12px_30px_rgba(0,0,0,0.65)]">
+                  <span className="h-2 w-2 rounded-full bg-[#4ade80] shadow-[0_0_10px_#4ade80]" />
+                  <span className="font-display text-xs tracking-wide text-white sm:text-sm">
+                    2.8B+ VIEWS
+                  </span>
+                  <span className="text-[10px] font-semibold tracking-widest text-white/50 uppercase">
+                    &middot; Global Streams
+                  </span>
+                </div>
+
+                <div className="relative rounded-t-full rounded-b-[32px] bg-gradient-to-b from-[#ff1e8a] via-[#a855f7] to-[#f97316] p-[2.5px] shadow-[0_20px_60px_rgba(255,30,138,0.28)]">
+                <div className="overflow-hidden rounded-t-full rounded-b-[30px] bg-[#09080f] p-2">
+                  <div className="relative aspect-[4/4.5] overflow-hidden rounded-t-full rounded-b-[24px]">
                     <img
                       src="/meetbros.jpg"
                       alt="Manmeet and Harmeet Singh - Meet Bros"
                       className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-105"
                     />
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#09080f]/80 via-[#09080f]/20 to-transparent" />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#09080f] via-[#09080f]/45 to-transparent" />
+
+                    {/* Hero Quick-Drop Anthem Pill */}
+                    <button
+                      type="button"
+                      onClick={() => onPlayInBar('chittiyaan-kalaiyaan')}
+                      className="group absolute inset-x-3 bottom-3 flex cursor-pointer items-center justify-between gap-2.5 rounded-2xl border border-white/15 bg-[#0b0915]/90 px-3.5 py-2.5 text-left shadow-[0_10px_28px_rgba(0,0,0,0.7)] transition hover:border-[#ff1e8a]/60 hover:bg-[#120e22]"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5 text-[9px] font-extrabold tracking-[0.18em] text-[#ff85c0] uppercase">
+                          <MiniEqualizer active={isHeroTrackPlaying} color="#ff1e8a" />
+                          <span>{isHeroTrackPlaying ? 'Now Playing' : 'Instant Preview'}</span>
+                        </div>
+                        <div className="font-display truncate text-base tracking-wide text-white uppercase">
+                          Chittiyaan Kalaiyaan
+                        </div>
+                      </div>
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#ff1e8a] to-[#a855f7] text-xs text-white shadow-[0_0_16px_rgba(255,30,138,0.45)] transition-transform group-hover:scale-105">
+                        {isHeroTrackPlaying ? '❚❚' : '▶'}
+                      </span>
+                    </button>
                   </div>
                 </div>
+              </div>
               </div>
             </div>
           </motion.div>
@@ -154,7 +236,7 @@ export default function HomePage({
       {/* CRISSCROSSING DIAGONAL MARQUEES */}
       <section
         aria-label="Hit tracks marquee"
-        className="relative mt-[63px] h-32 w-full overflow-hidden sm:mt-[79px] sm:h-36"
+        className="relative mt-10 h-32 w-full overflow-hidden sm:mt-12 sm:h-36"
       >
         {/* Back Strip (+2.5deg, scrolling reverse) */}
         <div
@@ -178,16 +260,23 @@ export default function HomePage({
         {/* Front Strip (-2.5deg, primary hot-pink-to-purple ribbon) */}
         <div className="marquee-wrapper absolute top-1/2 left-1/2 z-10 w-[112vw] -translate-x-1/2 -translate-y-1/2 -rotate-[2.5deg] border-y border-white/25 bg-gradient-to-r from-[#ff1e8a] via-[#d946ef] to-[#7c3aed] py-2.5 shadow-[0_12px_45px_rgba(0,0,0,0.65),0_0_42px_rgba(255,30,138,0.38)] sm:py-3">
           <div className="animate-marquee items-center">
-            {repeatedMarquee.map((song, idx) => (
-              <div key={`${song}-${idx}`} className="flex items-center">
-                <span className="font-display px-5 text-lg tracking-wider text-white uppercase sm:text-2xl">
-                  {song}
-                </span>
-                <span className="text-sm text-white/90" aria-hidden="true">
-                  ✦
-                </span>
-              </div>
-            ))}
+            {repeatedMarquee.map((song, idx) => {
+              const trackId = MARQUEE_TRACK_IDS[song];
+              return (
+                <div key={`${song}-${idx}`} className="flex items-center">
+                  <button
+                    type="button"
+                    onClick={() => trackId && onPlayInBar(trackId)}
+                    className="font-display cursor-pointer px-5 text-lg tracking-wider text-white uppercase transition-opacity hover:opacity-80 sm:text-2xl"
+                  >
+                    {song}
+                  </button>
+                  <span className="text-sm text-white/90" aria-hidden="true">
+                    ✦
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

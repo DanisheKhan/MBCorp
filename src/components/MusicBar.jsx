@@ -14,6 +14,8 @@ export default function MusicBar({
 }) {
   const playerHostRef = useRef(null);
   const playerRef = useRef(null);
+  const initializingRef = useRef(false);
+  const disposedRef = useRef(false);
   const readyRef = useRef(false);
   const pendingIdRef = useRef(null);
   const activeVideoIdRef = useRef(null);
@@ -36,84 +38,21 @@ export default function MusicBar({
     volumeRef.current = volume;
   }, [volume]);
 
-  // Eagerly initialize the hidden YouTube IFrame audio player once
+  // Clean up hidden player strictly on unmount
   useEffect(() => {
-    let disposed = false;
-
-    loadYouTubeIframeAPI().then((YT) => {
-      if (disposed || !playerHostRef.current || playerRef.current) return;
-
-      playerRef.current = new YT.Player(playerHostRef.current, {
-        height: '1',
-        width: '1',
-        playerVars: {
-          autoplay: 1,
-          controls: 0,
-          disablekb: 1,
-          fs: 0,
-          modestbranding: 1,
-          rel: 0,
-          playsinline: 1,
-          origin: window.location.origin,
-        },
-        events: {
-          onReady: (event) => {
-            if (disposed) return;
-            readyRef.current = true;
-            event.target.unMute();
-            event.target.setVolume(volumeRef.current);
-
-            if (pendingIdRef.current) {
-              const vid = pendingIdRef.current;
-              pendingIdRef.current = null;
-              event.target.loadVideoById(vid);
-              event.target.playVideo();
-            }
-          },
-          onStateChange: (event) => {
-            if (disposed) return;
-            const YTState = window.YT?.PlayerState;
-            if (!YTState) return;
-
-            if (event.data === YTState.UNSTARTED) {
-              setStatus('loading');
-              setCurrentTime(0);
-              setDuration(0);
-            } else if (event.data === YTState.PLAYING) {
-              setStatus('playing');
-              onPlayingChangeRef.current?.(true);
-              const total = event.target.getDuration?.() ?? 0;
-              if (total > 0) setDuration(total);
-            } else if (event.data === YTState.BUFFERING) {
-              setStatus('loading');
-            } else if (event.data === YTState.PAUSED) {
-              setStatus('paused');
-              onPlayingChangeRef.current?.(false);
-            } else if (event.data === YTState.ENDED) {
-              onPlayingChangeRef.current?.(false);
-              onNextRef.current?.();
-            }
-          },
-          onError: () => {
-            if (disposed) return;
-            setStatus('error');
-            onPlayingChangeRef.current?.(false);
-          },
-        },
-      });
-    });
-
+    disposedRef.current = false;
     return () => {
-      disposed = true;
+      disposedRef.current = true;
       if (playerRef.current?.destroy) {
         playerRef.current.destroy();
         playerRef.current = null;
       }
+      initializingRef.current = false;
       readyRef.current = false;
     };
   }, []);
 
-  // Load new track whenever track.youtubeId changes, or stop when closed
+  // Lazily initialize privacy-enhanced YouTube audio player on first track click & handle track switches
   useEffect(() => {
     const videoId = track?.youtubeId ?? null;
     if (activeVideoIdRef.current === videoId) return;
@@ -132,9 +71,86 @@ export default function MusicBar({
     if (readyRef.current && player?.loadVideoById) {
       player.loadVideoById(videoId);
       player.playVideo();
-    } else {
-      pendingIdRef.current = videoId;
+      return;
     }
+
+    pendingIdRef.current = videoId;
+
+    if (initializingRef.current || playerRef.current) return;
+    initializingRef.current = true;
+
+    loadYouTubeIframeAPI()
+      .then((YT) => {
+        if (disposedRef.current || !playerHostRef.current || playerRef.current) return;
+
+        const initialVideoId = pendingIdRef.current ?? videoId;
+        pendingIdRef.current = null;
+
+        playerRef.current = new YT.Player(playerHostRef.current, {
+          height: '1',
+          width: '1',
+          host: 'https://www.youtube-nocookie.com',
+          videoId: initialVideoId,
+          playerVars: {
+            autoplay: 1,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            rel: 0,
+            playsinline: 1,
+          },
+          events: {
+            onReady: (event) => {
+              if (disposedRef.current) return;
+              readyRef.current = true;
+              event.target.unMute();
+              event.target.setVolume(volumeRef.current);
+
+              if (pendingIdRef.current && pendingIdRef.current !== initialVideoId) {
+                const nextVid = pendingIdRef.current;
+                pendingIdRef.current = null;
+                event.target.loadVideoById(nextVid);
+              }
+              event.target.playVideo();
+            },
+            onStateChange: (event) => {
+              if (disposedRef.current) return;
+              const YTState = window.YT?.PlayerState;
+              if (!YTState) return;
+
+              if (event.data === YTState.UNSTARTED) {
+                setStatus('loading');
+                setCurrentTime(0);
+                setDuration(0);
+              } else if (event.data === YTState.PLAYING) {
+                setStatus('playing');
+                onPlayingChangeRef.current?.(true);
+                const total = event.target.getDuration?.() ?? 0;
+                if (total > 0) setDuration(total);
+              } else if (event.data === YTState.BUFFERING) {
+                setStatus('loading');
+              } else if (event.data === YTState.PAUSED) {
+                setStatus('paused');
+                onPlayingChangeRef.current?.(false);
+              } else if (event.data === YTState.ENDED) {
+                onPlayingChangeRef.current?.(false);
+                onNextRef.current?.();
+              }
+            },
+            onError: () => {
+              if (disposedRef.current) return;
+              setStatus('error');
+              onPlayingChangeRef.current?.(false);
+            },
+          },
+        });
+      })
+      .catch(() => {
+        if (disposedRef.current) return;
+        initializingRef.current = false;
+        setStatus('error');
+        onPlayingChangeRef.current?.(false);
+      });
   }, [track]);
 
   // Support external Play/Pause toggle (e.g., tapping active vinyl in The Crate)

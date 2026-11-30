@@ -89,7 +89,7 @@ export const NavItems = ({ items, className, onItemClick, activeLink }) => {
             }}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-colors duration-200",
+              "relative flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 transition-colors duration-200",
               isActive ? "text-white" : "text-white/65 hover:text-white",
             )}
             key={`link-${idx}`}
