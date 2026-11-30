@@ -1,6 +1,16 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
-import { BROTHERS_PROFILES, LEGACY_CARDS } from '../data/siteData';
+import {
+  BEHIND_SCENES_RITUALS,
+  BROTHERS_PROFILES,
+  LEGACY_CARDS,
+  STUDIO_ROLES_SPLIT,
+} from '../data/siteData';
 import { Timeline } from '../components/ui/timeline';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const SAFARNAMA_TIMELINE_DATA = [
   {
@@ -114,8 +124,50 @@ const SAFARNAMA_TIMELINE_DATA = [
 ];
 
 export default function BrothersPage() {
+  const pageRef = useRef(null);
+
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return;
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray('.role-meter-fill').forEach((bar) => {
+        const w = bar.getAttribute('data-width') || '90%';
+        gsap.fromTo(
+          bar,
+          { width: '0%' },
+          {
+            width: w,
+            duration: 1.1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: bar,
+              start: 'top 90%',
+              once: true,
+            },
+          },
+        );
+      });
+
+      gsap.from('.ritual-card', {
+        y: 32,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.rituals-grid',
+          start: 'top 84%',
+          once: true,
+        },
+      });
+    }, pageRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="mx-auto max-w-6xl space-y-20 px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+    <div ref={pageRef} className="mx-auto max-w-6xl space-y-20 px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8">
       {/* Header */}
       <motion.section
         initial={{ opacity: 0, y: 20 }}
@@ -225,6 +277,95 @@ export default function BrothersPage() {
           }
           subheading="From their 2010 Bollywood debut to 60+ films, billion-view anthems, and the MB Corp universe."
         />
+      </section>
+
+      {/* CREATIVE ROLES SPLIT */}
+      <section>
+        <div className="mb-8 flex items-baseline gap-3">
+          <h2 className="font-display text-4xl tracking-wide text-white uppercase sm:text-5xl">
+            CREATIVE
+          </h2>
+          <span className="font-serif-accent text-4xl text-[#ff3b9a] sm:text-5xl">
+            roles
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {STUDIO_ROLES_SPLIT.map((roleCard) => (
+            <motion.div
+              key={roleCard.id}
+              whileHover={{ y: -4 }}
+              className="rounded-3xl border border-white/12 bg-white/[0.025] p-6 backdrop-blur-sm transition-colors hover:border-white/25 sm:p-7"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-2xl tracking-wide text-white uppercase sm:text-3xl">
+                  {roleCard.name}
+                </h3>
+                <span
+                  className="rounded-full border px-3 py-0.5 text-[10px] font-bold tracking-widest uppercase"
+                  style={{
+                    borderColor: `${roleCard.accent}55`,
+                    color: roleCard.accent,
+                    backgroundColor: `${roleCard.accent}18`,
+                  }}
+                >
+                  {roleCard.focus}
+                </span>
+              </div>
+
+              <div className="mt-6 space-y-4">
+                {roleCard.metrics.map((m) => (
+                  <div key={m.label}>
+                    <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-white/75">
+                      <span>{m.label}</span>
+                      <span>{m.value}%</span>
+                    </div>
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                      <div
+                        data-width={`${m.value}%`}
+                        className="role-meter-fill h-full rounded-full"
+                        style={{
+                          background: `linear-gradient(90deg, ${roleCard.accent}, #22d3ee)`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* BEHIND THE SCENES */}
+      <section>
+        <div className="mb-8 flex items-baseline gap-3">
+          <h2 className="font-display text-4xl tracking-wide text-white uppercase sm:text-5xl">
+            BEHIND THE
+          </h2>
+          <span className="font-serif-accent text-4xl text-[#ff3b9a] sm:text-5xl">
+            scenes
+          </span>
+        </div>
+
+        <div className="rituals-grid grid grid-cols-1 gap-5 md:grid-cols-3">
+          {BEHIND_SCENES_RITUALS.map((ritual) => (
+            <div
+              key={ritual.number}
+              className="ritual-card group rounded-2xl border border-white/12 bg-white/[0.025] p-6 backdrop-blur-sm transition-colors hover:border-[#ff1e8a]/45"
+            >
+              <span className="font-display text-4xl text-[#ff3b9a]/50 transition-colors group-hover:text-[#ff3b9a]">
+                {ritual.number}
+              </span>
+              <h3 className="font-display mt-3 text-xl tracking-wide text-white uppercase">
+                {ritual.title}
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-white/60">
+                {ritual.detail}
+              </p>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );
