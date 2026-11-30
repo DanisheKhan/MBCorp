@@ -13,12 +13,13 @@ import {
 } from './components/ui/resizable-navbar';
 import Footer from './components/Footer';
 import MusicBar from './components/MusicBar';
+import { MiniEqualizer } from './components/ui/magic-ui';
 import HomePage from './pages/HomePage';
 import BrothersPage from './pages/BrothersPage';
 import MusicPage from './pages/MusicPage';
 import AwardsPage from './pages/AwardsPage';
 import UniversePage from './pages/UniversePage';
-import { CRATE_TRACKS, NAV_ITEMS } from './data/siteData';
+import { ALL_CRATE_TRACKS, CRATE_TRACKS, NAV_ITEMS } from './data/siteData';
 
 const VALID_PAGES = new Set(NAV_ITEMS.map((item) => item.id));
 
@@ -43,6 +44,8 @@ function findTrackById(trackId) {
 export default function App() {
   const [activePage, setActivePage] = useState(getInitialPage);
   const [activeTrack, setActiveTrack] = useState(null);
+  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+  const [toggleSignal, setToggleSignal] = useState(0);
   const [selectedCrateCategory, setSelectedCrateCategory] = useState('Top Hits');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -69,7 +72,7 @@ export default function App() {
 
   const handlePlayTrackById = (trackId) => {
     const found = findTrackById(trackId);
-    if (found) {
+    if (found && activeTrack?.id !== found.id) {
       setActiveTrack(found);
     }
     handleNavigate('music');
@@ -77,9 +80,31 @@ export default function App() {
 
   const handlePlayInBar = (trackId) => {
     const found = findTrackById(trackId);
-    if (found) {
+    if (!found) return;
+    if (activeTrack?.id === found.id) {
+      setToggleSignal((n) => n + 1);
+    } else {
       setActiveTrack(found);
     }
+  };
+
+  const handleSelectOrToggleTrack = (track) => {
+    if (!track) return;
+    if (activeTrack?.id === track.id) {
+      setToggleSignal((n) => n + 1);
+    } else {
+      setActiveTrack(track);
+    }
+  };
+
+  const handleStepTrack = (delta) => {
+    if (!ALL_CRATE_TRACKS.length) return;
+    const currentIdx = ALL_CRATE_TRACKS.findIndex((t) => t.id === activeTrack?.id);
+    const nextIdx =
+      currentIdx === -1
+        ? 0
+        : (currentIdx + delta + ALL_CRATE_TRACKS.length) % ALL_CRATE_TRACKS.length;
+    setActiveTrack(ALL_CRATE_TRACKS[nextIdx]);
   };
 
   const handleOpenCrateCategory = (category) => {
@@ -92,11 +117,26 @@ export default function App() {
   const funkyBrand = (
     <a
       href="#home"
-      onClick={() => handleNavigate('home')}
-      className="group relative z-20 flex items-center gap-2 rounded-full px-2.5 py-1 text-sm font-normal text-white transition-colors hover:bg-white/[0.06]"
+      onClick={(e) => {
+        e.preventDefault();
+        handleNavigate('home');
+      }}
+      className="group relative z-20 flex items-center justify-self-start gap-2.5 rounded-full py-0.5 pr-3 pl-1 text-white transition-colors hover:bg-white/[0.05]"
     >
+      <motion.span
+        animate={isAudioPlaying ? { rotate: 360 } : { rotate: 0 }}
+        transition={
+          isAudioPlaying
+            ? { repeat: Infinity, duration: 4, ease: 'linear' }
+            : { duration: 0.3 }
+        }
+        className="vinyl-surface relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 transition-transform duration-300 group-hover:scale-105"
+      >
+        <span className="h-3 w-3 rounded-full bg-gradient-to-br from-[#ff1e8a] to-[#a855f7]" />
+        <span className="absolute h-1 w-1 rounded-full bg-[#06050a]" />
+      </motion.span>
       <span className="font-display text-lg tracking-wider text-white">
-        MEET <span className="text-[#ff4da6]">BROS</span>
+        MEET <span className="text-[#ff1e8a]">BROS</span>
       </span>
     </a>
   );
@@ -115,35 +155,56 @@ export default function App() {
             <div className="absolute -bottom-44 left-1/3 h-[500px] w-[500px] rounded-full bg-[#22d3ee]/10 blur-[150px]" />
           </div>
 
-          <Navbar className="top-3">
-            {/* Desktop / Mac Dock Bar */}
-            <NavBody className="rounded-full border border-[#ff1e8a]/25 bg-[#0c0816]/80 px-4 py-2 backdrop-blur-2xl shadow-[0_12px_40px_rgba(255,30,138,0.18),inset_0_1px_0_rgba(255,255,255,0.16)] dark:bg-[#0c0816]/85">
+          <Navbar>
+            {/* Desktop Floating Console Dock */}
+            <NavBody className="border border-white/14 bg-[#0b0915]/85">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-[#ff1e8a]/65 to-transparent"
+              />
               {funkyBrand}
               <NavItems
                 items={RESIZABLE_NAV_ITEMS}
                 activeLink={`#${activePage}`}
-                className="font-semibold tracking-wide text-white/75 hover:text-white"
                 onItemClick={(item) => handleNavigate(item.link.replace('#', ''))}
               />
-              <div className="relative z-20 flex items-center gap-3">
-                <NavbarButton
-                  as="button"
-                  type="button"
-                  variant="gradient"
-                  onClick={() => handleNavigate('music')}
-                  className="rounded-full border border-white/20 bg-gradient-to-r from-[#ff1e8a] via-[#d946ef] to-[#7c3aed] px-4 py-1.5 text-xs font-extrabold tracking-wider text-white uppercase shadow-[0_0_24px_rgba(255,30,138,0.45)]"
-                >
-                  {activeTrack ? '♪ Playing' : 'Play Vinyls'}
-                </NavbarButton>
+              <div className="relative z-20 flex items-center justify-self-end gap-2.5">
+                {activeTrack ? (
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('music')}
+                    className="inline-flex w-[148px] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-[#120e22]/95 px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(255,30,138,0.22)] transition hover:border-white/30"
+                  >
+                    <MiniEqualizer active={isAudioPlaying} color={activeTrack.color} />
+                    <span className="truncate">{activeTrack.displayTitle}</span>
+                  </button>
+                ) : (
+                  <NavbarButton
+                    as="button"
+                    type="button"
+                    variant="gradient"
+                    onClick={() => handleNavigate('music')}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-gradient-to-r from-[#ff1e8a] via-[#d946ef] to-[#7c3aed] px-4 py-1.5 text-xs font-extrabold tracking-wider text-white uppercase shadow-[0_0_24px_rgba(255,30,138,0.38)] hover:shadow-[0_0_30px_rgba(255,30,138,0.58)]"
+                  >
+                    <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                      <path d="M2.5 1.8L10 6L2.5 10.2V1.8Z" />
+                    </svg>
+                    <span>Play Vinyls</span>
+                  </NavbarButton>
+                )}
               </div>
             </NavBody>
 
-            {/* Mobile / Web Bar */}
-            <MobileNav className="rounded-full border border-[#ff1e8a]/30 bg-[#0c0816]/85 px-4 py-2 backdrop-blur-2xl shadow-[0_10px_32px_rgba(168,85,247,0.22),inset_0_1px_0_rgba(255,255,255,0.15)] dark:bg-[#0c0816]/88">
+            {/* Mobile Floating Bar */}
+            <MobileNav className="border border-white/14 bg-[#0b0915]/90">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#ff1e8a]/65 to-transparent"
+              />
               <MobileNavHeader>
                 {funkyBrand}
-                <div className="flex items-center gap-2.5">
-                  <span className="rounded-full border border-[#ff1e8a]/40 bg-[#ff1e8a]/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-[#ff85c0]">
+                <div className="flex items-center gap-2">
+                  <span className="rounded-full border border-[#ff1e8a]/40 bg-[#ff1e8a]/15 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#ff85c0]">
                     {NAV_ITEMS.find((i) => i.id === activePage)?.label}
                   </span>
                   <MobileNavToggle
@@ -156,7 +217,7 @@ export default function App() {
               <MobileNavMenu
                 isOpen={isMobileMenuOpen}
                 onClose={() => setIsMobileMenuOpen(false)}
-                className="rounded-3xl border border-[#ff1e8a]/30 bg-[#0b0814]/95 px-6 py-6 backdrop-blur-2xl shadow-[0_24px_60px_rgba(255,30,138,0.28)] dark:bg-[#0b0814]/95"
+                className="rounded-3xl border border-white/14 bg-[#0b0915]/95 px-5 py-5 backdrop-blur-2xl shadow-[0_24px_60px_rgba(0,0,0,0.75)]"
               >
                 {RESIZABLE_NAV_ITEMS.map((item, idx) => {
                   const pageId = item.link.replace('#', '');
@@ -225,7 +286,8 @@ export default function App() {
                 {activePage === 'music' && (
                   <MusicPage
                     activeTrack={activeTrack}
-                    onSelectTrack={setActiveTrack}
+                    isAudioPlaying={isAudioPlaying}
+                    onSelectTrack={handleSelectOrToggleTrack}
                     activeCategory={selectedCrateCategory}
                     onSelectCategory={setSelectedCrateCategory}
                     onPlayInBar={handlePlayInBar}
@@ -248,7 +310,18 @@ export default function App() {
 
           <Footer hasActiveTrack={Boolean(activeTrack)} />
 
-          <MusicBar track={activeTrack} onClose={() => setActiveTrack(null)} />
+          <MusicBar
+            track={activeTrack}
+            isPlaying={isAudioPlaying}
+            onPlayingChange={setIsAudioPlaying}
+            toggleSignal={toggleSignal}
+            onPrevTrack={() => handleStepTrack(-1)}
+            onNextTrack={() => handleStepTrack(1)}
+            onClose={() => {
+              setActiveTrack(null);
+              setIsAudioPlaying(false);
+            }}
+          />
         </div>
       </FramerMotionConfig>
     </MotionConfig>

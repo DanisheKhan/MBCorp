@@ -8,6 +8,7 @@ import { PageNextStep, PageShell, PillTabs, SectionHeader } from '../components/
 
 export default function MusicPage({
   activeTrack,
+  isAudioPlaying = false,
   onSelectTrack,
   activeCategory = 'Top Hits',
   onSelectCategory,
@@ -19,10 +20,6 @@ export default function MusicPage({
   const setActiveCategory = (category) => onSelectCategory?.(category);
 
   const handleVinylTap = (track) => {
-    if (activeTrack && activeTrack.id === track.id) {
-      window.open(track.youtubeUrl, '_blank', 'noopener,noreferrer');
-      return;
-    }
     onSelectTrack(track);
   };
 
@@ -33,7 +30,7 @@ export default function MusicPage({
           as="h1"
           primary="THE"
           accent="crate"
-          subtitle="Tap a vinyl to play it. Tap the spinning record again to open it on YouTube."
+          subtitle="Tap a vinyl to stream audio directly on the website. Tap the active record again to pause or resume."
           className="mb-6"
         />
 
@@ -58,9 +55,10 @@ export default function MusicPage({
           className="mt-12 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-5"
         >
           {tracks.map((track, idx) => {
-            const isPlaying = activeTrack?.id === track.id;
+            const isSelected = activeTrack?.id === track.id;
+            const isPlaying = isSelected && isAudioPlaying;
             const isHovered = hoveredTrackId === track.id;
-            const isDimmed = hoveredTrackId !== null && !isHovered && !isPlaying;
+            const isDimmed = hoveredTrackId !== null && !isHovered && !isSelected;
 
             return (
               <motion.button
@@ -84,7 +82,7 @@ export default function MusicPage({
                   <div
                     aria-hidden="true"
                     className={`pointer-events-none absolute -inset-2 rounded-full blur-2xl transition-opacity duration-300 ${
-                      isPlaying
+                      isSelected
                         ? 'opacity-95'
                         : isHovered
                           ? 'opacity-80'
@@ -94,7 +92,7 @@ export default function MusicPage({
                   />
 
                   {/* Concentric circular sonic pulse ring on hover/play */}
-                  {(isHovered || isPlaying) && (
+                  {(isHovered || isSelected) && (
                     <motion.div
                       aria-hidden="true"
                       initial={{ opacity: 0.65, scale: 0.95 }}
@@ -117,8 +115,8 @@ export default function MusicPage({
                     aria-hidden="true"
                     initial={false}
                     animate={{
-                      rotate: isPlaying ? 6 : isHovered ? 2 : -26,
-                      opacity: isPlaying || isHovered ? 1 : 0.35,
+                      rotate: isPlaying ? 6 : isHovered || isSelected ? 2 : -26,
+                      opacity: isSelected || isHovered ? 1 : 0.35,
                     }}
                     transition={{ type: 'spring', stiffness: 220, damping: 18 }}
                     style={{ transformOrigin: '82% 14%' }}
@@ -207,7 +205,7 @@ export default function MusicPage({
                 <h2
                   className="font-display mt-4 text-lg tracking-wide uppercase transition-colors duration-200 sm:text-xl"
                   style={{
-                    color: isPlaying || isHovered ? track.color : '#ffffff',
+                    color: isSelected || isHovered ? track.color : '#ffffff',
                   }}
                 >
                   {track.title}
@@ -222,7 +220,7 @@ export default function MusicPage({
                 )}
 
                 <div className="mt-2 h-6">
-                  {isPlaying ? (
+                  {isSelected ? (
                     <motion.span
                       initial={{ opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -233,8 +231,8 @@ export default function MusicPage({
                         color: track.color,
                       }}
                     >
-                      <MiniEqualizer active color={track.color} />
-                      <span>YouTube ↗</span>
+                      <MiniEqualizer active={isPlaying} color={track.color} />
+                      <span>{isPlaying ? 'Playing · Pause' : 'Paused · Resume'}</span>
                     </motion.span>
                   ) : (
                     <span
