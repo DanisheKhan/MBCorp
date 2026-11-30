@@ -16,11 +16,11 @@ export const MARQUEE_SONGS = [
 ];
 
 export const HOME_STATS = [
-  { value: '3.95M+', label: 'YouTube subs' },
-  { value: '2.4M+', label: 'Instagram' },
-  { value: '780K+', label: 'Facebook likes' },
-  { value: '15+', label: 'Major awards' },
-  { value: '60+', label: 'Film compositions' },
+  { value: '3.95M+', numericValue: 3.95, decimals: 2, suffix: 'M+', label: 'YouTube subs', accentColor: '#ff1e8a' },
+  { value: '2.4M+', numericValue: 2.4, decimals: 1, suffix: 'M+', label: 'Instagram', accentColor: '#a855f7' },
+  { value: '780K+', numericValue: 780, decimals: 0, suffix: 'K+', label: 'Facebook likes', accentColor: '#22d3ee' },
+  { value: '15+', numericValue: 15, decimals: 0, suffix: '+', label: 'Major awards', accentColor: '#4ade80' },
+  { value: '60+', numericValue: 60, decimals: 0, suffix: '+', label: 'Film compositions', accentColor: '#facc15' },
 ];
 
 export const ONE_BILLION_CLUB = [
@@ -30,6 +30,7 @@ export const ONE_BILLION_CLUB = [
     meta: 'ROY · 2015',
     views: '1B+',
     gradient: 'from-[#a3e635] via-[#4ade80] to-[#22d3ee]',
+    accentColor: '#4ade80',
     trackId: 'chittiyaan-kalaiyaan',
   },
   {
@@ -38,6 +39,7 @@ export const ONE_BILLION_CLUB = [
     meta: 'BAAGHI · 2016',
     views: '1.3B+',
     gradient: 'from-[#bef264] via-[#84cc16] to-[#4ade80]',
+    accentColor: '#bef264',
     trackId: 'cham-cham',
   },
   {
@@ -46,6 +48,7 @@ export const ONE_BILLION_CLUB = [
     meta: 'RAABTA · 2017',
     views: '740M+',
     gradient: 'from-[#4ade80] via-[#22d3ee] to-[#38bdf8]',
+    accentColor: '#22d3ee',
     trackId: 'main-tera-boyfriend',
   },
 ];
@@ -55,6 +58,7 @@ export const EXPLORE_CARDS = [
     id: 'brothers',
     title: 'THE BROTHERS',
     subtitle: 'Manmeet & Harmeet',
+    accentColor: '#ff1e8a',
     glow: 'hover:border-[#ff1e8a]/70 hover:shadow-[0_0_32px_rgba(255,30,138,0.28)]',
     accent: 'group-hover:text-[#ff4da6]',
   },
@@ -62,6 +66,7 @@ export const EXPLORE_CARDS = [
     id: 'music',
     title: 'MUSIC',
     subtitle: 'Tap a vinyl, hear the hit',
+    accentColor: '#22d3ee',
     glow: 'hover:border-[#22d3ee]/70 hover:shadow-[0_0_32px_rgba(34,211,238,0.25)]',
     accent: 'group-hover:text-[#22d3ee]',
   },
@@ -69,6 +74,7 @@ export const EXPLORE_CARDS = [
     id: 'awards',
     title: 'AWARDS',
     subtitle: '15+ major wins',
+    accentColor: '#facc15',
     glow: 'hover:border-[#facc15]/70 hover:shadow-[0_0_32px_rgba(250,204,21,0.25)]',
     accent: 'group-hover:text-[#facc15]',
   },
@@ -76,6 +82,7 @@ export const EXPLORE_CARDS = [
     id: 'universe',
     title: 'UNIVERSE',
     subtitle: 'MB Corp & ventures',
+    accentColor: '#a855f7',
     glow: 'hover:border-[#a855f7]/75 hover:shadow-[0_0_32px_rgba(168,85,247,0.3)]',
     accent: 'group-hover:text-[#c084fc]',
   },

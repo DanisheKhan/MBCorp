@@ -105,8 +105,9 @@ export default function DuoAlchemy() {
                       key={item}
                       initial={{ opacity: 0, scale: 0.9 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.25, delay: idx * 0.05 }}
-                      className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-white/85"
+                      whileHover={{ y: -2, scale: 1.05 }}
+                      transition={{ duration: 0.22, delay: idx * 0.04 }}
+                      className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-white/85 transition-colors hover:border-white/35 hover:bg-white/[0.08] hover:text-white"
                     >
                       ✦ {item}
                     </motion.span>

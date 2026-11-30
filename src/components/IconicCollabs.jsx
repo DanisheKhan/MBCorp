@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ICONIC_COLLABS } from '../data/siteData';
 import { InfiniteMovingCards } from './ui/aceternity-cards';
+import { MiniEqualizer } from './ui/magic-ui';
 import { SpotlightCard } from './ui/react-bits';
 
 export default function IconicCollabs({ activeTrack, onPlayInBar }) {
@@ -80,8 +81,9 @@ export default function IconicCollabs({ activeTrack, onPlayInBar }) {
                   <span className="font-display text-sm tracking-wide text-[#fef08a]">
                     {collab.metric}
                   </span>
-                  <span className="text-[11px] font-semibold text-white/50 group-hover:text-white/85">
-                    {isPlaying ? 'Playing in Bar' : 'Spin Track →'}
+                  <span className="inline-flex items-center gap-2 text-[11px] font-semibold text-white/50 group-hover:text-white/85">
+                    {isPlaying && <MiniEqualizer active color={collab.accent} />}
+                    <span>{isPlaying ? 'Playing in Bar' : 'Spin Track →'}</span>
                   </span>
                 </div>
               </SpotlightCard>

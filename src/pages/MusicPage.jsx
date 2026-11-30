@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { CRATE_CATEGORIES, CRATE_TRACKS } from '../data/siteData';
 import StudioMixer from '../components/StudioMixer';
 import PlatformReactions from '../components/PlatformReactions';
+import { MiniEqualizer } from '../components/ui/magic-ui';
 
 export default function MusicPage({
   activeTrack,
@@ -91,24 +92,25 @@ export default function MusicPage({
                 type="button"
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
+                whileHover={{ y: -6 }}
+                whileTap={{ scale: 0.97 }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
                 onClick={() => handleVinylTap(track)}
-                className="group flex cursor-pointer flex-col items-center text-center focus:outline-none"
+                className="group relative flex cursor-pointer flex-col items-center rounded-3xl border border-transparent p-3 text-center transition-colors duration-300 hover:border-white/15 hover:bg-white/[0.03] hover:shadow-[0_14px_38px_rgba(0,0,0,0.55)] focus:outline-none"
               >
                 {/* Vinyl Disc Container */}
                 <div className="relative w-full max-w-[180px] p-1.5">
-                  {/* Active ambient aura */}
-                  {isPlaying && (
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1.05 }}
-                      className="pointer-events-none absolute inset-0 rounded-full blur-xl"
-                      style={{ backgroundColor: track.glow }}
-                    />
-                  )}
+                  {/* Hover or Active ambient aura */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 rounded-full blur-xl transition-opacity duration-300 ${
+                      isPlaying ? 'opacity-100' : 'opacity-0 group-hover:opacity-65'
+                    }`}
+                    style={{ backgroundColor: track.glow }}
+                  />
 
                   <motion.div
-                    whileHover={!isPlaying ? { scale: 1.05, rotate: 14 } : { scale: 1.03 }}
+                    whileHover={!isPlaying ? { scale: 1.05, rotate: 18 } : { scale: 1.03 }}
                     animate={isPlaying ? { rotate: 360 } : { rotate: 0 }}
                     transition={
                       isPlaying
@@ -153,14 +155,19 @@ export default function MusicPage({
                 )}
 
                 <div className="mt-1.5 h-4">
-                  {isPlaying && (
+                  {isPlaying ? (
                     <motion.span
                       initial={{ opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="inline-block text-[10px] font-bold tracking-[0.18em] text-[#ff85c0] uppercase"
+                      className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.18em] text-[#ff85c0] uppercase"
                     >
-                      Tap again → YouTube ↗
+                      <MiniEqualizer active color={track.color} />
+                      <span>Tap again → YouTube ↗</span>
                     </motion.span>
+                  ) : (
+                    <span className="inline-block text-[10px] font-bold tracking-[0.16em] text-white/45 uppercase opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                      Tap to spin ▶
+                    </span>
                   )}
                 </div>
               </motion.button>

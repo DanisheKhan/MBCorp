@@ -22,7 +22,7 @@ export function BorderBeam({
     <div
       aria-hidden="true"
       className={cn(
-        'pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]',
+        'pointer-events-none absolute -inset-[1px] z-20 overflow-hidden rounded-[inherit]',
         className,
       )}
       style={{
@@ -34,7 +34,7 @@ export function BorderBeam({
       }}
     >
       <div
-        className="animate-border-beam absolute top-1/2 left-1/2 aspect-square w-[220%]"
+        className="animate-border-beam absolute top-1/2 left-1/2 aspect-square w-[260%] min-h-[260%]"
         style={{
           '--beam-duration': `${duration}s`,
           animationDelay: `${delay}s`,
@@ -125,7 +125,7 @@ export function OrbitingCircles({
             >
               <div
                 className={cn(
-                  'pointer-events-auto flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0e0b1a]/95 px-2.5 py-1 text-[10px] font-bold tracking-wider text-white/90 uppercase shadow-[0_6px_20px_rgba(0,0,0,0.6)] backdrop-blur-md',
+                  'pointer-events-auto flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-[#0e0b1a]/95 px-2.5 py-1 text-[10px] font-bold tracking-wider text-white/90 uppercase shadow-[0_6px_20px_rgba(0,0,0,0.6)] backdrop-blur-md',
                   reverse ? 'animate-orbit' : 'animate-orbit-reverse',
                 )}
                 style={{ '--orbit-duration': `${duration}s` }}
@@ -256,5 +256,44 @@ export function DockIcon({
       />
       {children}
     </motion.button>
+  );
+}
+
+/**
+ * Reusable animated 3-bar audio equalizer indicator for active/hovered tracks.
+ */
+export function MiniEqualizer({
+  active = true,
+  color = '#ff1e8a',
+  className,
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn('inline-flex h-3.5 items-end gap-[2.5px]', className)}
+    >
+      {[0, 0.16, 0.32].map((delay, idx) => (
+        <motion.span
+          key={idx}
+          animate={
+            active
+              ? { scaleY: [0.35, 1, 0.45, 0.85, 0.35] }
+              : { scaleY: 0.35 }
+          }
+          transition={
+            active
+              ? {
+                  repeat: Infinity,
+                  duration: 0.75 + idx * 0.1,
+                  delay,
+                  ease: 'easeInOut',
+                }
+              : { duration: 0.2 }
+          }
+          className="h-full w-[2.5px] rounded-full"
+          style={{ backgroundColor: color, transformOrigin: 'bottom' }}
+        />
+      ))}
+    </span>
   );
 }

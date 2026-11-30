@@ -97,16 +97,16 @@ export default function HomeSonicBento({
           </div>
 
           {/* Concentric Orbit Stage */}
-          <div className="relative mt-4 flex h-[240px] items-center justify-center overflow-hidden">
+          <div className="relative mt-4 flex h-[280px] items-center justify-center overflow-hidden">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute h-40 w-40 rounded-full bg-gradient-to-tr from-[#ff1e8a]/25 via-[#a855f7]/20 to-[#22d3ee]/20 blur-2xl"
             />
 
-            <OrbitingCircles items={SONIC_ORBIT_OUTER} radius={110} duration={26} />
+            <OrbitingCircles items={SONIC_ORBIT_OUTER} radius={112} duration={26} />
             <OrbitingCircles
               items={SONIC_ORBIT_INNER}
-              radius={68}
+              radius={70}
               duration={18}
               reverse
             />
@@ -120,9 +120,9 @@ export default function HomeSonicBento({
               animate={{ rotate: 360 }}
               transition={{ repeat: Infinity, duration: 9, ease: 'linear' }}
               aria-label="Spin random Meet Bros hit"
-              className="vinyl-surface relative z-20 flex h-20 w-20 cursor-pointer items-center justify-center rounded-full border border-white/25"
+              className="vinyl-surface relative z-20 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-white/25"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#ff1e8a] to-[#a855f7] font-display text-xs tracking-wider text-white">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#ff1e8a] to-[#a855f7] font-display text-[10px] tracking-wider text-white">
                 MB
               </span>
             </motion.button>

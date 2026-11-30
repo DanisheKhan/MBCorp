@@ -109,7 +109,7 @@ export default function StudioMixer() {
       </div>
 
       {/* Console Shell */}
-      <div className="mixer-deck relative overflow-hidden rounded-3xl border border-white/12 bg-[#0a0814]/90 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl sm:p-7">
+      <div className="mixer-deck relative isolate rounded-3xl border border-white/12 bg-[#0a0814]/90 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl sm:p-7">
         <BorderBeam duration={12} colorFrom="#ff1e8a" colorTo="#22d3ee" />
         {/* Console Status Strip */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
@@ -148,9 +148,11 @@ export default function StudioMixer() {
             const activeBars = isAudible ? Math.round((level / 100) * 8) : 0;
 
             return (
-              <div
+              <motion.div
                 key={stem.id}
-                className={`mixer-channel flex flex-col justify-between rounded-2xl border p-5 transition-colors ${
+                whileHover={{ y: -4 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+                className={`mixer-channel flex flex-col justify-between rounded-2xl border p-5 transition-colors hover:border-white/30 ${
                   isAudible
                     ? 'border-white/15 bg-white/[0.03]'
                     : 'border-white/8 bg-white/[0.01] opacity-60'
@@ -252,7 +254,7 @@ export default function StudioMixer() {
                     </button>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

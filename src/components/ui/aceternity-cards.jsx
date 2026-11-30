@@ -1,6 +1,128 @@
-import { useState } from 'react';
+import { createContext, useContext, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { cn } from '../../lib/utils';
+
+const HoverGridContext = createContext({
+  hoveredIdx: null,
+  setHoveredIdx: () => {},
+  layoutId: 'aceternity-hover-pill',
+});
+
+/**
+ * Aceternity UI-style hover container that coordinates a shared spring-gliding
+ * backdrop (`layoutId`) across all child HoverEffectCard items.
+ */
+export function HoverEffectGrid({
+  layoutId = 'aceternity-hover-pill',
+  className,
+  children,
+}) {
+  const [hoveredIdx, setHoveredIdx] = useState(null);
+
+  return (
+    <HoverGridContext.Provider value={{ hoveredIdx, setHoveredIdx, layoutId }}>
+      <div onMouseLeave={() => setHoveredIdx(null)} className={className}>
+        {children}
+      </div>
+    </HoverGridContext.Provider>
+  );
+}
+
+/**
+ * Interactive card item inside HoverEffectGrid with gliding neon backdrop,
+ * pointer spotlight, spring lift, and animated accent bar.
+ */
+export function HoverEffectCard({
+  index,
+  accentColor = '#facc15',
+  className,
+  cardClassName,
+  onClick,
+  children,
+  initial = { opacity: 0, y: 18 },
+  whileInView = { opacity: 1, y: 0 },
+  delay = 0,
+}) {
+  const { hoveredIdx, setHoveredIdx, layoutId } = useContext(HoverGridContext);
+  const isHovered = hoveredIdx === index;
+  const [cursor, setCursor] = useState({ x: 0, y: 0 });
+  const Tag = onClick ? motion.button : motion.div;
+
+  return (
+    <div
+      onMouseEnter={() => setHoveredIdx(index)}
+      className={cn('relative p-1', className)}
+    >
+      <AnimatePresence>
+        {isHovered && (
+          <motion.span
+            layoutId={layoutId}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.16 } }}
+            exit={{ opacity: 0, transition: { duration: 0.14 } }}
+            transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[22px]"
+            style={{
+              background: `radial-gradient(circle at 50% 50%, ${accentColor}26, ${accentColor}0d 70%, transparent)`,
+              boxShadow: `0 0 28px ${accentColor}26`,
+            }}
+          />
+        )}
+      </AnimatePresence>
+
+      <Tag
+        {...(onClick ? { type: 'button', onClick } : {})}
+        initial={initial}
+        whileInView={whileInView}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
+        whileHover={{ y: -5, scale: 1.015 }}
+        whileTap={onClick ? { scale: 0.98 } : undefined}
+        onMouseMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          setCursor({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+        }}
+        className={cn(
+          'group relative z-10 flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-[#0b0915]/90 text-left backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-300',
+          onClick && 'cursor-pointer',
+          cardClassName,
+        )}
+        style={{
+          borderColor: isHovered ? `${accentColor}b8` : 'rgba(255,255,255,0.11)',
+          boxShadow: isHovered
+            ? `0 12px 30px -10px rgba(0,0,0,0.8), 0 0 24px ${accentColor}30`
+            : 'none',
+        }}
+      >
+        {/* Subtle cursor radial spotlight */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style={{
+            opacity: isHovered ? 1 : 0,
+            background: `radial-gradient(240px circle at ${cursor.x}px ${cursor.y}px, ${accentColor}22, transparent 70%)`,
+          }}
+        />
+
+        {/* Animated bottom neon sweep line */}
+        <motion.span
+          aria-hidden="true"
+          animate={{ scaleX: isHovered ? 1 : 0, opacity: isHovered ? 1 : 0 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left"
+          style={{
+            background: `linear-gradient(90deg, transparent, ${accentColor}, #ffffff, ${accentColor}, transparent)`,
+          }}
+        />
+
+        <div className="relative z-10 h-full w-full">
+          {typeof children === 'function' ? children({ isHovered }) : children}
+        </div>
+      </Tag>
+    </div>
+  );
+}
 
 /**
  * Aceternity UI-style focus card grid where hovering illuminates the active

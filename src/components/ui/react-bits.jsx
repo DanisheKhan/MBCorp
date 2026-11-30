@@ -29,19 +29,23 @@ export function SpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setCoords((prev) => ({ ...prev, active: false }))}
       className={cn(
-        'relative overflow-hidden rounded-3xl border border-white/12 bg-[#0b0915]/85 backdrop-blur-md transition-colors duration-300',
+        'relative isolate rounded-3xl border border-white/12 bg-[#0b0915]/85 backdrop-blur-md transition-colors duration-300',
         className,
       )}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px transition-opacity duration-300"
-        style={{
-          opacity: coords.active ? 1 : 0,
-          background: `radial-gradient(420px circle at ${coords.x}px ${coords.y}px, ${spotlightColor}, transparent 65%)`,
-        }}
-      />
-      <div className="relative z-10 h-full">{children}</div>
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]"
+      >
+        <div
+          className="absolute -inset-px transition-opacity duration-300"
+          style={{
+            opacity: coords.active ? 1 : 0,
+            background: `radial-gradient(420px circle at ${coords.x}px ${coords.y}px, ${spotlightColor}, transparent 65%)`,
+          }}
+        />
+      </div>
+      {children}
     </div>
   );
 }

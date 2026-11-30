@@ -119,9 +119,16 @@ export default function EcosystemSpotlight() {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: idx * 0.06 }}
-                  whileHover={{ y: -4 }}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-white/25"
+                  whileHover={{ y: -5, scale: 1.015 }}
+                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:border-white/30 hover:bg-white/[0.05] hover:shadow-[0_12px_30px_rgba(0,0,0,0.45)]"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
+                    style={{
+                      background: `linear-gradient(90deg, transparent, ${current.accent}, transparent)`,
+                    }}
+                  />
                   <span
                     className="inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-widest uppercase"
                     style={{

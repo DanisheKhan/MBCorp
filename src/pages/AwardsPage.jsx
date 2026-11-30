@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { AWARDS_LIST } from '../data/siteData';
 import RecordMilestones from '../components/RecordMilestones';
@@ -49,6 +50,7 @@ function AwardBadgeIcon({ type }) {
 }
 
 function TrophyCard({ award, index }) {
+  const [spotlight, setSpotlight] = useState({ x: 0, y: 0, active: false });
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -65,11 +67,17 @@ function TrophyCard({ award, index }) {
     const rect = e.currentTarget.getBoundingClientRect();
     mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
     mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+    setSpotlight({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      active: true,
+    });
   };
 
   const handlePointerLeave = () => {
     mouseX.set(0);
     mouseY.set(0);
+    setSpotlight((prev) => ({ ...prev, active: false }));
   };
 
   return (
@@ -77,15 +85,29 @@ function TrophyCard({ award, index }) {
       <motion.article
         initial={{ opacity: 0, y: 22 }}
         animate={{ opacity: 1, y: 0 }}
+        whileHover={{ y: -6 }}
         transition={{ duration: 0.48, delay: index * 0.08 }}
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="group relative h-full rounded-2xl border border-amber-400/30 bg-[#0d0a14]/90 p-3 shadow-[0_14px_38px_rgba(0,0,0,0.6)] transition-colors duration-300 hover:border-amber-400/70 hover:shadow-[0_18px_45px_rgba(250,204,21,0.16)]"
+        className="group relative isolate h-full overflow-hidden rounded-2xl border border-amber-400/30 bg-[#0d0a14]/90 p-3 shadow-[0_14px_38px_rgba(0,0,0,0.6)] transition-colors duration-300 hover:border-amber-400/80 hover:shadow-[0_20px_48px_rgba(250,204,21,0.22)]"
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 transition-opacity duration-300"
+          style={{
+            opacity: spotlight.active ? 1 : 0,
+            background: `radial-gradient(280px circle at ${spotlight.x}px ${spotlight.y}px, rgba(250, 204, 21, 0.18), transparent 70%)`,
+          }}
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-transparent via-[#facc15] to-transparent transition-transform duration-300 group-hover:scale-x-100"
+        />
+
         {/* Top inset golden frame */}
-        <div className="flex min-h-[145px] flex-col justify-between rounded-xl border border-amber-400/20 bg-gradient-to-b from-amber-500/[0.08] via-amber-500/[0.02] to-transparent p-5">
-          <div className="transition-transform duration-300 group-hover:scale-110">
+        <div className="flex min-h-[145px] flex-col justify-between rounded-xl border border-amber-400/20 bg-gradient-to-b from-amber-500/[0.08] via-amber-500/[0.02] to-transparent p-5 transition-colors duration-300 group-hover:border-amber-400/40">
+          <div className="origin-left transition-transform duration-300 group-hover:scale-110">
             <AwardBadgeIcon type={award.icon} />
           </div>
           <div className="font-display mt-6 text-4xl tracking-wide text-[#facc15] sm:text-5xl">
@@ -95,7 +117,7 @@ function TrophyCard({ award, index }) {
 
         {/* Lower detail compartment */}
         <div className="px-3 pt-4 pb-3">
-          <h2 className="font-display text-lg tracking-wide text-white uppercase sm:text-xl">
+          <h2 className="font-display text-lg tracking-wide text-white uppercase transition-colors group-hover:text-[#fef08a] sm:text-xl">
             {award.title}
           </h2>
           <p className="mt-1 text-xs text-white/55 sm:text-sm">{award.subtitle}</p>

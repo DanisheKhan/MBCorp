@@ -3,6 +3,9 @@ import { UNIVERSE_VENTURES } from '../data/siteData';
 import { MBCorpEmblem, VentureLogo } from '../components/VentureLogos';
 import EcosystemSpotlight from '../components/EcosystemSpotlight';
 import BookingStrip from '../components/BookingStrip';
+import { HoverEffectCard, HoverEffectGrid } from '../components/ui/aceternity-cards';
+import { BorderBeam } from '../components/ui/magic-ui';
+import { SpotlightCard } from '../components/ui/react-bits';
 
 export default function UniversePage() {
   return (
@@ -30,12 +33,19 @@ export default function UniversePage() {
       <motion.div
         initial={{ opacity: 0, y: 20, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
+        whileHover={{ y: -5 }}
         transition={{ duration: 0.55, delay: 0.1 }}
         className="mx-auto mt-10 max-w-md"
       >
-        <div className="relative rounded-3xl border border-[#ff1e8a]/45 bg-[#0d0a16]/90 p-6 text-center shadow-[0_0_50px_rgba(255,30,138,0.16)] backdrop-blur-md">
-          <div className="flex items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[0.02] py-6">
-            <MBCorpEmblem />
+        <SpotlightCard
+          spotlightColor="rgba(255, 30, 138, 0.22)"
+          className="group relative border-[#ff1e8a]/45 bg-[#0d0a16]/90 p-6 text-center shadow-[0_0_50px_rgba(255,30,138,0.16)]"
+        >
+          <BorderBeam duration={10} colorFrom="#ff1e8a" colorTo="#22d3ee" />
+          <div className="flex items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[0.02] py-6 transition-all duration-300 group-hover:border-[#ff1e8a]/45 group-hover:bg-white/[0.04]">
+            <div className="transition-transform duration-300 group-hover:scale-105">
+              <MBCorpEmblem />
+            </div>
           </div>
           <h2 className="font-display mt-5 text-3xl tracking-wide text-white uppercase">
             MB CORP
@@ -44,7 +54,7 @@ export default function UniversePage() {
             The parent universe: a group of companies in music and entertainment,
             bridging artistic mastery with global business infrastructure.
           </p>
-        </div>
+        </SpotlightCard>
       </motion.div>
 
       {/* Desktop Org-Chart Tree Connectors */}
@@ -73,7 +83,10 @@ export default function UniversePage() {
       </div>
 
       {/* 5 Venture Columns */}
-      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-0 lg:grid-cols-5 lg:gap-4">
+      <HoverEffectGrid
+        layoutId="universe-ventures-hover"
+        className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-0 lg:grid-cols-5 lg:gap-3"
+      >
         {UNIVERSE_VENTURES.map((venture, idx) => (
           <motion.div
             key={venture.id}
@@ -91,31 +104,53 @@ export default function UniversePage() {
 
             {/* Numbered Circular Node */}
             <div
-              className={`mb-4 flex h-7 w-7 items-center justify-center rounded-full border bg-[#09080f] text-xs font-bold ${venture.nodeGlow}`}
+              className={`mb-3 flex h-7 w-7 items-center justify-center rounded-full border bg-[#09080f] text-xs font-bold transition-transform duration-300 hover:scale-110 ${venture.nodeGlow}`}
             >
               {venture.number}
             </div>
 
             {/* Venture Card */}
-            <motion.article
-              whileHover={{ y: -5 }}
-              className={`group flex h-full w-full flex-col rounded-2xl border border-white/12 bg-white/[0.025] p-5 text-center backdrop-blur-sm transition-all duration-300 ${venture.borderClass}`}
+            <HoverEffectCard
+              index={idx}
+              delay={0.05 * idx}
+              accentColor={venture.accentColor}
+              className="h-full w-full"
+              cardClassName="p-5 text-center"
             >
-              <div className="flex items-center justify-center rounded-xl border border-dashed border-white/15 bg-white/[0.02] py-5 transition-colors group-hover:border-white/25">
-                <VentureLogo id={venture.id} />
-              </div>
+              {({ isHovered }) => (
+                <div className="flex h-full flex-col">
+                  <div
+                    className="flex items-center justify-center rounded-xl border border-dashed border-white/15 bg-white/[0.02] py-5 transition-colors duration-300"
+                    style={{
+                      borderColor: isHovered ? `${venture.accentColor}65` : undefined,
+                    }}
+                  >
+                    <motion.div
+                      animate={
+                        isHovered ? { scale: 1.12, rotate: -4 } : { scale: 1, rotate: 0 }
+                      }
+                      transition={{ type: 'spring', stiffness: 320, damping: 18 }}
+                    >
+                      <VentureLogo id={venture.id} />
+                    </motion.div>
+                  </div>
 
-              <h3 className="font-display mt-5 text-xl leading-tight tracking-wide text-white uppercase">
-                {venture.title}
-              </h3>
+                  <h3
+                    className="font-display mt-5 text-xl leading-tight tracking-wide uppercase transition-colors"
+                    style={{ color: isHovered ? venture.accentColor : '#ffffff' }}
+                  >
+                    {venture.title}
+                  </h3>
 
-              <p className="mt-2.5 text-xs leading-relaxed text-white/60">
-                {venture.description}
-              </p>
-            </motion.article>
+                  <p className="mt-2.5 text-xs leading-relaxed text-white/60 transition-colors group-hover:text-white/80">
+                    {venture.description}
+                  </p>
+                </div>
+              )}
+            </HoverEffectCard>
           </motion.div>
         ))}
-      </div>
+      </HoverEffectGrid>
 
       {/* ECOSYSTEM IN MOTION */}
       <EcosystemSpotlight />

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   EXPLORE_CARDS,
@@ -7,6 +8,8 @@ import {
 } from '../data/siteData';
 import HomeSonicBento from '../components/HomeSonicBento';
 import HomeErasSpotlight from '../components/HomeErasSpotlight';
+import { HoverEffectCard, HoverEffectGrid } from '../components/ui/aceternity-cards';
+import { BorderBeam, MiniEqualizer, NumberTicker } from '../components/ui/magic-ui';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -32,6 +35,7 @@ export default function HomePage({
   activeTrack,
   onOpenCrateCategory,
 }) {
+  const [hoveredClubIdx, setHoveredClubIdx] = useState(null);
   // 6 copies (2 halves of 3x) ensures each half exceeds ultra-wide viewports so text never runs empty
   const repeatedMarquee = [
     ...MARQUEE_SONGS,
@@ -189,29 +193,38 @@ export default function HomePage({
 
       {/* STATS STRIP */}
       <section className="mx-auto mt-10 max-w-6xl px-4 sm:mt-14 sm:px-6 lg:px-8">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          variants={containerVariants}
-          className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5"
+        <HoverEffectGrid
+          layoutId="home-stats-hover"
+          className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5"
         >
-          {HOME_STATS.map((stat) => (
-            <motion.div
+          {HOME_STATS.map((stat, idx) => (
+            <HoverEffectCard
               key={stat.label}
-              variants={fadeUp}
-              whileHover={{ y: -4 }}
-              className="group rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-5 backdrop-blur-sm transition-all duration-300 hover:border-[#facc15]/75 hover:bg-white/[0.05] hover:shadow-[0_0_26px_rgba(250,204,21,0.18)]"
+              index={idx}
+              delay={idx * 0.06}
+              accentColor={stat.accentColor}
+              cardClassName="px-5 py-5"
             >
-              <div className="font-display text-3xl tracking-wide text-white transition-colors group-hover:text-[#fef08a] sm:text-4xl">
-                {stat.value}
-              </div>
-              <div className="mt-1.5 text-xs font-medium text-white/55 sm:text-sm">
-                {stat.label}
-              </div>
-            </motion.div>
+              {({ isHovered }) => (
+                <>
+                  <div
+                    className="font-display text-3xl tracking-wide transition-colors duration-300 sm:text-4xl"
+                    style={{ color: isHovered ? stat.accentColor : '#ffffff' }}
+                  >
+                    <NumberTicker
+                      value={stat.numericValue}
+                      decimals={stat.decimals}
+                      suffix={stat.suffix}
+                    />
+                  </div>
+                  <div className="mt-1.5 text-xs font-medium text-white/55 transition-colors group-hover:text-white/80 sm:text-sm">
+                    {stat.label}
+                  </div>
+                </>
+              )}
+            </HoverEffectCard>
           ))}
-        </motion.div>
+        </HoverEffectGrid>
       </section>
 
       {/* THE SOUND — MAGIC UI BENTO HUB */}
@@ -238,40 +251,81 @@ export default function HomePage({
           </span>
         </motion.div>
 
-        <div className="divide-y divide-white/10 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-sm">
-          {ONE_BILLION_CLUB.map((item, index) => (
-            <motion.button
-              key={item.id}
-              type="button"
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: index * 0.08 }}
-              whileHover={{ x: 6 }}
-              onClick={() => onPlayTrackById(item.trackId)}
-              className="group flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-6 text-left transition-colors duration-200 hover:bg-white/[0.045] sm:px-8 sm:py-7"
-            >
-              <div>
-                <h3 className="font-display text-2xl tracking-wide text-white uppercase transition-colors group-hover:text-[#ff4da6] sm:text-4xl">
-                  {item.title}
-                </h3>
-                <p className="mt-1 text-xs font-semibold tracking-[0.18em] text-white/45 uppercase">
-                  {item.meta}
-                </p>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <span
-                  className={`font-display bg-gradient-to-r ${item.gradient} bg-clip-text text-3xl text-transparent sm:text-5xl`}
+        <div
+          onMouseLeave={() => setHoveredClubIdx(null)}
+          className="relative isolate rounded-3xl border border-white/12 bg-[#0b0915]/75 backdrop-blur-md"
+        >
+          <BorderBeam duration={12} colorFrom="#4ade80" colorTo="#22d3ee" />
+          <div className="divide-y divide-white/10 overflow-hidden rounded-[inherit]">
+            {ONE_BILLION_CLUB.map((item, index) => {
+              const isHovered = hoveredClubIdx === index;
+              const isPlaying = activeTrack?.id === item.trackId;
+              return (
+                <motion.button
+                  key={item.id}
+                  type="button"
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  onMouseEnter={() => setHoveredClubIdx(index)}
+                  onClick={() => onPlayTrackById(item.trackId)}
+                  className="group relative flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-6 text-left sm:px-8 sm:py-7"
                 >
-                  {item.views}
-                </span>
-                <span className="hidden text-xs font-semibold text-white/35 transition-opacity group-hover:opacity-100 sm:inline-block sm:opacity-0">
-                  Play ▶
-                </span>
-              </div>
-            </motion.button>
-          ))}
+                  {isHovered && (
+                    <motion.span
+                      layoutId="billion-club-row-glow"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -z-10"
+                      style={{
+                        background: `linear-gradient(90deg, ${item.accentColor}16, rgba(255,255,255,0.03) 65%, transparent)`,
+                      }}
+                    />
+                  )}
+
+                  <motion.div
+                    animate={{ x: isHovered ? 8 : 0 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                  >
+                    <div className="flex items-center gap-3">
+                      <h3 className="font-display text-2xl tracking-wide text-white uppercase transition-colors group-hover:text-[#ff4da6] sm:text-4xl">
+                        {item.title}
+                      </h3>
+                      {(isHovered || isPlaying) && (
+                        <MiniEqualizer
+                          active
+                          color={isPlaying ? '#ff1e8a' : item.accentColor}
+                        />
+                      )}
+                    </div>
+                    <p className="mt-1 text-xs font-semibold tracking-[0.18em] text-white/45 uppercase">
+                      {item.meta}
+                    </p>
+                  </motion.div>
+
+                  <div className="flex items-center gap-3">
+                    <motion.span
+                      animate={{ scale: isHovered ? 1.06 : 1 }}
+                      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                      className={`font-display bg-gradient-to-r ${item.gradient} bg-clip-text text-3xl text-transparent sm:text-5xl`}
+                    >
+                      {item.views}
+                    </motion.span>
+                    <span
+                      className={`hidden rounded-full border px-3 py-1 text-xs font-bold transition-all duration-200 sm:inline-flex ${
+                        isHovered || isPlaying
+                          ? 'translate-x-0 border-[#ff1e8a]/50 bg-[#ff1e8a]/15 text-white opacity-100'
+                          : '-translate-x-2 border-white/10 text-white/35 opacity-0'
+                      }`}
+                    >
+                      {isPlaying ? '♪ Live' : 'Play ▶'}
+                    </span>
+                  </div>
+                </motion.button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="mt-4">
@@ -302,29 +356,49 @@ export default function HomePage({
           </span>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <HoverEffectGrid
+          layoutId="explore-karo-hover"
+          className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {EXPLORE_CARDS.map((card, index) => (
-            <motion.button
+            <HoverEffectCard
               key={card.id}
-              type="button"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: index * 0.06 }}
-              whileHover={{ y: -5 }}
-              whileTap={{ scale: 0.98 }}
+              index={index}
+              delay={index * 0.06}
+              accentColor={card.accentColor}
               onClick={() => onNavigate(card.id)}
-              className={`group cursor-pointer rounded-2xl border border-white/12 bg-white/[0.025] p-6 text-left backdrop-blur-sm transition-all duration-300 ${card.glow}`}
+              cardClassName="p-6"
             >
-              <h3
-                className={`font-display text-2xl tracking-wide text-white uppercase transition-colors ${card.accent}`}
-              >
-                {card.title}
-              </h3>
-              <p className="mt-1.5 text-sm text-white/55">{card.subtitle}</p>
-            </motion.button>
+              {({ isHovered }) => (
+                <div className="flex h-full flex-col justify-between">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3
+                      className={`font-display text-2xl tracking-wide text-white uppercase transition-colors duration-300 ${card.accent}`}
+                    >
+                      {card.title}
+                    </h3>
+                    <motion.span
+                      animate={{
+                        x: isHovered ? 3 : 0,
+                        y: isHovered ? -3 : 0,
+                        opacity: isHovered ? 1 : 0.4,
+                      }}
+                      transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+                      style={{ color: isHovered ? card.accentColor : '#ffffff' }}
+                      className="text-sm font-bold"
+                      aria-hidden="true"
+                    >
+                      ↗
+                    </motion.span>
+                  </div>
+                  <p className="mt-2 text-sm text-white/55 transition-colors group-hover:text-white/80">
+                    {card.subtitle}
+                  </p>
+                </div>
+              )}
+            </HoverEffectCard>
           ))}
-        </div>
+        </HoverEffectGrid>
       </section>
     </div>
   );
