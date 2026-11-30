@@ -33,7 +33,7 @@ export default function HomeErasSpotlight({ activeTrack, onPlayInBar }) {
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
                       className="font-display text-3xl tracking-wide"
                       style={{ color: era.accent }}
@@ -55,7 +55,7 @@ export default function HomeErasSpotlight({ activeTrack, onPlayInBar }) {
 
                 <div className="mt-6 space-y-4 border-t border-white/10 pt-4">
                   {/* Aceternity UI AnimatedTooltip Collaborators */}
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[10px] font-bold tracking-[0.16em] text-white/45 uppercase">
                       Featured Voices
                     </span>

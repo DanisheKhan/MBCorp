@@ -52,7 +52,7 @@ export default function MusicPage({
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.28 }}
           onMouseLeave={() => setHoveredTrackId(null)}
-          className="mt-12 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-5"
+          className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-5"
         >
           {tracks.map((track, idx) => {
             const isSelected = activeTrack?.id === track.id;
@@ -203,7 +203,7 @@ export default function MusicPage({
 
                 {/* Track Info */}
                 <h2
-                  className="font-display mt-4 text-lg tracking-wide uppercase transition-colors duration-200 sm:text-xl"
+                  className="font-display mt-4 max-w-full text-base tracking-wide uppercase transition-colors duration-200 sm:text-lg lg:text-xl"
                   style={{
                     color: isSelected || isHovered ? track.color : '#ffffff',
                   }}

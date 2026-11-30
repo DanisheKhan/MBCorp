@@ -353,7 +353,7 @@ export default function MusicBar({
 
                 {/* Right: Volume + YouTube Link + Close */}
                 <div className="col-span-2 flex items-center justify-end gap-2 sm:col-span-1 sm:justify-self-end">
-                  <div className="hidden items-center gap-1.5 sm:flex">
+                  <div className="flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={handleToggleMute}
@@ -377,7 +377,7 @@ export default function MusicBar({
                       value={isMuted ? 0 : volume}
                       onChange={handleVolumeChange}
                       aria-label="Audio volume"
-                      className="h-1 w-16 cursor-pointer accent-[#ff1e8a]"
+                      className="hidden h-1 w-16 cursor-pointer accent-[#ff1e8a] sm:block"
                     />
                   </div>
 

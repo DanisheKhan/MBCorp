@@ -204,7 +204,8 @@ export default function HomePage({
               index={idx}
               delay={idx * 0.06}
               accentColor={stat.accentColor}
-              cardClassName="px-5 py-5"
+              className={idx === HOME_STATS.length - 1 ? 'col-span-2 sm:col-span-1' : undefined}
+              cardClassName="px-4 py-4 sm:px-5 sm:py-5"
             >
               {({ isHovered }) => (
                 <>
@@ -275,9 +276,10 @@ export default function HomePage({
                   <motion.div
                     animate={{ x: isHovered ? 8 : 0 }}
                     transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                    className="min-w-0 flex-1"
                   >
-                    <div className="flex items-center gap-3">
-                      <h3 className="font-display text-2xl tracking-wide text-white uppercase transition-colors group-hover:text-[#ff4da6] sm:text-4xl">
+                    <div className="flex items-center gap-2.5 sm:gap-3">
+                      <h3 className="font-display truncate text-xl tracking-wide text-white uppercase transition-colors group-hover:text-[#ff4da6] sm:text-4xl">
                         {item.title}
                       </h3>
                       {(isHovered || isPlaying) && (
@@ -292,11 +294,11 @@ export default function HomePage({
                     </p>
                   </motion.div>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex shrink-0 items-center gap-3">
                     <motion.span
                       animate={{ scale: isHovered ? 1.06 : 1 }}
                       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                      className={`font-display bg-gradient-to-r ${item.gradient} bg-clip-text text-3xl text-transparent sm:text-5xl`}
+                      className={`font-display bg-gradient-to-r ${item.gradient} bg-clip-text text-2xl text-transparent sm:text-5xl`}
                     >
                       {item.views}
                     </motion.span>

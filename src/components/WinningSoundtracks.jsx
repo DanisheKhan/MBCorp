@@ -99,7 +99,7 @@ export default function WinningSoundtracks({ activeTrack, onPlayInBar }) {
                   </span>
                 </div>
 
-                <h3 className="font-display mt-4 text-3xl tracking-wide text-white uppercase sm:text-5xl">
+                <h3 className="font-display mt-4 text-2xl tracking-wide text-white uppercase sm:text-4xl lg:text-5xl">
                   {current.song}
                 </h3>
                 <p className="mt-1 text-xs font-semibold tracking-[0.2em] text-white/45 uppercase">

@@ -32,15 +32,15 @@ export default function BookingStrip() {
         <BorderBeam duration={9} colorFrom="#ff1e8a" colorTo="#22d3ee" />
 
         <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[10px] font-bold tracking-[0.2em] uppercase">
               <ShinyText>Studio &amp; Live Bookings</ShinyText>
             </span>
-            <div className="mt-4 flex items-baseline gap-3">
+            <div className="mt-4 flex flex-wrap items-baseline gap-3">
               <h2 className="font-display text-4xl tracking-wide text-white uppercase sm:text-5xl">
                 BOOK
               </h2>
-              <span className="font-serif-accent text-4xl text-[#ff3b9a] sm:text-5xl">
+              <span className="font-serif-accent text-4xl text-[#ff1e8a] sm:text-5xl">
                 the bros
               </span>
             </div>
@@ -76,7 +76,7 @@ export default function BookingStrip() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <AnimatePresence mode="wait">
               {submitted ? (
                 <motion.div
@@ -172,7 +172,7 @@ export default function BookingStrip() {
                       className="w-full rounded-xl border border-white/15 bg-[#09080f] px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-[#22d3ee] focus:outline-none"
                     />
                   </div>
-                  <div className="flex items-center justify-between gap-3 sm:col-span-2">
+                  <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2">
                     <span className="text-xs text-white/50">
                       Track: <strong className="text-white/85">{selectedType}</strong>
                     </span>
@@ -180,7 +180,7 @@ export default function BookingStrip() {
                       type="submit"
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.96 }}
-                      className="cursor-pointer rounded-full bg-gradient-to-r from-[#ff1e8a] via-[#d946ef] to-[#7c3aed] px-6 py-2.5 text-xs font-extrabold tracking-wider text-white uppercase shadow-[0_0_24px_rgba(255,30,138,0.4)]"
+                      className="w-full cursor-pointer rounded-full bg-gradient-to-r from-[#ff1e8a] via-[#d946ef] to-[#7c3aed] px-6 py-2.5 text-center text-xs font-extrabold tracking-wider text-white uppercase shadow-[0_0_24px_rgba(255,30,138,0.4)] sm:w-auto"
                     >
                       Send Studio Brief &rarr;
                     </motion.button>

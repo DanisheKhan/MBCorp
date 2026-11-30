@@ -204,7 +204,7 @@ export default function App() {
               <MobileNavHeader>
                 {funkyBrand}
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full border border-[#ff1e8a]/40 bg-[#ff1e8a]/15 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#ff85c0]">
+                  <span className="max-w-[105px] truncate rounded-full border border-[#ff1e8a]/40 bg-[#ff1e8a]/15 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#ff85c0]">
                     {NAV_ITEMS.find((i) => i.id === activePage)?.label}
                   </span>
                   <MobileNavToggle

@@ -46,8 +46,8 @@ export default function PlatformReactions({ activeTrack, onPlayInBar }) {
           className="relative p-6 sm:p-7 lg:col-span-6"
         >
           <BorderBeam duration={10} colorFrom="#22d3ee" colorTo="#ff1e8a" />
-          <div className="flex items-center justify-between gap-2">
-            <div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
               <span className="text-[11px] font-bold tracking-[0.2em] text-[#67e8f9] uppercase">
                 Platform Reach
               </span>
@@ -55,7 +55,7 @@ export default function PlatformReactions({ activeTrack, onPlayInBar }) {
                 STREAMING DOMINANCE
               </h3>
             </div>
-            <div className="text-right">
+            <div className="shrink-0 sm:text-right">
               <div className="font-display text-3xl text-[#4ade80]">
                 <NumberTicker value={3.5} decimals={1} suffix="B+" />
               </div>
@@ -129,13 +129,13 @@ export default function PlatformReactions({ activeTrack, onPlayInBar }) {
                     whileHover={{ y: -4 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => onPlayInBar(mood.trackId)}
-                    className={`group flex cursor-pointer flex-col justify-between rounded-2xl border p-4 text-left transition ${
+                    className={`group flex min-w-0 cursor-pointer flex-col justify-between rounded-2xl border p-3.5 text-left transition ${
                       isPlaying
                         ? 'border-[#ff1e8a] bg-[#ff1e8a]/15 shadow-[0_0_22px_rgba(255,30,138,0.28)]'
                         : 'border-white/12 bg-white/[0.03] hover:border-white/30 hover:bg-white/[0.06]'
                     }`}
                   >
-                    <div>
+                    <div className="min-w-0">
                       <span
                         className="inline-block h-2 w-2 rounded-full"
                         style={{
@@ -143,14 +143,14 @@ export default function PlatformReactions({ activeTrack, onPlayInBar }) {
                           boxShadow: `0 0 10px ${mood.accent}`,
                         }}
                       />
-                      <h4 className="font-display mt-2.5 text-lg leading-tight tracking-wide text-white uppercase">
+                      <h4 className="font-display mt-2.5 text-base leading-tight tracking-wide text-white uppercase sm:text-lg">
                         {mood.title}
                       </h4>
                       <p className="mt-1 text-[11px] text-white/55">{mood.vibe}</p>
                     </div>
-                    <div className="mt-3 flex items-center justify-between text-[11px] font-bold">
-                      <span className="text-white/45">{mood.trackCount}</span>
-                      <span style={{ color: mood.accent }}>
+                    <div className="mt-3 flex items-center justify-between gap-2 text-[11px] font-bold">
+                      <span className="truncate text-white/45">{mood.trackCount}</span>
+                      <span className="shrink-0" style={{ color: mood.accent }}>
                         {isPlaying ? '♪ Live' : 'Play ▶'}
                       </span>
                     </div>
@@ -162,7 +162,7 @@ export default function PlatformReactions({ activeTrack, onPlayInBar }) {
 
           {/* Interactive Fan Reaction Pulse */}
           <div className="relative mt-6 border-t border-white/10 pt-5">
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <span className="text-[11px] font-bold tracking-[0.18em] text-white/55 uppercase">
                 Live Fan Vibe Pulse
               </span>
@@ -171,26 +171,26 @@ export default function PlatformReactions({ activeTrack, onPlayInBar }) {
               </span>
             </div>
 
-            <div className="relative grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <div className="relative grid grid-cols-2 gap-2.5">
               {FAN_REACTIONS.map((reaction) => (
                 <motion.button
                   key={reaction.id}
                   type="button"
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.92 }}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.94 }}
                   onClick={() => handleReact(reaction)}
-                  className="relative flex cursor-pointer items-center justify-between rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 transition hover:border-white/30 hover:bg-white/[0.08]"
+                  className="relative flex min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 transition hover:border-white/30 hover:bg-white/[0.08]"
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="text-base" aria-hidden="true">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="shrink-0 text-base" aria-hidden="true">
                       {reaction.emoji}
                     </span>
-                    <span className="text-xs font-bold text-white">
+                    <span className="truncate text-xs font-bold text-white">
                       {reaction.label}
                     </span>
                   </div>
                   <span
-                    className="font-display text-sm tabular-nums"
+                    className="font-display shrink-0 text-sm tabular-nums"
                     style={{ color: reaction.color }}
                   >
                     {(counts[reaction.id] ?? reaction.initialCount).toLocaleString()}

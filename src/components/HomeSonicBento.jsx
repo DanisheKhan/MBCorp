@@ -77,35 +77,37 @@ export default function HomeSonicBento({
           </div>
 
           {/* Concentric Orbit Stage */}
-          <div className="relative mt-4 flex h-[280px] items-center justify-center overflow-hidden">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute h-40 w-40 rounded-full bg-gradient-to-tr from-[#ff1e8a]/25 via-[#a855f7]/20 to-[#22d3ee]/20 blur-2xl"
-            />
+          <div className="relative mt-4 flex h-[230px] items-center justify-center overflow-hidden sm:h-[280px]">
+            <div className="relative flex h-[280px] w-[280px] scale-[0.76] items-center justify-center sm:scale-100">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute h-40 w-40 rounded-full bg-gradient-to-tr from-[#ff1e8a]/25 via-[#a855f7]/20 to-[#22d3ee]/20 blur-2xl"
+              />
 
-            <OrbitingCircles items={SONIC_ORBIT_OUTER} radius={112} duration={26} />
-            <OrbitingCircles
-              items={SONIC_ORBIT_INNER}
-              radius={70}
-              duration={18}
-              reverse
-            />
+              <OrbitingCircles items={SONIC_ORBIT_OUTER} radius={112} duration={26} />
+              <OrbitingCircles
+                items={SONIC_ORBIT_INNER}
+                radius={70}
+                duration={18}
+                reverse
+              />
 
-            {/* Central Spinning Vinyl Hub */}
-            <motion.button
-              type="button"
-              onClick={handleRandomHit}
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.95 }}
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 9, ease: 'linear' }}
-              aria-label="Spin random Meet Bros hit"
-              className="vinyl-surface relative z-20 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-white/25"
-            >
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#ff1e8a] to-[#a855f7] font-display text-[10px] tracking-wider text-white">
-                MB
-              </span>
-            </motion.button>
+              {/* Central Spinning Vinyl Hub */}
+              <motion.button
+                type="button"
+                onClick={handleRandomHit}
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.95 }}
+                animate={{ rotate: 360 }}
+                transition={{ repeat: Infinity, duration: 9, ease: 'linear' }}
+                aria-label="Spin random Meet Bros hit"
+                className="vinyl-surface relative z-20 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-white/25"
+              >
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#ff1e8a] to-[#a855f7] font-display text-[10px] tracking-wider text-white">
+                  MB
+                </span>
+              </motion.button>
+            </div>
           </div>
         </SpotlightCard>
 
@@ -198,24 +200,24 @@ export default function HomeSonicBento({
             </h3>
           </div>
 
-          <div className="mt-6 grid grid-cols-3 gap-3">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5">
-              <div className="font-display text-2xl text-[#4ade80] sm:text-3xl">
+          <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+            <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.03] p-2.5 sm:p-3.5">
+              <div className="font-display text-xl text-[#4ade80] sm:text-3xl">
                 <NumberTicker value={2.8} decimals={1} suffix="B+" />
               </div>
-              <div className="mt-1 text-[11px] text-white/55">Total Views</div>
+              <div className="mt-1 truncate text-[10px] text-white/55 sm:text-[11px]">Total Views</div>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5">
-              <div className="font-display text-2xl text-[#22d3ee] sm:text-3xl">
+            <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.03] p-2.5 sm:p-3.5">
+              <div className="font-display text-xl text-[#22d3ee] sm:text-3xl">
                 <NumberTicker value={60} suffix="+" />
               </div>
-              <div className="mt-1 text-[11px] text-white/55">Film Albums</div>
+              <div className="mt-1 truncate text-[10px] text-white/55 sm:text-[11px]">Film Albums</div>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5">
-              <div className="font-display text-2xl text-[#ff4da6] sm:text-3xl">
+            <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.03] p-2.5 sm:p-3.5">
+              <div className="font-display text-xl text-[#ff4da6] sm:text-3xl">
                 <NumberTicker value={128} />
               </div>
-              <div className="mt-1 text-[11px] text-white/55">Sweet BPM</div>
+              <div className="mt-1 truncate text-[10px] text-white/55 sm:text-[11px]">Sweet BPM</div>
             </div>
           </div>
 
@@ -274,7 +276,7 @@ export default function HomeSonicBento({
           </div>
 
           <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <Dock>
+            <Dock className="max-w-full overflow-x-auto sm:overflow-visible">
               {(mouseX) =>
                 CRATE_DOCK_ITEMS.map((item) => (
                   <DockIcon

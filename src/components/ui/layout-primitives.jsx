@@ -48,8 +48,8 @@ export function SectionHeader({
         className,
       )}
     >
-      <div>
-        <HeadingTag className="flex flex-wrap items-baseline gap-3">
+      <div className="min-w-0">
+        <HeadingTag className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
           <span
             className={cn(
               'font-display tracking-wide text-white uppercase',
@@ -130,7 +130,7 @@ export function PillTabs({
   return (
     <div
       className={cn(
-        'inline-flex flex-wrap gap-1.5 rounded-full border border-white/12 bg-[#0b0915]/85 p-1.5 backdrop-blur-md',
+        'inline-flex max-w-full flex-wrap gap-1.5 rounded-2xl border border-white/12 bg-[#0b0915]/85 p-1.5 backdrop-blur-md sm:rounded-full',
         className,
       )}
     >
