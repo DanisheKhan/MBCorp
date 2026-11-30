@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { WINNING_SOUNDTRACKS } from '../data/siteData';
 import { BorderBeam } from './ui/magic-ui';
-import { BlurText, SpotlightCard, TiltedCard } from './ui/react-bits';
+import { SpotlightCard, TiltedCard } from './ui/react-bits';
+import { PillTabs, SectionHeader } from './ui/layout-primitives';
 
 export default function WinningSoundtracks({ activeTrack, onPlayInBar }) {
   const [selectedId, setSelectedId] = useState(WINNING_SOUNDTRACKS[0].id);
@@ -12,57 +13,27 @@ export default function WinningSoundtracks({ activeTrack, onPlayInBar }) {
   const isPlaying = activeTrack?.id === current.trackId;
 
   return (
-    <section className="mt-20">
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.5 }}
-        className="mb-8 flex flex-wrap items-end justify-between gap-4"
-      >
-        <div>
-          <div className="flex items-baseline gap-3">
-            <h2 className="font-display text-4xl tracking-wide text-white uppercase sm:text-5xl">
-              WINNING
-            </h2>
-            <span className="font-serif-accent text-4xl text-[#ff3b9a] sm:text-5xl">
-              soundtracks
-            </span>
-          </div>
-          <p className="mt-2 max-w-xl text-sm text-white/60 sm:text-base">
-            <BlurText text="Select an honoured film to inspect the award story and spin its flagship track." />
-          </p>
-        </div>
-      </motion.div>
+    <section>
+      <SectionHeader
+        primary="WINNING"
+        accent="soundtracks"
+        subtitle="Select an honoured film to inspect the award story and spin its flagship track."
+        blurSubtitle
+        className="mb-6"
+      />
 
       {/* Film Selector Tabs */}
-      <div className="mb-6 flex flex-wrap gap-2.5">
-        {WINNING_SOUNDTRACKS.map((item) => {
-          const isSelected = item.id === selectedId;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setSelectedId(item.id)}
-              className={`relative cursor-pointer rounded-full px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
-                isSelected
-                  ? 'text-[#09080f]'
-                  : 'border border-white/15 bg-white/[0.04] text-white/75 hover:border-white/30 hover:text-white'
-              }`}
-            >
-              {isSelected && (
-                <motion.span
-                  layoutId="winning-soundtrack-pill"
-                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-[#facc15] shadow-[0_0_24px_rgba(250,204,21,0.38)]"
-                />
-              )}
-              <span className="relative z-10">
-                {item.film} &middot; {item.year}
-              </span>
-            </button>
-          );
-        })}
+      <div className="mb-6">
+        <PillTabs
+          layoutId="winning-soundtrack-pill"
+          variant="gold"
+          value={selectedId}
+          onChange={setSelectedId}
+          items={WINNING_SOUNDTRACKS.map((item) => ({
+            id: item.id,
+            label: `${item.film} · ${item.year}`,
+          }))}
+        />
       </div>
 
       <TiltedCard maxTilt={3.5}>

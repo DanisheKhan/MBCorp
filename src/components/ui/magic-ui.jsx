@@ -61,7 +61,7 @@ export function NumberTicker({
     damping: 36,
     stiffness: 110,
   });
-  const isInView = useInView(ref, { once: true, margin: '-40px' });
+  const isInView = useInView(ref, { once: true, margin: '0px' });
 
   useEffect(() => {
     if (isInView) {

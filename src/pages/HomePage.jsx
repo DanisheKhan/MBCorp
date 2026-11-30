@@ -10,6 +10,7 @@ import HomeSonicBento from '../components/HomeSonicBento';
 import HomeErasSpotlight from '../components/HomeErasSpotlight';
 import { HoverEffectCard, HoverEffectGrid } from '../components/ui/aceternity-cards';
 import { BorderBeam, MiniEqualizer, NumberTicker } from '../components/ui/magic-ui';
+import { SectionHeader } from '../components/ui/layout-primitives';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -47,7 +48,7 @@ export default function HomePage({
   ];
 
   return (
-    <div>
+    <div className="pb-16 sm:pb-20">
       {/* HERO SECTION */}
       <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-20 lg:px-8 lg:pt-24">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
@@ -236,20 +237,7 @@ export default function HomePage({
 
       {/* THE 1B CLUB */}
       <section className="mx-auto mt-20 max-w-6xl px-4 sm:mt-24 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="mb-8 flex items-baseline gap-3"
-        >
-          <h2 className="font-display text-4xl tracking-wide text-white uppercase sm:text-5xl">
-            THE
-          </h2>
-          <span className="font-serif-accent text-4xl text-[#ff3b9a] sm:text-5xl">
-            1B club
-          </span>
-        </motion.div>
+        <SectionHeader primary="THE" accent="1B club" />
 
         <div
           onMouseLeave={() => setHoveredClubIdx(null)}
@@ -341,20 +329,7 @@ export default function HomePage({
 
       {/* EXPLORE KARO */}
       <section className="mx-auto mt-20 max-w-6xl px-4 sm:mt-24 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="mb-8 flex items-baseline gap-3"
-        >
-          <h2 className="font-display text-4xl tracking-wide text-white uppercase sm:text-5xl">
-            EXPLORE
-          </h2>
-          <span className="font-serif-accent text-4xl text-[#ff3b9a] sm:text-5xl">
-            karo
-          </span>
-        </motion.div>
+        <SectionHeader primary="EXPLORE" accent="karo" />
 
         <HoverEffectGrid
           layoutId="explore-karo-hover"

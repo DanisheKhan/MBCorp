@@ -6,7 +6,8 @@ import {
   PLATFORM_TELEMETRY,
 } from '../data/siteData';
 import { BorderBeam, NumberTicker } from './ui/magic-ui';
-import { BlurText, SpotlightCard } from './ui/react-bits';
+import { SpotlightCard } from './ui/react-bits';
+import { SectionHeader } from './ui/layout-primitives';
 
 export default function PlatformReactions({ activeTrack, onPlayInBar }) {
   const burstSeqRef = useRef(0);
@@ -30,26 +31,13 @@ export default function PlatformReactions({ activeTrack, onPlayInBar }) {
   };
 
   return (
-    <section className="mx-auto mt-20 max-w-6xl px-4 sm:mt-24 sm:px-6 lg:px-8">
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.5 }}
-        className="mb-8"
-      >
-        <div className="flex items-baseline gap-3">
-          <h2 className="font-display text-4xl tracking-wide text-white uppercase sm:text-5xl">
-            CHART
-          </h2>
-          <span className="font-serif-accent text-4xl text-[#ff3b9a] sm:text-5xl">
-            telemetry
-          </span>
-        </div>
-        <p className="mt-2 max-w-2xl text-sm text-white/60 sm:text-base">
-          <BlurText text="Streaming momentum across global platforms, instant mood mixes, and live listener energy." />
-        </p>
-      </motion.div>
+    <section>
+      <SectionHeader
+        primary="CHART"
+        accent="telemetry"
+        subtitle="Streaming momentum across global platforms, instant mood mixes, and live listener energy."
+        blurSubtitle
+      />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left: Platform Streaming Telemetry */}

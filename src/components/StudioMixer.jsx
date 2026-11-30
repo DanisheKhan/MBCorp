@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { STUDIO_TRACK_STEMS } from '../data/siteData';
 import { BorderBeam } from './ui/magic-ui';
 import { ShinyText } from './ui/react-bits';
+import { PillTabs, SectionHeader } from './ui/layout-primitives';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -66,50 +67,26 @@ export default function StudioMixer() {
   }).length;
 
   return (
-    <section
-      ref={sectionRef}
-      className="mx-auto mt-20 max-w-6xl px-4 sm:mt-24 sm:px-6 lg:px-8"
-    >
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div className="flex items-baseline gap-3">
-            <h2 className="font-display text-4xl tracking-wide text-white uppercase sm:text-5xl">
-              STUDIO
-            </h2>
-            <span className="font-serif-accent text-4xl text-[#ff3b9a] sm:text-5xl">
-              console
-            </span>
-          </div>
-          <p className="mt-2 max-w-xl text-sm text-white/60 sm:text-base">
-            Break down the signature Meet Bros stem architecture. Solo, mute,
-            and ride the faders across four production layers.
-          </p>
-        </div>
-
-        {/* Track Preset Pills */}
-        <div className="flex flex-wrap gap-2">
-          {STUDIO_TRACK_STEMS.map((track, idx) => {
-            const isSelected = idx === trackIndex;
-            return (
-              <button
-                key={track.id}
-                type="button"
-                onClick={() => handleSelectTrack(idx)}
-                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                  isSelected
-                    ? 'bg-gradient-to-r from-[#ff1e8a] to-[#a855f7] text-white shadow-[0_0_20px_rgba(255,30,138,0.4)]'
-                    : 'border border-white/15 bg-white/[0.04] text-white/75 hover:border-white/35 hover:text-white'
-                }`}
-              >
-                {track.title}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+    <section ref={sectionRef}>
+      <SectionHeader
+        primary="STUDIO"
+        accent="console"
+        subtitle="Break down the signature Meet Bros stem architecture. Solo, mute, and ride the faders across four production layers."
+        action={
+          <PillTabs
+            layoutId="studio-console-preset"
+            value={String(trackIndex)}
+            onChange={(val) => handleSelectTrack(Number(val))}
+            items={STUDIO_TRACK_STEMS.map((track, idx) => ({
+              id: String(idx),
+              label: track.title,
+            }))}
+          />
+        }
+      />
 
       {/* Console Shell */}
-      <div className="mixer-deck relative isolate rounded-3xl border border-white/12 bg-[#0a0814]/90 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl sm:p-7">
+      <div className="mixer-deck relative isolate rounded-3xl border border-white/12 bg-[#0b0915]/85 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl sm:p-8">
         <BorderBeam duration={12} colorFrom="#ff1e8a" colorTo="#22d3ee" />
         {/* Console Status Strip */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">

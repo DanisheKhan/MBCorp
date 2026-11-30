@@ -14,7 +14,8 @@ import {
   NumberTicker,
   OrbitingCircles,
 } from './ui/magic-ui';
-import { ShinyText, SpotlightCard } from './ui/react-bits';
+import { SpotlightCard } from './ui/react-bits';
+import { SectionHeader } from './ui/layout-primitives';
 
 const CRATE_DOCK_ITEMS = [
   { label: 'Top Hits', short: 'TOP', color: '#ff1e8a' },
@@ -39,33 +40,12 @@ export default function HomeSonicBento({
 
   return (
     <section className="mx-auto mt-20 max-w-6xl px-4 sm:mt-24 sm:px-6 lg:px-8">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.5 }}
-        className="mb-8 flex flex-wrap items-end justify-between gap-4"
-      >
-        <div>
-          <div className="flex items-baseline gap-3">
-            <h2 className="font-display text-4xl tracking-wide text-white uppercase sm:text-5xl">
-              THE
-            </h2>
-            <span className="font-serif-accent text-4xl text-[#ff3b9a] sm:text-5xl">
-              sound
-            </span>
-          </div>
-          <p className="mt-2 max-w-xl text-sm text-white/60 sm:text-base">
-            Inside the Meet Bros sonic engine—orbiting genres, live concert
-            cues, and instant crate launches.
-          </p>
-        </div>
-
-        <span className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 text-xs font-semibold tracking-wider uppercase">
-          <ShinyText>Interactive Audio Deck</ShinyText>
-        </span>
-      </motion.div>
+      <SectionHeader
+        primary="THE"
+        accent="sound"
+        subtitle="Inside the Meet Bros sonic engine—orbiting genres, live concert cues, and instant crate launches."
+        badge="Interactive Audio Deck"
+      />
 
       {/* Magic UI Bento Grid */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">

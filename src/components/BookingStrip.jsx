@@ -24,7 +24,7 @@ export default function BookingStrip() {
   };
 
   return (
-    <section className="mt-20">
+    <section>
       <SpotlightCard
         spotlightColor="rgba(255, 30, 138, 0.22)"
         className="relative p-6 sm:p-8 lg:p-10"

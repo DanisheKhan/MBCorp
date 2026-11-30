@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CRATE_CATEGORIES, CRATE_TRACKS } from '../data/siteData';
 import StudioMixer from '../components/StudioMixer';
 import PlatformReactions from '../components/PlatformReactions';
 import { MiniEqualizer } from '../components/ui/magic-ui';
+import { PageNextStep, PageShell, PillTabs, SectionHeader } from '../components/ui/layout-primitives';
 
 export default function MusicPage({
   activeTrack,
@@ -10,7 +12,9 @@ export default function MusicPage({
   activeCategory = 'Top Hits',
   onSelectCategory,
   onPlayInBar,
+  onNavigate,
 }) {
+  const [hoveredTrackId, setHoveredTrackId] = useState(null);
   const tracks = CRATE_TRACKS[activeCategory] || CRATE_TRACKS['Top Hits'];
   const setActiveCategory = (category) => onSelectCategory?.(category);
 
@@ -23,55 +27,24 @@ export default function MusicPage({
   };
 
   return (
-    <div className="pb-12">
-      <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <div className="flex items-baseline gap-3">
-          <h1 className="font-display text-5xl tracking-wide text-white uppercase sm:text-6xl">
-            THE
-          </h1>
-          <span className="font-serif-accent text-5xl text-[#ff3b9a] sm:text-6xl">
-            crate
-          </span>
-        </div>
-        <p className="mt-4 max-w-xl text-base text-white/65 sm:text-lg">
-          Tap a vinyl to play it. Tap the spinning record again to open it on
-          YouTube.
-        </p>
-      </motion.div>
+    <PageShell>
+      <section>
+        <SectionHeader
+          as="h1"
+          primary="THE"
+          accent="crate"
+          subtitle="Tap a vinyl to play it. Tap the spinning record again to open it on YouTube."
+          className="mb-6"
+        />
 
-      {/* Category Filter Pills */}
-      <div className="mt-8 flex flex-wrap gap-2.5">
-        {CRATE_CATEGORIES.map((category) => {
-          const isSelected = activeCategory === category;
-          return (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setActiveCategory(category)}
-              className={`relative cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                isSelected
-                  ? 'text-[#09080f]'
-                  : 'border border-white/15 bg-white/[0.04] text-white/75 hover:border-white/30 hover:text-white'
-              }`}
-            >
-              {isSelected && (
-                <motion.span
-                  layoutId="crate-category-pill"
-                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-[#d9f99d] shadow-[0_0_22px_rgba(217,249,157,0.35)]"
-                />
-              )}
-              <span className="relative z-10">{category}</span>
-            </button>
-          );
-        })}
-      </div>
+        {/* Category Filter Pills */}
+        <PillTabs
+          layoutId="crate-category-pill"
+          variant="lime"
+          value={activeCategory}
+          onChange={setActiveCategory}
+          items={CRATE_CATEGORIES}
+        />
 
       {/* Vinyl Crate Grid */}
       <AnimatePresence mode="wait">
@@ -81,92 +54,202 @@ export default function MusicPage({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.28 }}
-          className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5"
+          onMouseLeave={() => setHoveredTrackId(null)}
+          className="mt-12 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-5"
         >
           {tracks.map((track, idx) => {
             const isPlaying = activeTrack?.id === track.id;
+            const isHovered = hoveredTrackId === track.id;
+            const isDimmed = hoveredTrackId !== null && !isHovered && !isPlaying;
 
             return (
               <motion.button
                 key={track.id}
                 type="button"
                 initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                whileHover={{ y: -6 }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                animate={{
+                  opacity: isDimmed ? 0.45 : 1,
+                  scale: isDimmed ? 0.96 : 1,
+                }}
+                whileHover={{ y: -8 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ duration: 0.3, delay: isDimmed ? 0 : idx * 0.04 }}
+                onMouseEnter={() => setHoveredTrackId(track.id)}
                 onClick={() => handleVinylTap(track)}
-                className="group relative flex cursor-pointer flex-col items-center rounded-3xl border border-transparent p-3 text-center transition-colors duration-300 hover:border-white/15 hover:bg-white/[0.03] hover:shadow-[0_14px_38px_rgba(0,0,0,0.55)] focus:outline-none"
+                className="group relative flex cursor-pointer flex-col items-center text-center focus:outline-none"
               >
                 {/* Vinyl Disc Container */}
-                <div className="relative w-full max-w-[180px] p-1.5">
-                  {/* Hover or Active ambient aura */}
+                <div className="relative w-full max-w-[180px] p-2">
+                  {/* Circular neon ambient halo */}
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute inset-0 rounded-full blur-xl transition-opacity duration-300 ${
-                      isPlaying ? 'opacity-100' : 'opacity-0 group-hover:opacity-65'
+                    className={`pointer-events-none absolute -inset-2 rounded-full blur-2xl transition-opacity duration-300 ${
+                      isPlaying
+                        ? 'opacity-95'
+                        : isHovered
+                          ? 'opacity-80'
+                          : 'opacity-0'
                     }`}
                     style={{ backgroundColor: track.glow }}
                   />
 
+                  {/* Concentric circular sonic pulse ring on hover/play */}
+                  {(isHovered || isPlaying) && (
+                    <motion.div
+                      aria-hidden="true"
+                      initial={{ opacity: 0.65, scale: 0.95 }}
+                      animate={{
+                        opacity: [0.65, 0, 0.65],
+                        scale: [0.96, 1.14, 0.96],
+                      }}
+                      transition={{
+                        repeat: Infinity,
+                        duration: isPlaying ? 1.8 : 2.4,
+                        ease: 'easeInOut',
+                      }}
+                      className="pointer-events-none absolute inset-0 rounded-full border-2"
+                      style={{ borderColor: track.color }}
+                    />
+                  )}
+
+                  {/* Turntable Tonearm Needle */}
                   <motion.div
-                    whileHover={!isPlaying ? { scale: 1.05, rotate: 18 } : { scale: 1.03 }}
-                    animate={isPlaying ? { rotate: 360 } : { rotate: 0 }}
+                    aria-hidden="true"
+                    initial={false}
+                    animate={{
+                      rotate: isPlaying ? 6 : isHovered ? 2 : -26,
+                      opacity: isPlaying || isHovered ? 1 : 0.35,
+                    }}
+                    transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+                    style={{ transformOrigin: '82% 14%' }}
+                    className="pointer-events-none absolute -top-2 -right-2 z-20 h-16 w-16"
+                  >
+                    <svg viewBox="0 0 64 64" fill="none" className="h-full w-full drop-shadow-md">
+                      <circle cx="52" cy="10" r="4.5" fill="#e4e4e7" stroke="#18181b" strokeWidth="1.5" />
+                      <path
+                        d="M52 14L44 38L32 48"
+                        stroke="rgba(255,255,255,0.85)"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <rect
+                        x="26"
+                        y="45"
+                        width="8"
+                        height="5"
+                        rx="1.5"
+                        transform="rotate(-38 26 45)"
+                        fill={track.color}
+                      />
+                    </svg>
+                  </motion.div>
+
+                  {/* Circular Vinyl Disc */}
+                  <motion.div
+                    animate={
+                      isPlaying
+                        ? { rotate: 360, scale: 1.05 }
+                        : isHovered
+                          ? { rotate: 28, scale: 1.07 }
+                          : { rotate: 0, scale: 1 }
+                    }
                     transition={
                       isPlaying
-                        ? { repeat: Infinity, duration: 3.6, ease: 'linear' }
+                        ? {
+                            rotate: { repeat: Infinity, duration: 3.4, ease: 'linear' },
+                            scale: { type: 'spring', stiffness: 260, damping: 20 },
+                          }
                         : { type: 'spring', stiffness: 260, damping: 20 }
                     }
                     className="vinyl-surface relative flex aspect-square w-full items-center justify-center rounded-full"
                     style={
-                      isPlaying
+                      isPlaying || isHovered
                         ? {
-                            boxShadow: `0 0 0 2.5px ${track.color}, 0 0 36px ${track.glow}`,
+                            boxShadow: `0 0 0 2px ${track.color}, 0 0 34px ${track.glow}`,
                           }
                         : undefined
                     }
                   >
                     {/* Subtle vinyl highlight groove rings */}
-                    <div className="pointer-events-none absolute inset-4 rounded-full border border-white/[0.06]" />
-                    <div className="pointer-events-none absolute inset-8 rounded-full border border-white/[0.05]" />
+                    <div className="pointer-events-none absolute inset-4 rounded-full border border-white/[0.07]" />
+                    <div className="pointer-events-none absolute inset-8 rounded-full border border-white/[0.06]" />
 
                     {/* Center Colored Label */}
                     <div
-                      className="relative flex h-[34%] w-[34%] items-center justify-center rounded-full shadow-inner transition-transform duration-300 group-hover:scale-105"
+                      className="relative flex h-[34%] w-[34%] items-center justify-center rounded-full shadow-inner transition-transform duration-300 group-hover:scale-110"
                       style={{ backgroundColor: track.color }}
                     >
-                      <span className="font-display text-lg text-[#09080f] sm:text-xl">
-                        {track.letter}
-                      </span>
-                      <span className="absolute h-2 w-2 rounded-full bg-[#09080f]/85" />
+                      {isHovered && !isPlaying ? (
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 12 12"
+                          fill="#09080f"
+                          aria-hidden="true"
+                          className="translate-x-[1px]"
+                        >
+                          <path d="M2.5 1.8L10 6L2.5 10.2V1.8Z" />
+                        </svg>
+                      ) : (
+                        <>
+                          <span className="font-display text-lg text-[#09080f] sm:text-xl">
+                            {track.letter}
+                          </span>
+                          <span className="absolute h-2 w-2 rounded-full bg-[#09080f]/85" />
+                        </>
+                      )}
                     </div>
                   </motion.div>
                 </div>
 
                 {/* Track Info */}
-                <h2 className="font-display mt-4 text-lg tracking-wide text-white uppercase transition-colors group-hover:text-[#ff4da6] sm:text-xl">
+                <h2
+                  className="font-display mt-4 text-lg tracking-wide uppercase transition-colors duration-200 sm:text-xl"
+                  style={{
+                    color: isPlaying || isHovered ? track.color : '#ffffff',
+                  }}
+                >
                   {track.title}
                 </h2>
-                <p className="mt-0.5 text-xs text-white/55">{track.subtitle}</p>
+                <p className="mt-0.5 text-xs text-white/55 transition-colors group-hover:text-white/75">
+                  {track.subtitle}
+                </p>
                 {track.metric && (
                   <p className="font-display mt-1 text-base tracking-wide text-[#fef08a]">
                     {track.metric}
                   </p>
                 )}
 
-                <div className="mt-1.5 h-4">
+                <div className="mt-2 h-6">
                   {isPlaying ? (
                     <motion.span
                       initial={{ opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.18em] text-[#ff85c0] uppercase"
+                      className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] uppercase"
+                      style={{
+                        borderColor: `${track.color}66`,
+                        backgroundColor: `${track.color}1a`,
+                        color: track.color,
+                      }}
                     >
                       <MiniEqualizer active color={track.color} />
-                      <span>Tap again → YouTube ↗</span>
+                      <span>YouTube ↗</span>
                     </motion.span>
                   ) : (
-                    <span className="inline-block text-[10px] font-bold tracking-[0.16em] text-white/45 uppercase opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                      Tap to spin ▶
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] uppercase transition-all duration-200 ${
+                        isHovered
+                          ? 'translate-y-0 opacity-100'
+                          : 'translate-y-1 opacity-0'
+                      }`}
+                      style={{
+                        borderColor: `${track.color}55`,
+                        backgroundColor: `${track.color}14`,
+                        color: track.color,
+                      }}
+                    >
+                      Spin ▶
                     </span>
                   )}
                 </div>
@@ -175,13 +258,23 @@ export default function MusicPage({
           })}
         </motion.div>
       </AnimatePresence>
-      </div>
+      </section>
 
       {/* STUDIO STEM CONSOLE */}
       <StudioMixer />
 
       {/* CHART TELEMETRY & VIBE REACTIONS */}
       <PlatformReactions activeTrack={activeTrack} onPlayInBar={onPlayInBar} />
-    </div>
+
+      <PageNextStep
+        eyebrow="Next Chapter"
+        title="TROPHY SHELF & HONOURS"
+        description="Explore Filmfare, IIFA and TOIFA wins, radial record books, and winning soundtracks."
+        ctaLabel="View Awards"
+        targetPage="awards"
+        onNavigate={onNavigate}
+        accentColor="#facc15"
+      />
+    </PageShell>
   );
 }

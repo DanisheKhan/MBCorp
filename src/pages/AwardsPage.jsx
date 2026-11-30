@@ -3,6 +3,7 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { AWARDS_LIST } from '../data/siteData';
 import RecordMilestones from '../components/RecordMilestones';
 import WinningSoundtracks from '../components/WinningSoundtracks';
+import { PageNextStep, PageShell, SectionHeader } from '../components/ui/layout-primitives';
 
 function AwardBadgeIcon({ type }) {
   if (type === 'star') {
@@ -90,7 +91,7 @@ function TrophyCard({ award, index }) {
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="group relative isolate h-full overflow-hidden rounded-2xl border border-amber-400/30 bg-[#0d0a14]/90 p-3 shadow-[0_14px_38px_rgba(0,0,0,0.6)] transition-colors duration-300 hover:border-amber-400/80 hover:shadow-[0_20px_48px_rgba(250,204,21,0.22)]"
+        className="group relative isolate h-full overflow-hidden rounded-2xl border border-amber-400/30 bg-[#0b0915]/90 p-3 shadow-[0_14px_38px_rgba(0,0,0,0.6)] transition-colors duration-300 hover:border-amber-400/80 hover:shadow-[0_20px_48px_rgba(250,204,21,0.22)]"
       >
         <div
           aria-hidden="true"
@@ -132,26 +133,20 @@ function TrophyCard({ award, index }) {
   );
 }
 
-export default function AwardsPage({ activeTrack, onPlayInBar }) {
+export default function AwardsPage({ activeTrack, onPlayInBar, onNavigate }) {
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-10 pb-8 sm:px-6 sm:pt-14 lg:px-8">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <div className="flex items-baseline gap-3">
-          <h1 className="font-display text-5xl tracking-wide text-white uppercase sm:text-6xl">
-            TROPHY
-          </h1>
-          <span className="font-serif-accent text-5xl text-[#ff3b9a] sm:text-6xl">
-            shelf
-          </span>
-        </div>
+    <PageShell>
+      {/* Header & Trophy Grid */}
+      <section>
+        <SectionHeader
+          as="h1"
+          primary="TROPHY"
+          accent="shelf"
+          className="mb-6"
+        />
 
         {/* Giant Hero Callout */}
-        <div className="mt-6">
+        <div>
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -164,20 +159,30 @@ export default function AwardsPage({ activeTrack, onPlayInBar }) {
             major awards across Filmfare, IIFA and more.
           </p>
         </div>
-      </motion.div>
 
-      {/* Awards Grid */}
-      <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {AWARDS_LIST.map((award, idx) => (
-          <TrophyCard key={award.id} award={award} index={idx} />
-        ))}
-      </div>
+        {/* Balanced 4-Column Trophy Grid */}
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {AWARDS_LIST.map((award, idx) => (
+            <TrophyCard key={award.id} award={award} index={idx} />
+          ))}
+        </div>
+      </section>
 
       {/* RECORD BOOKS — ANIMATED MILESTONE RINGS */}
       <RecordMilestones />
 
       {/* WINNING SOUNDTRACKS SPOTLIGHT */}
       <WinningSoundtracks activeTrack={activeTrack} onPlayInBar={onPlayInBar} />
-    </div>
+
+      <PageNextStep
+        eyebrow="Next Chapter"
+        title="ENTER THE MB CORP UNIVERSE"
+        description="Discover all five entertainment divisions, MB Music Academy, and Live 101 bookings."
+        ctaLabel="Explore Universe"
+        targetPage="universe"
+        onNavigate={onNavigate}
+        accentColor="#a855f7"
+      />
+    </PageShell>
   );
 }

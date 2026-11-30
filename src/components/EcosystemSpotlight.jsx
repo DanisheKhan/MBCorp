@@ -2,60 +2,33 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ECOSYSTEM_PILLARS } from '../data/siteData';
 import { BorderBeam } from './ui/magic-ui';
-import { BlurText, SpotlightCard } from './ui/react-bits';
+import { SpotlightCard } from './ui/react-bits';
+import { PillTabs, SectionHeader } from './ui/layout-primitives';
 
 export default function EcosystemSpotlight() {
   const [activeTab, setActiveTab] = useState('academy');
   const current = ECOSYSTEM_PILLARS[activeTab];
 
   return (
-    <section className="mt-20">
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.5 }}
-        className="mb-8 flex flex-wrap items-end justify-between gap-4"
-      >
-        <div>
-          <div className="flex items-baseline gap-3">
-            <h2 className="font-display text-4xl tracking-wide text-white uppercase sm:text-5xl">
-              ECOSYSTEM
-            </h2>
-            <span className="font-serif-accent text-4xl text-[#ff3b9a] sm:text-5xl">
-              in motion
-            </span>
-          </div>
-          <p className="mt-2 max-w-2xl text-sm text-white/60 sm:text-base">
-            <BlurText text="Zoom into how MB Music Academy trains creators while Live 101 books thousands of stages." />
-          </p>
-        </div>
-
-        <div className="flex gap-2 rounded-full border border-white/12 bg-white/[0.03] p-1.5 backdrop-blur-md">
-          {Object.values(ECOSYSTEM_PILLARS).map((pillar) => {
-            const isSelected = activeTab === pillar.id;
-            return (
-              <button
-                key={pillar.id}
-                type="button"
-                onClick={() => setActiveTab(pillar.id)}
-                className={`relative cursor-pointer rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
-                  isSelected ? 'text-white' : 'text-white/65 hover:text-white'
-                }`}
-              >
-                {isSelected && (
-                  <motion.span
-                    layoutId="ecosystem-pillar-pill"
-                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#a855f7] to-[#22d3ee] shadow-[0_0_20px_rgba(168,85,247,0.45)]"
-                  />
-                )}
-                <span className="relative z-10">{pillar.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </motion.div>
+    <section>
+      <SectionHeader
+        primary="ECOSYSTEM"
+        accent="in motion"
+        subtitle="Zoom into how MB Music Academy trains creators while Live 101 books thousands of stages."
+        blurSubtitle
+        action={
+          <PillTabs
+            layoutId="ecosystem-pillar-pill"
+            variant="cyan"
+            value={activeTab}
+            onChange={setActiveTab}
+            items={Object.values(ECOSYSTEM_PILLARS).map((p) => ({
+              id: p.id,
+              label: p.label,
+            }))}
+          />
+        }
+      />
 
       <SpotlightCard
         spotlightColor={`${current.accent}2e`}

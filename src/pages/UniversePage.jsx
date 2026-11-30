@@ -6,41 +6,32 @@ import BookingStrip from '../components/BookingStrip';
 import { HoverEffectCard, HoverEffectGrid } from '../components/ui/aceternity-cards';
 import { BorderBeam } from '../components/ui/magic-ui';
 import { SpotlightCard } from '../components/ui/react-bits';
+import { PageNextStep, PageShell, SectionHeader } from '../components/ui/layout-primitives';
 
-export default function UniversePage() {
+export default function UniversePage({ onNavigate }) {
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-10 pb-8 sm:px-6 sm:pt-14 lg:px-8">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <div className="flex items-baseline gap-3">
-          <h1 className="font-display text-5xl tracking-wide text-white uppercase sm:text-6xl">
-            THE
-          </h1>
-          <span className="font-serif-accent text-5xl text-[#ff3b9a] sm:text-6xl">
-            universe
-          </span>
-        </div>
-        <p className="mt-4 max-w-2xl text-base text-white/65 sm:text-lg">
-          More than a music duo. Everything flows from one parent: MB Corp.
-        </p>
-      </motion.div>
+    <PageShell>
+      {/* Header & Org Tree */}
+      <section>
+        <SectionHeader
+          as="h1"
+          primary="THE"
+          accent="universe"
+          subtitle="More than a music duo. Everything flows from one parent: MB Corp."
+        />
 
-      {/* Parent Hub Card */}
-      <motion.div
-        initial={{ opacity: 0, y: 20, scale: 0.97 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        whileHover={{ y: -5 }}
-        transition={{ duration: 0.55, delay: 0.1 }}
-        className="mx-auto mt-10 max-w-md"
-      >
-        <SpotlightCard
-          spotlightColor="rgba(255, 30, 138, 0.22)"
-          className="group relative border-[#ff1e8a]/45 bg-[#0d0a16]/90 p-6 text-center shadow-[0_0_50px_rgba(255,30,138,0.16)]"
+        {/* Parent Hub Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          whileHover={{ y: -5 }}
+          transition={{ duration: 0.55, delay: 0.1 }}
+          className="mx-auto mt-10 max-w-md"
         >
+          <SpotlightCard
+            spotlightColor="rgba(255, 30, 138, 0.22)"
+            className="group relative border-[#ff1e8a]/45 bg-[#0b0915]/90 p-6 text-center shadow-[0_0_50px_rgba(255,30,138,0.16)]"
+          >
           <BorderBeam duration={10} colorFrom="#ff1e8a" colorTo="#22d3ee" />
           <div className="flex items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[0.02] py-6 transition-all duration-300 group-hover:border-[#ff1e8a]/45 group-hover:bg-white/[0.04]">
             <div className="transition-transform duration-300 group-hover:scale-105">
@@ -151,12 +142,23 @@ export default function UniversePage() {
           </motion.div>
         ))}
       </HoverEffectGrid>
+      </section>
 
       {/* ECOSYSTEM IN MOTION */}
       <EcosystemSpotlight />
 
       {/* BOOK THE BROS */}
       <BookingStrip />
-    </div>
+
+      <PageNextStep
+        eyebrow="Back To Stage"
+        title="RETURN TO THE MAIN STAGE"
+        description="Revisit the 1B Club, Sonic DNA Orbit, and Iconic Eras on the Meet Bros home stage."
+        ctaLabel="Back to Home"
+        targetPage="home"
+        onNavigate={onNavigate}
+        accentColor="#ff1e8a"
+      />
+    </PageShell>
   );
 }

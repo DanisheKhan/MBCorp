@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { RECORD_MILESTONES } from '../data/siteData';
 import { BorderBeam, NumberTicker } from './ui/magic-ui';
 import { SpotlightCard } from './ui/react-bits';
+import { SectionHeader } from './ui/layout-primitives';
 
 export default function RecordMilestones() {
   const [celebrated, setCelebrated] = useState(false);
@@ -21,39 +22,23 @@ export default function RecordMilestones() {
   };
 
   return (
-    <section className="mt-20">
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.5 }}
-        className="mb-8 flex flex-wrap items-end justify-between gap-4"
-      >
-        <div>
-          <div className="flex items-baseline gap-3">
-            <h2 className="font-display text-4xl tracking-wide text-white uppercase sm:text-5xl">
-              RECORD
-            </h2>
-            <span className="font-serif-accent text-4xl text-[#ff3b9a] sm:text-5xl">
-              books
-            </span>
-          </div>
-          <p className="mt-2 max-w-xl text-sm text-white/60 sm:text-base">
-            Two decades of chart dominance distilled into animated milestone
-            gauges.
-          </p>
-        </div>
-
-        <motion.button
-          type="button"
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.96 }}
-          onClick={handleCelebrate}
-          className="cursor-pointer rounded-full border border-amber-400/50 bg-amber-400/15 px-5 py-2 text-xs font-extrabold tracking-wider text-amber-200 uppercase shadow-[0_0_24px_rgba(250,204,21,0.22)] transition hover:bg-amber-400/25"
-        >
-          {celebrated ? 'Honours Celebrated ✨' : 'Celebrate Legacy ✨'}
-        </motion.button>
-      </motion.div>
+    <section>
+      <SectionHeader
+        primary="RECORD"
+        accent="books"
+        subtitle="Two decades of chart dominance distilled into animated milestone gauges."
+        action={
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+            onClick={handleCelebrate}
+            className="cursor-pointer rounded-full border border-amber-400/50 bg-amber-400/15 px-5 py-2 text-xs font-extrabold tracking-wider text-amber-200 uppercase shadow-[0_0_24px_rgba(250,204,21,0.22)] transition hover:bg-amber-400/25"
+          >
+            {celebrated ? 'Honours Celebrated ✨' : 'Celebrate Legacy ✨'}
+          </motion.button>
+        }
+      />
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {RECORD_MILESTONES.map((item, idx) => {

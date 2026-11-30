@@ -1,8 +1,12 @@
 import { TextHoverEffect } from './ui/text-hover-effect';
 
-export default function Footer() {
+export default function Footer({ hasActiveTrack = false }) {
   return (
-    <footer className="relative z-10 mx-auto mt-16 w-full max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
+    <footer
+      className={`relative z-10 mx-auto mt-16 w-full max-w-6xl px-4 transition-[padding] duration-300 sm:px-6 lg:px-8 ${
+        hasActiveTrack ? 'pb-28' : 'pb-14'
+      }`}
+    >
       <div className="border-t border-white/10 pt-8 text-center">
         {/* Interactive Text Hover Effect Wordmark */}
         <div className="mx-auto mb-2 flex h-32 w-full max-w-4xl items-center justify-center sm:h-48">

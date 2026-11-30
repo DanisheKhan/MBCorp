@@ -6,6 +6,14 @@
   --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
   --font-serif-accent: "Playfair Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-stage-base: #06050a;
+  --color-stage-card: #0b0915;
+  --color-stage-elevated: #120e22;
+  --color-brand-pink: #ff1e8a;
+  --color-brand-purple: #a855f7;
+  --color-brand-cyan: #22d3ee;
+  --color-brand-lime: #bef264;
+  --color-brand-gold: #facc15;
 }
 
 @layer base {

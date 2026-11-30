@@ -1,34 +1,17 @@
-import { motion } from 'framer-motion';
 import { ICONIC_COLLABS } from '../data/siteData';
 import { InfiniteMovingCards } from './ui/aceternity-cards';
 import { MiniEqualizer } from './ui/magic-ui';
 import { SpotlightCard } from './ui/react-bits';
+import { SectionHeader } from './ui/layout-primitives';
 
 export default function IconicCollabs({ activeTrack, onPlayInBar }) {
   return (
     <section>
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.5 }}
-        className="mb-8 flex flex-wrap items-end justify-between gap-4"
-      >
-        <div>
-          <div className="flex items-baseline gap-3">
-            <h2 className="font-display text-4xl tracking-wide text-white uppercase sm:text-5xl">
-              ICONIC
-            </h2>
-            <span className="font-serif-accent text-4xl text-[#ff3b9a] sm:text-5xl">
-              collabs
-            </span>
-          </div>
-          <p className="mt-2 max-w-2xl text-sm text-white/60 sm:text-base">
-            Vocalists and blockbusters behind Meet Bros&apos; biggest anthems.
-            Hover to pause the reel or tap any card to hear the track.
-          </p>
-        </div>
-      </motion.div>
+      <SectionHeader
+        primary="ICONIC"
+        accent="collabs"
+        subtitle="Vocalists and blockbusters behind Meet Bros' biggest anthems. Hover to pause the reel or tap any card to hear the track."
+      />
 
       <InfiniteMovingCards
         items={ICONIC_COLLABS}

@@ -6,13 +6,14 @@ import IconicCollabs from '../components/IconicCollabs';
 import { HoverEffectCard, HoverEffectGrid } from '../components/ui/aceternity-cards';
 import { BorderBeam } from '../components/ui/magic-ui';
 import { SpotlightCard } from '../components/ui/react-bits';
+import { PageNextStep, PageShell, SectionHeader } from '../components/ui/layout-primitives';
 
 const SAFARNAMA_TIMELINE_DATA = [
   {
     title: '2010',
     content: (
       <div>
-        <p className="mb-6 text-sm leading-relaxed text-neutral-800 md:text-base dark:text-neutral-200">
+        <p className="mb-6 text-sm leading-relaxed text-white/75 md:text-base">
           Bollywood music direction debut with <span className="font-semibold text-white">Isi Life Mein</span>,
           laying the foundation for Meet Bros&apos; signature high-energy melodies and studio craft.
         </p>
@@ -22,7 +23,7 @@ const SAFARNAMA_TIMELINE_DATA = [
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             whileHover={{ y: -4, scale: 1.015 }}
-            className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-[#facc15]/50 hover:shadow-[0_0_24px_rgba(250,204,21,0.16)]"
+            className="rounded-2xl border border-white/12 bg-[#0e0b1a]/80 p-4 transition-colors hover:border-[#facc15]/50 hover:shadow-[0_0_24px_rgba(250,204,21,0.16)]"
           >
             <div className="font-display text-lg tracking-wide text-[#facc15] uppercase">
               Isi Life Mein
@@ -35,7 +36,7 @@ const SAFARNAMA_TIMELINE_DATA = [
             viewport={{ once: true }}
             transition={{ delay: 0.08 }}
             whileHover={{ y: -4, scale: 1.015 }}
-            className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-white/30"
+            className="rounded-2xl border border-white/12 bg-[#0e0b1a]/80 p-4 transition-colors hover:border-white/30"
           >
             <div className="font-display text-lg tracking-wide text-white uppercase">
               Studio Foundation
@@ -50,7 +51,7 @@ const SAFARNAMA_TIMELINE_DATA = [
     title: '2014',
     content: (
       <div>
-        <p className="mb-6 text-sm leading-relaxed text-neutral-800 md:text-base dark:text-neutral-200">
+        <p className="mb-6 text-sm leading-relaxed text-white/75 md:text-base">
           Breakout year across Bollywood soundtracks with <span className="font-semibold text-white">Baby Doll</span>,{' '}
           <span className="font-semibold text-white">Hangover</span>, and{' '}
           <span className="font-semibold text-white">Party To Banti Hai</span>, turning every club and celebration into a Meet Bros anthem.
@@ -61,7 +62,7 @@ const SAFARNAMA_TIMELINE_DATA = [
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             whileHover={{ y: -4, scale: 1.02 }}
-            className="rounded-2xl border border-[#22d3ee]/25 bg-white/[0.03] p-4 transition-colors hover:border-[#22d3ee]/70 hover:shadow-[0_0_24px_rgba(34,211,238,0.18)]"
+            className="rounded-2xl border border-[#22d3ee]/25 bg-[#0e0b1a]/80 p-4 transition-colors hover:border-[#22d3ee]/70 hover:shadow-[0_0_24px_rgba(34,211,238,0.18)]"
           >
             <div className="font-display text-xl text-[#22d3ee]">500M+</div>
             <p className="mt-1 text-xs font-semibold text-white/80">Baby Doll</p>
@@ -73,7 +74,7 @@ const SAFARNAMA_TIMELINE_DATA = [
             viewport={{ once: true }}
             transition={{ delay: 0.06 }}
             whileHover={{ y: -4, scale: 1.02 }}
-            className="rounded-2xl border border-[#a855f7]/25 bg-white/[0.03] p-4 transition-colors hover:border-[#a855f7]/70 hover:shadow-[0_0_24px_rgba(168,85,247,0.18)]"
+            className="rounded-2xl border border-[#a855f7]/25 bg-[#0e0b1a]/80 p-4 transition-colors hover:border-[#a855f7]/70 hover:shadow-[0_0_24px_rgba(168,85,247,0.18)]"
           >
             <div className="font-display text-xl text-[#c084fc]">320M+</div>
             <p className="mt-1 text-xs font-semibold text-white/80">Hangover</p>
@@ -85,7 +86,7 @@ const SAFARNAMA_TIMELINE_DATA = [
             viewport={{ once: true }}
             transition={{ delay: 0.12 }}
             whileHover={{ y: -4, scale: 1.02 }}
-            className="col-span-2 rounded-2xl border border-[#ff1e8a]/25 bg-white/[0.03] p-4 transition-colors hover:border-[#ff1e8a]/70 hover:shadow-[0_0_24px_rgba(255,30,138,0.18)] sm:col-span-1"
+            className="col-span-2 rounded-2xl border border-[#ff1e8a]/25 bg-[#0e0b1a]/80 p-4 transition-colors hover:border-[#ff1e8a]/70 hover:shadow-[0_0_24px_rgba(255,30,138,0.18)] sm:col-span-1"
           >
             <div className="font-display text-xl text-[#ff4da6]">180M+</div>
             <p className="mt-1 text-xs font-semibold text-white/80">Party To Banti Hai</p>
@@ -99,7 +100,7 @@ const SAFARNAMA_TIMELINE_DATA = [
     title: '2015–16',
     content: (
       <div>
-        <p className="mb-6 text-sm leading-relaxed text-neutral-800 md:text-base dark:text-neutral-200">
+        <p className="mb-6 text-sm leading-relaxed text-white/75 md:text-base">
           Entered the <span className="font-semibold text-[#ff4da6]">1 Billion Club</span> with{' '}
           <span className="font-semibold text-white">Chittiyaan Kalaiyaan (Roy)</span> and{' '}
           <span className="font-semibold text-white">Cham Cham (Baaghi)</span>, earning TOIFA Best Music Album and Filmfare &amp; IIFA honours.
@@ -136,7 +137,7 @@ const SAFARNAMA_TIMELINE_DATA = [
     title: 'Today',
     content: (
       <div>
-        <p className="mb-6 text-sm leading-relaxed text-neutral-800 md:text-base dark:text-neutral-200">
+        <p className="mb-6 text-sm leading-relaxed text-white/75 md:text-base">
           Over <span className="font-semibold text-white">60+ film compositions</span>, chart-topping independent releases like{' '}
           <span className="font-semibold text-white">Dil Galti Kar Baitha Hai</span>, and the five-division{' '}
           <span className="font-semibold text-[#ff4da6]">MB Corp</span> entertainment universe.
@@ -145,10 +146,10 @@ const SAFARNAMA_TIMELINE_DATA = [
           <img
             src="/meetbros.jpg"
             alt="Manmeet and Harmeet Singh - Meet Bros"
-            className="h-44 w-full rounded-xl border border-white/10 object-cover object-top shadow-[0_0_24px_rgba(255,30,138,0.16)] md:h-52"
+            className="h-44 w-full rounded-2xl border border-white/12 object-cover object-top shadow-[0_0_24px_rgba(255,30,138,0.16)] md:h-52"
           />
-          <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.03] p-5">
-            <div className="space-y-2 text-xs text-neutral-300 md:text-sm">
+          <div className="flex flex-col justify-between rounded-2xl border border-white/12 bg-[#0e0b1a]/80 p-5">
+            <div className="space-y-2 text-xs text-white/75 md:text-sm">
               <div>✦ Music Direction &amp; Scores</div>
               <div>✦ Artist Talent Management</div>
               <div>✦ MB Music Academy</div>
@@ -164,27 +165,17 @@ const SAFARNAMA_TIMELINE_DATA = [
   },
 ];
 
-export default function BrothersPage({ activeTrack, onPlayInBar }) {
+export default function BrothersPage({ activeTrack, onPlayInBar, onNavigate }) {
   return (
-    <div className="mx-auto max-w-6xl space-y-20 px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+    <PageShell>
       {/* Header */}
-      <motion.section
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <div className="flex items-baseline gap-3">
-          <h1 className="font-display text-5xl tracking-wide text-white uppercase sm:text-6xl">
-            THE
-          </h1>
-          <span className="font-serif-accent text-5xl text-[#ff3b9a] sm:text-6xl">
-            brothers
-          </span>
-        </div>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
-          Manmeet and Harmeet Singh, a musical duo whose legacy spans two
-          decades of chart-topping success and cinematic excellence.
-        </p>
+      <section>
+        <SectionHeader
+          as="h1"
+          primary="THE"
+          accent="brothers"
+          subtitle="Manmeet and Harmeet Singh, a musical duo whose legacy spans two decades of chart-topping success and cinematic excellence."
+        />
 
         {/* Two Tall Portrait Cards */}
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -225,7 +216,7 @@ export default function BrothersPage({ activeTrack, onPlayInBar }) {
                     </div>
                   </div>
 
-                  <div className="mt-4 rounded-2xl border border-white/10 bg-[#0b0914]/90 p-5 transition-colors duration-300 group-hover:border-white/25">
+                  <div className="mt-4 rounded-2xl border border-white/12 bg-[#0e0b1a]/85 p-5 transition-colors duration-300 group-hover:border-white/25">
                     <h3 className="text-xs font-extrabold tracking-[0.18em] text-white/90 uppercase">
                       {brother.name}
                     </h3>
@@ -238,27 +229,14 @@ export default function BrothersPage({ activeTrack, onPlayInBar }) {
             );
           })}
         </div>
-      </motion.section>
+      </section>
 
       {/* DUO ALCHEMY — INTERACTIVE STUDIO ROLES */}
       <DuoAlchemy />
 
       {/* THE LEGACY */}
       <section>
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="mb-7 flex items-baseline gap-3"
-        >
-          <h2 className="font-display text-4xl tracking-wide text-white uppercase sm:text-5xl">
-            THE
-          </h2>
-          <span className="font-serif-accent text-4xl text-[#ff3b9a] sm:text-5xl">
-            legacy
-          </span>
-        </motion.div>
+        <SectionHeader primary="THE" accent="legacy" />
 
         <HoverEffectGrid
           layoutId="legacy-cards-hover"
@@ -297,17 +275,32 @@ export default function BrothersPage({ activeTrack, onPlayInBar }) {
       <IconicCollabs activeTrack={activeTrack} onPlayInBar={onPlayInBar} />
 
       {/* SAFARNAMA TIMELINE */}
-      <section className="relative w-full overflow-clip rounded-3xl border border-white/10">
+      <section className="relative w-full overflow-clip rounded-3xl border border-white/12">
         <Timeline
           data={SAFARNAMA_TIMELINE_DATA}
           heading={
-            <span className="font-display text-4xl tracking-wide uppercase sm:text-5xl">
-              SAFARNAMA
+            <span className="flex items-baseline gap-3">
+              <span className="font-display text-4xl tracking-wide uppercase sm:text-5xl">
+                SAFARNAMA
+              </span>
+              <span className="font-serif-accent text-4xl text-[#ff1e8a] sm:text-5xl">
+                timeline
+              </span>
             </span>
           }
           subheading="From their 2010 Bollywood debut to 60+ films, billion-view anthems, and the MB Corp universe."
         />
       </section>
-    </div>
+
+      <PageNextStep
+        eyebrow="Next Chapter"
+        title="STEP INTO THE CRATE"
+        description="Spin 25+ interactive vinyls and solo studio stems inside the Meet Bros mixing console."
+        ctaLabel="Open Music Crate"
+        targetPage="music"
+        onNavigate={onNavigate}
+        accentColor="#22d3ee"
+      />
+    </PageShell>
   );
 }

@@ -13,7 +13,6 @@ import {
 } from './components/ui/resizable-navbar';
 import Footer from './components/Footer';
 import MusicBar from './components/MusicBar';
-import ScrollProgressTrack from './components/ScrollProgressTrack';
 import HomePage from './pages/HomePage';
 import BrothersPage from './pages/BrothersPage';
 import MusicPage from './pages/MusicPage';
@@ -106,8 +105,6 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <FramerMotionConfig reducedMotion="user">
         <div className="relative flex min-h-screen flex-col bg-[#06050a] text-white">
-          <ScrollProgressTrack />
-
           {/* Ambient Fixed Nocturnal Stage Glows */}
           <div
             aria-hidden="true"
@@ -162,12 +159,16 @@ export default function App() {
                 className="rounded-3xl border border-[#ff1e8a]/30 bg-[#0b0814]/95 px-6 py-6 backdrop-blur-2xl shadow-[0_24px_60px_rgba(255,30,138,0.28)] dark:bg-[#0b0814]/95"
               >
                 {RESIZABLE_NAV_ITEMS.map((item, idx) => {
-                  const isCurrent = `#${activePage}` === item.link;
+                  const pageId = item.link.replace('#', '');
+                  const isCurrent = activePage === pageId;
                   return (
                     <a
                       key={`mobile-link-${idx}`}
                       href={item.link}
-                      onClick={() => setIsMobileMenuOpen(false)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigate(pageId);
+                      }}
                       className={`font-display relative flex w-full items-center justify-between rounded-xl px-3 py-1.5 text-xl tracking-wide uppercase transition-colors ${
                         isCurrent
                           ? 'bg-white/[0.06] text-[#ff4da6]'
@@ -218,6 +219,7 @@ export default function App() {
                   <BrothersPage
                     activeTrack={activeTrack}
                     onPlayInBar={handlePlayInBar}
+                    onNavigate={handleNavigate}
                   />
                 )}
                 {activePage === 'music' && (
@@ -227,20 +229,24 @@ export default function App() {
                     activeCategory={selectedCrateCategory}
                     onSelectCategory={setSelectedCrateCategory}
                     onPlayInBar={handlePlayInBar}
+                    onNavigate={handleNavigate}
                   />
                 )}
                 {activePage === 'awards' && (
                   <AwardsPage
                     activeTrack={activeTrack}
                     onPlayInBar={handlePlayInBar}
+                    onNavigate={handleNavigate}
                   />
                 )}
-                {activePage === 'universe' && <UniversePage />}
+                {activePage === 'universe' && (
+                  <UniversePage onNavigate={handleNavigate} />
+                )}
               </motion.div>
             </AnimatePresence>
           </main>
 
-          <Footer />
+          <Footer hasActiveTrack={Boolean(activeTrack)} />
 
           <MusicBar track={activeTrack} onClose={() => setActiveTrack(null)} />
         </div>
