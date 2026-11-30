@@ -3,7 +3,7 @@ import { TextHoverEffect } from './ui/text-hover-effect';
 export default function Footer({ hasActiveTrack = false }) {
   return (
     <footer
-      className={`relative z-10 mx-auto mt-16 w-full max-w-6xl px-4 transition-[padding] duration-300 sm:px-6 lg:px-8 ${
+      className={`relative z-10 mx-auto mt-24 w-full max-w-6xl px-4 transition-[padding] duration-300 sm:mt-32 sm:px-6 lg:px-8 ${
         hasActiveTrack ? 'pb-28' : 'pb-14'
       }`}
     >

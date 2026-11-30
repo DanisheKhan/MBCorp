@@ -60,9 +60,9 @@ export default function HomePage({
   const isHeroTrackPlaying = activeTrack?.id === 'chittiyaan-kalaiyaan';
 
   return (
-    <div className="pb-16 sm:pb-20">
+    <div className="pb-20 sm:pb-28">
       {/* HERO SECTION */}
-      <section className="relative mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-10 lg:px-8 lg:pt-10">
+      <section className="relative mx-auto w-full max-w-6xl px-4 pt-16 pb-4 sm:px-6 sm:pt-20 sm:pb-4 lg:px-8 lg:pt-24 lg:pb-3">
         {/* Subtle Stage Grid Backdrop (Pure CSS, Zero Blur Cost) */}
         <div
           aria-hidden="true"
@@ -78,7 +78,7 @@ export default function HomePage({
           }}
         />
 
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Hero Copy */}
           <motion.div
             variants={containerVariants}
@@ -86,40 +86,40 @@ export default function HomePage({
             animate="visible"
             className="lg:col-span-7"
           >
-            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0b0915]/85 px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-white/85 uppercase">
+            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0b0915]/85 px-4 py-1.5 text-[11px] font-semibold tracking-[0.2em] text-white/85 uppercase">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-gradient-to-r from-[#ff1e8a] to-[#22d3ee]" />
                 Manmeet &amp; Harmeet Singh
               </span>
-              <span className="rounded-full border border-[#ff1e8a]/30 bg-[#ff1e8a]/10 px-3 py-1 text-[10px] font-bold tracking-[0.18em] uppercase">
+              <span className="rounded-full border border-[#ff1e8a]/30 bg-[#ff1e8a]/10 px-3.5 py-1.5 text-[10px] font-bold tracking-[0.18em] uppercase">
                 <ShinyText>MB Corp · Est. 2010</ShinyText>
               </span>
             </motion.div>
 
             <motion.h1
               variants={fadeUp}
-              className="mt-4 flex flex-col leading-[0.87] tracking-tight uppercase select-none sm:mt-5"
+              className="mt-5 flex flex-col leading-[0.87] tracking-tight uppercase select-none sm:mt-6"
             >
-              <span className="font-display animate-beats-gradient text-[4.25rem] drop-shadow-[0_12px_32px_rgba(255,30,138,0.22)] sm:text-[5.75rem] lg:text-[6.5rem] xl:text-[7.25rem]">
+              <span className="font-display animate-beats-gradient text-[4.25rem] drop-shadow-[0_12px_32px_rgba(255,30,138,0.22)] sm:text-[5.5rem] lg:text-[6.25rem] xl:text-[7.25rem]">
                 BEATS
               </span>
-              <span className="font-display text-[4.25rem] text-white sm:text-[5.75rem] lg:text-[6.5rem] xl:text-[7.25rem]">
+              <span className="font-display text-[4.25rem] text-white sm:text-[5.5rem] lg:text-[6.25rem] xl:text-[7.25rem]">
                 BADE
               </span>
-              <span className="font-display text-[4.25rem] text-white sm:text-[5.75rem] lg:text-[6.5rem] xl:text-[7.25rem]">
+              <span className="font-display text-[4.25rem] text-white sm:text-[5.5rem] lg:text-[6.25rem] xl:text-[7.25rem]">
                 BADE
               </span>
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
-              className="mt-4 max-w-lg text-base leading-relaxed text-white/70 sm:mt-5 sm:text-lg"
+              className="mt-5 max-w-lg text-base leading-relaxed text-white/70 sm:mt-6 sm:text-lg"
             >
               Two brothers, one loud legacy. Bollywood&apos;s party anthems,
               independent hits and a music universe, all from one jodi.
             </motion.p>
 
-            <motion.div variants={fadeUp} className="mt-6 flex flex-wrap items-center gap-3.5">
+            <motion.div variants={fadeUp} className="mt-6 flex flex-wrap items-center gap-4 sm:mt-7">
               <motion.button
                 type="button"
                 whileHover={{ scale: 1.04 }}
@@ -147,7 +147,7 @@ export default function HomePage({
             {/* Quick Milestone Strip */}
             <motion.div
               variants={fadeUp}
-              className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-4 text-xs font-semibold text-white/60"
+              className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-5 text-xs font-semibold text-white/60 sm:mt-7"
             >
               <span className="inline-flex items-center gap-2 text-white/80">
                 <MiniEqualizer active color="#ff1e8a" />
@@ -169,7 +169,7 @@ export default function HomePage({
             initial={{ opacity: 0, scale: 0.92, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
-            className="flex justify-center pt-3 lg:col-span-5 lg:justify-end lg:pt-0"
+            className="flex justify-center pt-5 lg:col-span-5 lg:justify-end lg:pt-0"
           >
             <div className="relative w-full max-w-[340px] sm:max-w-[380px]">
               {/* Ambient multi-color neon aura (pre-blended radial gradient, no hard clip edge) */}
@@ -185,7 +185,7 @@ export default function HomePage({
               {/* Subtle floating motion wrapping apex badge + arch card together */}
               <div className="animate-float-slow relative z-10">
                 {/* Centered Apex Streams Badge */}
-                <div className="pointer-events-none absolute -top-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-[#0b0915]/95 px-4 py-1.5 shadow-[0_12px_30px_rgba(0,0,0,0.65)]">
+                <div className="pointer-events-none absolute -top-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-[#0b0915]/95 px-4 py-1.5 shadow-[0_12px_30px_rgba(0,0,0,0.65)]">
                   <span className="h-2 w-2 rounded-full bg-[#4ade80] shadow-[0_0_10px_#4ade80]" />
                   <span className="font-display text-xs tracking-wide text-white sm:text-sm">
                     2.8B+ VIEWS
@@ -233,10 +233,10 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* CRISSCROSSING DIAGONAL MARQUEES */}
+      {/* CRISSCROSSING DIAGONAL INFINITY MARQUEE */}
       <section
         aria-label="Hit tracks marquee"
-        className="relative mt-10 h-32 w-full overflow-hidden sm:mt-12 sm:h-36"
+        className="relative mt-4 h-32 w-full overflow-hidden sm:mt-4 sm:h-36 lg:mt-0"
       >
         {/* Back Strip (+2.5deg, scrolling reverse) */}
         <div
@@ -282,10 +282,10 @@ export default function HomePage({
       </section>
 
       {/* STATS STRIP */}
-      <section className="mx-auto mt-10 max-w-6xl px-4 sm:mt-14 sm:px-6 lg:px-8">
+      <section className="mx-auto mt-16 max-w-6xl px-4 sm:mt-24 sm:px-6 lg:mt-28 lg:px-8">
         <HoverEffectGrid
           layoutId="home-stats-hover"
-          className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5"
+          className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5"
         >
           {HOME_STATS.map((stat, idx) => (
             <HoverEffectCard
@@ -294,7 +294,7 @@ export default function HomePage({
               delay={idx * 0.06}
               accentColor={stat.accentColor}
               className={idx === HOME_STATS.length - 1 ? 'col-span-2 sm:col-span-1' : undefined}
-              cardClassName="px-4 py-4 sm:px-5 sm:py-5"
+              cardClassName="px-5 py-5 sm:px-6 sm:py-6"
             >
               {({ isHovered }) => (
                 <>
@@ -326,7 +326,7 @@ export default function HomePage({
       />
 
       {/* THE 1B CLUB */}
-      <section className="mx-auto mt-20 max-w-6xl px-4 sm:mt-24 sm:px-6 lg:px-8">
+      <section className="mx-auto mt-28 max-w-6xl px-4 sm:mt-36 sm:px-6 lg:px-8">
         <SectionHeader primary="THE" accent="1B club" />
 
         <div
@@ -348,7 +348,7 @@ export default function HomePage({
                   transition={{ duration: 0.45, delay: index * 0.08 }}
                   onMouseEnter={() => setHoveredClubIdx(index)}
                   onClick={() => onPlayTrackById(item.trackId)}
-                  className="group relative flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-6 text-left sm:px-8 sm:py-7"
+                  className="group relative flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-7 text-left sm:px-10 sm:py-8"
                 >
                   {isHovered && (
                     <motion.span
@@ -419,12 +419,12 @@ export default function HomePage({
       <HomeErasSpotlight activeTrack={activeTrack} onPlayInBar={onPlayInBar} />
 
       {/* EXPLORE KARO */}
-      <section className="mx-auto mt-20 max-w-6xl px-4 sm:mt-24 sm:px-6 lg:px-8">
+      <section className="mx-auto mt-28 max-w-6xl px-4 sm:mt-36 sm:px-6 lg:px-8">
         <SectionHeader primary="EXPLORE" accent="karo" />
 
         <HoverEffectGrid
           layoutId="explore-karo-hover"
-          className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4"
         >
           {EXPLORE_CARDS.map((card, index) => (
             <HoverEffectCard
@@ -433,7 +433,7 @@ export default function HomePage({
               delay={index * 0.06}
               accentColor={card.accentColor}
               onClick={() => onNavigate(card.id)}
-              cardClassName="p-6"
+              cardClassName="p-7"
             >
               {({ isHovered }) => (
                 <div className="flex h-full flex-col justify-between">

@@ -39,7 +39,7 @@ export default function HomeSonicBento({
   };
 
   return (
-    <section className="mx-auto mt-20 max-w-6xl px-4 sm:mt-24 sm:px-6 lg:px-8">
+    <section className="mx-auto mt-28 max-w-6xl px-4 sm:mt-36 sm:px-6 lg:px-8">
       <SectionHeader
         primary="THE"
         accent="sound"
@@ -48,11 +48,11 @@ export default function HomeSonicBento({
       />
 
       {/* Magic UI Bento Grid */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
         {/* Card 1: OrbitingCircles Sonic Core */}
         <SpotlightCard
           spotlightColor="rgba(255, 30, 138, 0.2)"
-          className="relative min-h-[340px] p-6 lg:col-span-7"
+          className="relative min-h-[340px] p-7 sm:p-8 lg:col-span-7"
         >
           <BorderBeam duration={9} colorFrom="#ff1e8a" colorTo="#22d3ee" />
 
@@ -113,7 +113,7 @@ export default function HomeSonicBento({
         {/* Card 2: AnimatedList Live Setlist Deck */}
         <SpotlightCard
           spotlightColor="rgba(34, 211, 238, 0.2)"
-          className="relative flex flex-col justify-between p-6 lg:col-span-5"
+          className="relative flex flex-col justify-between p-7 sm:p-8 lg:col-span-5"
         >
           <BorderBeam
             duration={11}
@@ -182,7 +182,7 @@ export default function HomeSonicBento({
         {/* Card 3: NumberTicker Velocity Metrics */}
         <SpotlightCard
           spotlightColor="rgba(250, 204, 21, 0.18)"
-          className="relative flex flex-col justify-between p-6 lg:col-span-5"
+          className="relative flex flex-col justify-between p-7 sm:p-8 lg:col-span-5"
         >
           <BorderBeam
             duration={10}
@@ -247,7 +247,7 @@ export default function HomeSonicBento({
         {/* Card 4: Magic UI Magnifying Crate Dock */}
         <SpotlightCard
           spotlightColor="rgba(168, 85, 247, 0.22)"
-          className="relative flex flex-col justify-between p-6 lg:col-span-7"
+          className="relative flex flex-col justify-between p-7 sm:p-8 lg:col-span-7"
         >
           <BorderBeam
             duration={9}

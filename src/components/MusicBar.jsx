@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { formatTrackTime, loadYouTubeIframeAPI } from '../lib/youtubeAudio';
 import { MiniEqualizer } from './ui/magic-ui';
@@ -19,11 +19,13 @@ export default function MusicBar({
   const readyRef = useRef(false);
   const pendingIdRef = useRef(null);
   const activeVideoIdRef = useRef(null);
+  const activeTrackIdRef = useRef(null);
   const onNextRef = useRef(onNextTrack);
   const onPlayingChangeRef = useRef(onPlayingChange);
   const volumeRef = useRef(85);
 
   const [status, setStatus] = useState('idle'); // idle | loading | playing | paused | error
+  const [settledTrackId, setSettledTrackId] = useState(null);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(85);
@@ -38,23 +40,172 @@ export default function MusicBar({
     volumeRef.current = volume;
   }, [volume]);
 
-  // Clean up hidden player strictly on unmount
+  const ensurePlayerBooted = useCallback((initialVideoId = null) => {
+    const hostEl = playerHostRef.current;
+    if (disposedRef.current || initializingRef.current || playerRef.current || !hostEl) return;
+    initializingRef.current = true;
+
+    const bootVideoId = pendingIdRef.current ?? initialVideoId;
+    if (bootVideoId) {
+      pendingIdRef.current = null;
+    }
+
+    // Create the iframe manually and wait for `load` so its cross-origin origin
+    // (`https://www.youtube-nocookie.com`) commits before `www-widgetapi.js`
+    // starts its 250ms `postMessage` polling handshake (preventing DOMWindow origin warnings).
+    hostEl.replaceChildren();
+    const iframe = document.createElement('iframe');
+    iframe.id = 'mb-yt-audio-frame';
+    iframe.width = '2';
+    iframe.height = '2';
+    iframe.title = 'Meet Bros audio engine';
+    iframe.allow = 'autoplay; encrypted-media';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.tabIndex = -1;
+
+    const params = new URLSearchParams({
+      enablejsapi: '1',
+      autoplay: bootVideoId ? '1' : '0',
+      controls: '0',
+      disablekb: '1',
+      fs: '0',
+      rel: '0',
+      playsinline: '1',
+      origin: window.location.origin,
+    });
+    const embedBase = bootVideoId
+      ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(bootVideoId)}`
+      : 'https://www.youtube-nocookie.com/embed/';
+    iframe.src = `${embedBase}?${params.toString()}`;
+
+    const iframeLoadedPromise = new Promise((resolve, reject) => {
+      iframe.addEventListener('load', () => resolve(iframe), { once: true });
+      iframe.addEventListener(
+        'error',
+        () => reject(new Error('Failed to load YouTube embed frame')),
+        { once: true },
+      );
+    });
+
+    hostEl.appendChild(iframe);
+
+    Promise.all([loadYouTubeIframeAPI(), iframeLoadedPromise])
+      .then(([YT, loadedIframe]) => {
+        if (disposedRef.current || !loadedIframe.isConnected || playerRef.current) return;
+
+        playerRef.current = new YT.Player(loadedIframe, {
+          host: 'https://www.youtube-nocookie.com',
+          events: {
+            onReady: (event) => {
+              if (disposedRef.current) return;
+              readyRef.current = true;
+              event.target.setVolume(volumeRef.current);
+
+              const pendingAfterBoot = pendingIdRef.current;
+              pendingIdRef.current = null;
+
+              if (pendingAfterBoot && pendingAfterBoot !== bootVideoId) {
+                event.target.unMute();
+                event.target.loadVideoById(pendingAfterBoot);
+              } else if (bootVideoId) {
+                event.target.unMute();
+                const YTState = window.YT?.PlayerState;
+                const state = event.target.getPlayerState?.();
+                if (YTState && state !== YTState.PLAYING && state !== YTState.BUFFERING) {
+                  event.target.playVideo();
+                }
+              }
+            },
+            onStateChange: (event) => {
+              if (disposedRef.current) return;
+              const YTState = window.YT?.PlayerState;
+              if (!YTState) return;
+
+              const currentTrackId = activeTrackIdRef.current;
+              if (event.data === YTState.UNSTARTED) {
+                setStatus('loading');
+                setCurrentTime(0);
+                setDuration(0);
+              } else if (event.data === YTState.PLAYING) {
+                setSettledTrackId(currentTrackId);
+                setStatus('playing');
+                onPlayingChangeRef.current?.(true);
+                const total = event.target.getDuration?.() ?? 0;
+                if (total > 0) setDuration(total);
+              } else if (event.data === YTState.BUFFERING) {
+                setStatus('loading');
+              } else if (event.data === YTState.CUED) {
+                if (activeVideoIdRef.current) {
+                  event.target.unMute();
+                  event.target.playVideo();
+                }
+              } else if (event.data === YTState.PAUSED) {
+                setSettledTrackId(currentTrackId);
+                setStatus('paused');
+                onPlayingChangeRef.current?.(false);
+              } else if (event.data === YTState.ENDED) {
+                onPlayingChangeRef.current?.(false);
+                onNextRef.current?.();
+              }
+            },
+            onError: () => {
+              if (disposedRef.current) return;
+              setSettledTrackId(activeTrackIdRef.current);
+              setStatus('error');
+              onPlayingChangeRef.current?.(false);
+            },
+          },
+        });
+      })
+      .catch(() => {
+        if (disposedRef.current) return;
+        initializingRef.current = false;
+        setSettledTrackId(activeTrackIdRef.current);
+        setStatus('error');
+        onPlayingChangeRef.current?.(false);
+      });
+  }, []);
+
+  // Pre-warm the YouTube IFrame API + shell player during browser idle so first track tap plays immediately
   useEffect(() => {
     disposedRef.current = false;
+    const hostEl = playerHostRef.current;
+    let idleHandle = null;
+    let timeoutHandle = null;
+
+    const warmUp = () => {
+      ensurePlayerBooted(null);
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+      idleHandle = window.requestIdleCallback(warmUp, { timeout: 900 });
+    } else {
+      timeoutHandle = window.setTimeout(warmUp, 350);
+    }
+
     return () => {
       disposedRef.current = true;
+      if (idleHandle !== null && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (timeoutHandle !== null) {
+        window.clearTimeout(timeoutHandle);
+      }
       if (playerRef.current?.destroy) {
         playerRef.current.destroy();
         playerRef.current = null;
       }
+      hostEl?.replaceChildren();
       initializingRef.current = false;
       readyRef.current = false;
     };
-  }, []);
+  }, [ensurePlayerBooted]);
 
-  // Lazily initialize privacy-enhanced YouTube audio player on first track click & handle track switches
+  // Switch active video immediately whenever track changes
   useEffect(() => {
     const videoId = track?.youtubeId ?? null;
+    activeTrackIdRef.current = track?.id ?? null;
+
     if (activeVideoIdRef.current === videoId) return;
     activeVideoIdRef.current = videoId;
 
@@ -69,89 +220,15 @@ export default function MusicBar({
     }
 
     if (readyRef.current && player?.loadVideoById) {
+      player.unMute();
+      player.setVolume(volumeRef.current);
       player.loadVideoById(videoId);
-      player.playVideo();
       return;
     }
 
     pendingIdRef.current = videoId;
-
-    if (initializingRef.current || playerRef.current) return;
-    initializingRef.current = true;
-
-    loadYouTubeIframeAPI()
-      .then((YT) => {
-        if (disposedRef.current || !playerHostRef.current || playerRef.current) return;
-
-        const initialVideoId = pendingIdRef.current ?? videoId;
-        pendingIdRef.current = null;
-
-        playerRef.current = new YT.Player(playerHostRef.current, {
-          height: '1',
-          width: '1',
-          host: 'https://www.youtube-nocookie.com',
-          videoId: initialVideoId,
-          playerVars: {
-            autoplay: 1,
-            controls: 0,
-            disablekb: 1,
-            fs: 0,
-            rel: 0,
-            playsinline: 1,
-          },
-          events: {
-            onReady: (event) => {
-              if (disposedRef.current) return;
-              readyRef.current = true;
-              event.target.unMute();
-              event.target.setVolume(volumeRef.current);
-
-              if (pendingIdRef.current && pendingIdRef.current !== initialVideoId) {
-                const nextVid = pendingIdRef.current;
-                pendingIdRef.current = null;
-                event.target.loadVideoById(nextVid);
-              }
-              event.target.playVideo();
-            },
-            onStateChange: (event) => {
-              if (disposedRef.current) return;
-              const YTState = window.YT?.PlayerState;
-              if (!YTState) return;
-
-              if (event.data === YTState.UNSTARTED) {
-                setStatus('loading');
-                setCurrentTime(0);
-                setDuration(0);
-              } else if (event.data === YTState.PLAYING) {
-                setStatus('playing');
-                onPlayingChangeRef.current?.(true);
-                const total = event.target.getDuration?.() ?? 0;
-                if (total > 0) setDuration(total);
-              } else if (event.data === YTState.BUFFERING) {
-                setStatus('loading');
-              } else if (event.data === YTState.PAUSED) {
-                setStatus('paused');
-                onPlayingChangeRef.current?.(false);
-              } else if (event.data === YTState.ENDED) {
-                onPlayingChangeRef.current?.(false);
-                onNextRef.current?.();
-              }
-            },
-            onError: () => {
-              if (disposedRef.current) return;
-              setStatus('error');
-              onPlayingChangeRef.current?.(false);
-            },
-          },
-        });
-      })
-      .catch(() => {
-        if (disposedRef.current) return;
-        initializingRef.current = false;
-        setStatus('error');
-        onPlayingChangeRef.current?.(false);
-      });
-  }, [track]);
+    ensurePlayerBooted(videoId);
+  }, [track, ensurePlayerBooted]);
 
   // Support external Play/Pause toggle (e.g., tapping active vinyl in The Crate)
   useEffect(() => {
@@ -236,19 +313,30 @@ export default function MusicBar({
     }
     setCurrentTime(0);
     setDuration(0);
+    setSettledTrackId(null);
     setStatus('idle');
     onPlayingChange?.(false);
     onClose();
   };
 
-  const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+  const isSwitchingOrBooting = Boolean(track?.id) && settledTrackId !== track.id;
+  const effectiveStatus =
+    status === 'error' && settledTrackId === track?.id
+      ? 'error'
+      : isSwitchingOrBooting
+        ? 'loading'
+        : status;
+  const displayTime = isSwitchingOrBooting ? 0 : currentTime;
+  const displayDuration = isSwitchingOrBooting ? 0 : duration;
+  const progressPct =
+    displayDuration > 0 ? Math.min(100, (displayTime / displayDuration) * 100) : 0;
 
   return (
     <>
-      {/* Hidden 1x1 Offscreen YouTube Audio Engine (Zero Video UI) */}
+      {/* In-viewport 2x2 near-transparent host prevents Chromium offscreen iframe throttling */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed -bottom-24 -left-24 h-px w-px overflow-hidden opacity-0"
+        className="pointer-events-none fixed bottom-0 left-0 h-[2px] w-[2px] overflow-hidden opacity-[0.01]"
       >
         <div ref={playerHostRef} />
       </div>
@@ -307,10 +395,10 @@ export default function MusicBar({
                           <MiniEqualizer active={isPlaying} color={track.color} />
                         </div>
                         <p className="truncate text-[11px] text-white/60">
-                          {status === 'error'
+                          {effectiveStatus === 'error'
                             ? 'Embed blocked — tap YouTube ↗'
-                            : status === 'loading'
-                              ? 'Loading audio stream...'
+                            : effectiveStatus === 'loading'
+                              ? 'Starting audio...'
                               : `${track.subtitle} · Meet Bros`}
                         </p>
                       </div>
@@ -342,6 +430,11 @@ export default function MusicBar({
                     {isPlaying ? (
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+                      </svg>
+                    ) : effectiveStatus === 'loading' ? (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="animate-spin">
+                        <circle cx="12" cy="12" r="9" className="opacity-25" />
+                        <path d="M12 3a9 9 0 0 1 9 9" strokeLinecap="round" />
                       </svg>
                     ) : (
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="translate-x-[1px]">
@@ -424,7 +517,7 @@ export default function MusicBar({
               {/* Interactive Progress Scrub Bar */}
               <div className="mt-2.5 flex items-center gap-2.5">
                 <span className="w-9 text-[10px] font-semibold tabular-nums text-white/55">
-                  {formatTrackTime(currentTime)}
+                  {formatTrackTime(displayTime)}
                 </span>
                 <div className="relative flex flex-1 items-center">
                   <div className="pointer-events-none h-1 w-full overflow-hidden rounded-full bg-white/10">
@@ -439,16 +532,16 @@ export default function MusicBar({
                   <input
                     type="range"
                     min={0}
-                    max={duration || 100}
+                    max={displayDuration || 100}
                     step={0.5}
-                    value={Math.min(currentTime, duration || 100)}
+                    value={Math.min(displayTime, displayDuration || 100)}
                     onChange={handleSeek}
                     aria-label="Seek audio position"
                     className="absolute inset-0 h-4 w-full cursor-pointer opacity-0"
                   />
                 </div>
                 <span className="w-9 text-right text-[10px] font-semibold tabular-nums text-white/55">
-                  {formatTrackTime(duration)}
+                  {formatTrackTime(displayDuration)}
                 </span>
               </div>
             </motion.div>

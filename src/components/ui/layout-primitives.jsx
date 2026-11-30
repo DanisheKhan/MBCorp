@@ -10,8 +10,8 @@ export function PageShell({ children, className, spaced = true }) {
   return (
     <div
       className={cn(
-        'mx-auto w-full max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8',
-        spaced && 'space-y-20 sm:space-y-24',
+        'mx-auto w-full max-w-6xl px-4 pt-14 pb-20 sm:px-6 sm:pt-20 sm:pb-24 lg:px-8',
+        spaced && 'space-y-24 sm:space-y-32',
         className,
       )}
     >
@@ -44,7 +44,7 @@ export function SectionHeader({
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        'mb-8 flex flex-wrap items-end justify-between gap-4',
+        'mb-10 flex flex-wrap items-end justify-between gap-5 sm:mb-12',
         className,
       )}
     >

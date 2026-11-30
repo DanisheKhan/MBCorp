@@ -6,7 +6,7 @@ import { SectionHeader } from './ui/layout-primitives';
 
 export default function HomeErasSpotlight({ activeTrack, onPlayInBar }) {
   return (
-    <section className="mx-auto mt-20 max-w-6xl px-4 sm:mt-24 sm:px-6 lg:px-8">
+    <section className="mx-auto mt-28 max-w-6xl px-4 sm:mt-36 sm:px-6 lg:px-8">
       <SectionHeader
         primary="ICONIC"
         accent="eras"

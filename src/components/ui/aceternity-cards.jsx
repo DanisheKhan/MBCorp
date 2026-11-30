@@ -135,7 +135,7 @@ export function FocusCards({ items, renderCard, className }) {
   const [hoveredIdx, setHoveredIdx] = useState(null);
 
   return (
-    <div className={cn('grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4', className)}>
+    <div className={cn('grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4', className)}>
       {items.map((item, idx) => {
         const isDimmed = hoveredIdx !== null && hoveredIdx !== idx;
         const isFocused = hoveredIdx === idx;
