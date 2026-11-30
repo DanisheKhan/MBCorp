@@ -1,7 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig as FramerMotionConfig, motion } from 'framer-motion';
 import { MotionConfig } from 'motion/react';
 import {
@@ -14,7 +11,6 @@ import {
   MobileNavToggle,
   MobileNavMenu,
 } from './components/ui/resizable-navbar';
-import ScrollProgressTrack from './components/ScrollProgressTrack';
 import Footer from './components/Footer';
 import MusicBar from './components/MusicBar';
 import HomePage from './pages/HomePage';
@@ -23,8 +19,6 @@ import MusicPage from './pages/MusicPage';
 import AwardsPage from './pages/AwardsPage';
 import UniversePage from './pages/UniversePage';
 import { CRATE_TRACKS, NAV_ITEMS } from './data/siteData';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const VALID_PAGES = new Set(NAV_ITEMS.map((item) => item.id));
 
@@ -50,44 +44,6 @@ export default function App() {
   const [activePage, setActivePage] = useState(getInitialPage);
   const [activeTrack, setActiveTrack] = useState(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const lenisRef = useRef(null);
-
-  // Initialize Lenis smooth scroll synchronized with GSAP ScrollTrigger
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-    if (prefersReducedMotion) return undefined;
-
-    const lenis = new Lenis({
-      duration: 1.15,
-      smoothWheel: true,
-      wheelMultiplier: 0.95,
-    });
-    lenisRef.current = lenis;
-
-    lenis.on('scroll', ScrollTrigger.update);
-
-    const onTick = (time) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(onTick);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      gsap.ticker.remove(onTick);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, []);
-
-  // Refresh ScrollTrigger measurements after page transition settles
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 320);
-    return () => clearTimeout(timer);
-  }, [activePage]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -95,11 +51,7 @@ export default function App() {
       if (VALID_PAGES.has(next)) {
         setActivePage(next);
         setIsMobileMenuOpen(false);
-        if (lenisRef.current) {
-          lenisRef.current.scrollTo(0, { immediate: false });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     };
     window.addEventListener('hashchange', onHashChange);
@@ -111,11 +63,7 @@ export default function App() {
     setActivePage(pageId);
     setIsMobileMenuOpen(false);
     window.history.replaceState(null, '', `#${pageId}`);
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: false });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handlePlayTrackById = (trackId) => {
@@ -142,8 +90,6 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <FramerMotionConfig reducedMotion="user">
         <div className="relative flex min-h-screen flex-col bg-[#06050a] text-white">
-          <ScrollProgressTrack />
-
           {/* Ambient Fixed Nocturnal Stage Glows */}
           <div
             aria-hidden="true"
@@ -203,7 +149,7 @@ export default function App() {
                     <a
                       key={`mobile-link-${idx}`}
                       href={item.link}
-                      onClick={() => handleNavigate(item.link.replace('#', ''))}
+                      onClick={() => setIsMobileMenuOpen(false)}
                       className={`font-display relative flex w-full items-center justify-between rounded-xl px-3 py-1.5 text-xl tracking-wide uppercase transition-colors ${
                         isCurrent
                           ? 'bg-white/[0.06] text-[#ff4da6]'
@@ -245,7 +191,6 @@ export default function App() {
                   <HomePage
                     onNavigate={handleNavigate}
                     onPlayTrackById={handlePlayTrackById}
-                    activeTrack={activeTrack}
                   />
                 )}
                 {activePage === 'brothers' && <BrothersPage />}
