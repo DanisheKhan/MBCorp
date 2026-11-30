@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import { BROTHERS_PROFILES, LEGACY_CARDS } from '../data/siteData';
 import { Timeline } from '../components/ui/timeline';
+import DuoAlchemy from '../components/DuoAlchemy';
+import IconicCollabs from '../components/IconicCollabs';
 
 const SAFARNAMA_TIMELINE_DATA = [
   {
@@ -113,7 +115,7 @@ const SAFARNAMA_TIMELINE_DATA = [
   },
 ];
 
-export default function BrothersPage() {
+export default function BrothersPage({ activeTrack, onPlayInBar }) {
   return (
     <div className="mx-auto max-w-6xl space-y-20 px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8">
       {/* Header */}
@@ -175,6 +177,9 @@ export default function BrothersPage() {
         </div>
       </motion.section>
 
+      {/* DUO ALCHEMY — INTERACTIVE STUDIO ROLES */}
+      <DuoAlchemy />
+
       {/* THE LEGACY */}
       <section>
         <motion.div
@@ -213,6 +218,9 @@ export default function BrothersPage() {
           ))}
         </div>
       </section>
+
+      {/* ICONIC COLLABS — INFINITE MOVING CARDS */}
+      <IconicCollabs activeTrack={activeTrack} onPlayInBar={onPlayInBar} />
 
       {/* SAFARNAMA TIMELINE */}
       <section className="relative w-full overflow-clip rounded-3xl border border-white/10">

@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
 import { STUDIO_TRACK_STEMS } from '../data/siteData';
+import { BorderBeam } from './ui/magic-ui';
+import { ShinyText } from './ui/react-bits';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -38,6 +40,7 @@ export default function StudioMixer() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
       gsap.from('.mixer-channel', {
@@ -106,7 +109,8 @@ export default function StudioMixer() {
       </div>
 
       {/* Console Shell */}
-      <div className="mixer-deck rounded-3xl border border-white/12 bg-[#0a0814]/90 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl sm:p-7">
+      <div className="mixer-deck relative overflow-hidden rounded-3xl border border-white/12 bg-[#0a0814]/90 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl sm:p-7">
+        <BorderBeam duration={12} colorFrom="#ff1e8a" colorTo="#22d3ee" />
         {/* Console Status Strip */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div className="flex items-center gap-3">
@@ -115,7 +119,9 @@ export default function StudioMixer() {
               <div className="font-display text-xl tracking-wide text-white uppercase">
                 {currentTrack.title}
               </div>
-              <div className="text-xs text-white/50">{currentTrack.film}</div>
+              <div className="text-xs text-white/50">
+                <ShinyText>{currentTrack.film}</ShinyText>
+              </div>
             </div>
           </div>
 

@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import { UNIVERSE_VENTURES } from '../data/siteData';
 import { MBCorpEmblem, VentureLogo } from '../components/VentureLogos';
+import EcosystemSpotlight from '../components/EcosystemSpotlight';
+import BookingStrip from '../components/BookingStrip';
 
 export default function UniversePage() {
   return (
@@ -114,6 +116,12 @@ export default function UniversePage() {
           </motion.div>
         ))}
       </div>
+
+      {/* ECOSYSTEM IN MOTION */}
+      <EcosystemSpotlight />
+
+      {/* BOOK THE BROS */}
+      <BookingStrip />
     </div>
   );
 }

@@ -103,9 +103,69 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-marquee-reverse {
-    animation: none;
+  .animate-marquee-reverse,
+  .animate-border-beam,
+  .animate-shiny-text,
+  .animate-orbit,
+  .animate-orbit-reverse {
+    animation: none !important;
   }
+}
+
+/* Magic UI BorderBeam rotation */
+@keyframes border-beam-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.animate-border-beam {
+  animation: border-beam-spin var(--beam-duration, 8s) linear infinite;
+}
+
+/* Magic UI OrbitingCircles rotation */
+@keyframes orbit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-counter-spin {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orbit {
+  animation: orbit-spin var(--orbit-duration, 24s) linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-counter-spin var(--orbit-duration, 24s) linear infinite;
+}
+
+/* React Bits ShinyText sweep */
+@keyframes shiny-text-sweep {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: -100% 50%;
+  }
+}
+
+.animate-shiny-text {
+  background-size: 220% 100%;
+  animation: shiny-text-sweep 4.5s ease-in-out infinite;
 }
 
 /* Realistic pressed vinyl disc surface */

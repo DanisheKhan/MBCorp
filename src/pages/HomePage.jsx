@@ -5,6 +5,8 @@ import {
   MARQUEE_SONGS,
   ONE_BILLION_CLUB,
 } from '../data/siteData';
+import HomeSonicBento from '../components/HomeSonicBento';
+import HomeErasSpotlight from '../components/HomeErasSpotlight';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -23,7 +25,13 @@ const fadeUp = {
   },
 };
 
-export default function HomePage({ onNavigate, onPlayTrackById }) {
+export default function HomePage({
+  onNavigate,
+  onPlayTrackById,
+  onPlayInBar,
+  activeTrack,
+  onOpenCrateCategory,
+}) {
   // 6 copies (2 halves of 3x) ensures each half exceeds ultra-wide viewports so text never runs empty
   const repeatedMarquee = [
     ...MARQUEE_SONGS,
@@ -206,6 +214,13 @@ export default function HomePage({ onNavigate, onPlayTrackById }) {
         </motion.div>
       </section>
 
+      {/* THE SOUND — MAGIC UI BENTO HUB */}
+      <HomeSonicBento
+        activeTrack={activeTrack}
+        onPlayInBar={onPlayInBar}
+        onOpenCrateCategory={onOpenCrateCategory}
+      />
+
       {/* THE 1B CLUB */}
       <section className="mx-auto mt-20 max-w-6xl px-4 sm:mt-24 sm:px-6 lg:px-8">
         <motion.div
@@ -266,6 +281,9 @@ export default function HomePage({ onNavigate, onPlayTrackById }) {
           </span>
         </div>
       </section>
+
+      {/* ICONIC ERAS — ACETERNITY FOCUS CARDS */}
+      <HomeErasSpotlight activeTrack={activeTrack} onPlayInBar={onPlayInBar} />
 
       {/* EXPLORE KARO */}
       <section className="mx-auto mt-20 max-w-6xl px-4 sm:mt-24 sm:px-6 lg:px-8">

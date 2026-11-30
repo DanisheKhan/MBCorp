@@ -1,5 +1,7 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { AWARDS_LIST } from '../data/siteData';
+import RecordMilestones from '../components/RecordMilestones';
+import WinningSoundtracks from '../components/WinningSoundtracks';
 
 function AwardBadgeIcon({ type }) {
   if (type === 'star') {
@@ -108,7 +110,7 @@ function TrophyCard({ award, index }) {
   );
 }
 
-export default function AwardsPage() {
+export default function AwardsPage({ activeTrack, onPlayInBar }) {
   return (
     <div className="mx-auto max-w-6xl px-4 pt-10 pb-8 sm:px-6 sm:pt-14 lg:px-8">
       {/* Header */}
@@ -148,6 +150,12 @@ export default function AwardsPage() {
           <TrophyCard key={award.id} award={award} index={idx} />
         ))}
       </div>
+
+      {/* RECORD BOOKS — ANIMATED MILESTONE RINGS */}
+      <RecordMilestones />
+
+      {/* WINNING SOUNDTRACKS SPOTLIGHT */}
+      <WinningSoundtracks activeTrack={activeTrack} onPlayInBar={onPlayInBar} />
     </div>
   );
 }

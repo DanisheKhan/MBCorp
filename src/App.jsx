@@ -13,6 +13,7 @@ import {
 } from './components/ui/resizable-navbar';
 import Footer from './components/Footer';
 import MusicBar from './components/MusicBar';
+import ScrollProgressTrack from './components/ScrollProgressTrack';
 import HomePage from './pages/HomePage';
 import BrothersPage from './pages/BrothersPage';
 import MusicPage from './pages/MusicPage';
@@ -43,6 +44,7 @@ function findTrackById(trackId) {
 export default function App() {
   const [activePage, setActivePage] = useState(getInitialPage);
   const [activeTrack, setActiveTrack] = useState(null);
+  const [selectedCrateCategory, setSelectedCrateCategory] = useState('Top Hits');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -74,6 +76,20 @@ export default function App() {
     handleNavigate('music');
   };
 
+  const handlePlayInBar = (trackId) => {
+    const found = findTrackById(trackId);
+    if (found) {
+      setActiveTrack(found);
+    }
+  };
+
+  const handleOpenCrateCategory = (category) => {
+    if (category) {
+      setSelectedCrateCategory(category);
+    }
+    handleNavigate('music');
+  };
+
   const funkyBrand = (
     <a
       href="#home"
@@ -90,6 +106,8 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <FramerMotionConfig reducedMotion="user">
         <div className="relative flex min-h-screen flex-col bg-[#06050a] text-white">
+          <ScrollProgressTrack />
+
           {/* Ambient Fixed Nocturnal Stage Glows */}
           <div
             aria-hidden="true"
@@ -191,16 +209,32 @@ export default function App() {
                   <HomePage
                     onNavigate={handleNavigate}
                     onPlayTrackById={handlePlayTrackById}
+                    onPlayInBar={handlePlayInBar}
+                    activeTrack={activeTrack}
+                    onOpenCrateCategory={handleOpenCrateCategory}
                   />
                 )}
-                {activePage === 'brothers' && <BrothersPage />}
+                {activePage === 'brothers' && (
+                  <BrothersPage
+                    activeTrack={activeTrack}
+                    onPlayInBar={handlePlayInBar}
+                  />
+                )}
                 {activePage === 'music' && (
                   <MusicPage
                     activeTrack={activeTrack}
                     onSelectTrack={setActiveTrack}
+                    activeCategory={selectedCrateCategory}
+                    onSelectCategory={setSelectedCrateCategory}
+                    onPlayInBar={handlePlayInBar}
                   />
                 )}
-                {activePage === 'awards' && <AwardsPage />}
+                {activePage === 'awards' && (
+                  <AwardsPage
+                    activeTrack={activeTrack}
+                    onPlayInBar={handlePlayInBar}
+                  />
+                )}
                 {activePage === 'universe' && <UniversePage />}
               </motion.div>
             </AnimatePresence>

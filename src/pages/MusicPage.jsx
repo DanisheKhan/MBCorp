@@ -1,10 +1,17 @@
-import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CRATE_CATEGORIES, CRATE_TRACKS } from '../data/siteData';
+import StudioMixer from '../components/StudioMixer';
+import PlatformReactions from '../components/PlatformReactions';
 
-export default function MusicPage({ activeTrack, onSelectTrack }) {
-  const [activeCategory, setActiveCategory] = useState('Top Hits');
+export default function MusicPage({
+  activeTrack,
+  onSelectTrack,
+  activeCategory = 'Top Hits',
+  onSelectCategory,
+  onPlayInBar,
+}) {
   const tracks = CRATE_TRACKS[activeCategory] || CRATE_TRACKS['Top Hits'];
+  const setActiveCategory = (category) => onSelectCategory?.(category);
 
   const handleVinylTap = (track) => {
     if (activeTrack && activeTrack.id === track.id) {
@@ -15,7 +22,8 @@ export default function MusicPage({ activeTrack, onSelectTrack }) {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14 lg:px-8">
+    <div className="pb-12">
+      <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 18 }}
@@ -160,6 +168,13 @@ export default function MusicPage({ activeTrack, onSelectTrack }) {
           })}
         </motion.div>
       </AnimatePresence>
+      </div>
+
+      {/* STUDIO STEM CONSOLE */}
+      <StudioMixer />
+
+      {/* CHART TELEMETRY & VIBE REACTIONS */}
+      <PlatformReactions activeTrack={activeTrack} onPlayInBar={onPlayInBar} />
     </div>
   );
 }

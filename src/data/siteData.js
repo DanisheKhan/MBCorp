@@ -522,3 +522,476 @@ export const UNIVERSE_VENTURES = [
     nodeGlow: 'shadow-[0_0_16px_rgba(34,211,238,0.65)] border-[#22d3ee]/70 text-[#67e8f9]',
   },
 ];
+
+export const SONIC_ORBIT_OUTER = [
+  { label: 'Dhol Drops', color: '#ff1e8a' },
+  { label: '808 Sub', color: '#22d3ee' },
+  { label: 'Club Synth', color: '#a855f7' },
+  { label: 'Playback', color: '#facc15' },
+];
+
+export const SONIC_ORBIT_INNER = [
+  { label: 'Sufi Hook', color: '#bef264' },
+  { label: 'Brass Riff', color: '#fb923c' },
+  { label: 'Live DJ', color: '#38bdf8' },
+];
+
+export const LIVE_SETLIST_CUES = [
+  {
+    id: 'cue-1',
+    slot: '01 · OPENER',
+    title: 'Baby Doll',
+    note: '126 BPM · Ragini MMS 2',
+    trackId: 'baby-doll',
+    color: '#22d3ee',
+  },
+  {
+    id: 'cue-2',
+    slot: '02 · PEAK DROP',
+    title: 'Chittiyaan Kalaiyaan',
+    note: '128 BPM · 1B+ Club Anthem',
+    trackId: 'chittiyaan-kalaiyaan',
+    color: '#ff1e8a',
+  },
+  {
+    id: 'cue-3',
+    slot: '03 · SINGALONG',
+    title: 'Cham Cham',
+    note: '118 BPM · 1.3B+ Monsoon Classic',
+    trackId: 'cham-cham',
+    color: '#bef264',
+  },
+  {
+    id: 'cue-4',
+    slot: '04 · ENCORE',
+    title: 'Dil Galti Kar Baitha Hai',
+    note: '98 BPM · 700M+ Indie Wave',
+    trackId: 'dil-galti-kar-baitha-hai',
+    color: '#a855f7',
+  },
+];
+
+export const ICONIC_ERAS = [
+  {
+    id: 'era-2014',
+    era: '2014',
+    tag: 'CLUB EXPLOSION',
+    title: 'PARTY ANTHEMS',
+    leadTrack: 'Baby Doll · Hangover',
+    trackId: 'baby-doll',
+    accent: '#22d3ee',
+    gradient: 'from-[#22d3ee]/20 via-[#0e0b1a] to-[#0b0915]',
+    description:
+      'Turned Bollywood dance floors upside down with infectious Punjabi hooks and glossy electro drops.',
+    collaborators: [
+      { id: 'kk', name: 'Kanika Kapoor', designation: 'Baby Doll · Ragini MMS 2', initials: 'KK', color: '#ff1e8a' },
+      { id: 'sk', name: 'Salman Khan', designation: 'Hangover · Kick', initials: 'SK', color: '#22d3ee' },
+      { id: 'ss', name: 'Shreya Ghoshal', designation: 'Hangover Vocals', initials: 'SG', color: '#a855f7' },
+    ],
+  },
+  {
+    id: 'era-2015',
+    era: '2015–16',
+    tag: '1B+ STREAMING ERA',
+    title: 'BILLION CLUB',
+    leadTrack: 'Chittiyaan Kalaiyaan · Cham Cham',
+    trackId: 'chittiyaan-kalaiyaan',
+    accent: '#ff1e8a',
+    gradient: 'from-[#ff1e8a]/22 via-[#120b18] to-[#0b0915]',
+    description:
+      'Swept Filmfare, TOIFA and IIFA stages while crossing the billion-view barrier across global streaming.',
+    collaborators: [
+      { id: 'mt', name: 'Monali Thakur', designation: 'Cham Cham · Baaghi', initials: 'MT', color: '#bef264' },
+      { id: 'kk2', name: 'Kanika Kapoor', designation: 'Chittiyaan Kalaiyaan · Roy', initials: 'KK', color: '#ff1e8a' },
+      { id: 'yh', name: 'Yo Yo Honey Singh', designation: 'High Heels · Ki & Ka', initials: 'YH', color: '#facc15' },
+    ],
+  },
+  {
+    id: 'era-2018',
+    era: '2017–19',
+    tag: 'AFTERHOURS REWORKS',
+    title: 'REMIX & SEQUEL WAVE',
+    leadTrack: 'Main Tera Boyfriend · Chamma Chamma',
+    trackId: 'main-tera-boyfriend',
+    accent: '#bef264',
+    gradient: 'from-[#bef264]/18 via-[#0e1214] to-[#0b0915]',
+    description:
+      'Reimagined iconic retro rhythms with festival-sized drops for blockbuster sequels and arena tours.',
+    collaborators: [
+      { id: 'as', name: 'Arijit Singh', designation: 'Main Tera Boyfriend · Raabta', initials: 'AS', color: '#bef264' },
+      { id: 'nk', name: 'Neha Kakkar', designation: 'Chamma Chamma · Fraud Saiyaan', initials: 'NK', color: '#fb923c' },
+      { id: 'bs', name: 'Badshah', designation: 'Munna Badnaam Hua · Dabangg 3', initials: 'BD', color: '#ff1e8a' },
+    ],
+  },
+  {
+    id: 'era-2021',
+    era: '2020+',
+    tag: 'INDEPENDENT WAVE',
+    title: 'MB INDIE ORIGINALS',
+    leadTrack: 'Dil Galti Kar Baitha Hai',
+    trackId: 'dil-galti-kar-baitha-hai',
+    accent: '#a855f7',
+    gradient: 'from-[#a855f7]/22 via-[#100b1c] to-[#0b0915]',
+    description:
+      'Expanded beyond film albums into soul-infused independent singles charting hundreds of millions of plays.',
+    collaborators: [
+      { id: 'jn', name: 'Jubin Nautiyal', designation: 'Dil Galti Kar Baitha Hai', initials: 'JN', color: '#a855f7' },
+      { id: 'am', name: 'Armaan Malik', designation: 'MB Studio Sessions', initials: 'AM', color: '#38bdf8' },
+      { id: 'mb', name: 'Meet Bros', designation: 'MB Corp Originals', initials: 'MB', color: '#ff1e8a' },
+    ],
+  },
+];
+
+export const DUO_ALCHEMY_PROFILES = [
+  {
+    id: 'manmeet',
+    tab: 'Manmeet Singh',
+    badge: 'VOCALS & COMPOSITION',
+    headline: 'Hook Architecture & Vocal Power',
+    summary:
+      'Drives Meet Bros’ melodic identity—crafting anthemic chorus hooks, dynamic vocal textures, and high-impact studio arrangements built for instant stadium singalongs.',
+    accent: '#ff1e8a',
+    gear: ['Vocal Booth Stack', 'Analog Preamp Chain', 'Punjabi Folk Percs', 'Harmonic Layering'],
+    meters: [
+      { label: 'Hook & Melody Craft', value: 96, color: '#ff1e8a' },
+      { label: 'Vocal Production', value: 94, color: '#facc15' },
+      { label: 'Studio Arrangement', value: 92, color: '#a855f7' },
+    ],
+  },
+  {
+    id: 'harmeet',
+    tab: 'Harmeet Singh',
+    badge: 'CREATIVE DIRECTION & SOUND',
+    headline: 'Modern Pop & Global Soundscapes',
+    summary:
+      'Fuses contemporary electronic drops with traditional Indian rhythm motifs, shaping the sonic polish, visual narrative, and cross-border appeal of every release.',
+    accent: '#a855f7',
+    gear: ['Synth Design', '808 Sub Sculpting', 'Visual Storyboarding', 'Live Show Direction'],
+    meters: [
+      { label: 'Electronic Fusion', value: 95, color: '#a855f7' },
+      { label: 'Creative Direction', value: 97, color: '#22d3ee' },
+      { label: 'Live Stage Dynamics', value: 93, color: '#bef264' },
+    ],
+  },
+  {
+    id: 'jodi',
+    tab: 'Combined Jodi',
+    badge: 'TWO BROTHERS · ONE SOUND',
+    headline: '60+ Films & The MB Corp Engine',
+    summary:
+      'Together, Manmeet and Harmeet bridge Bollywood blockbusters, independent chart-toppers, and live arenas—producing hits that dominate streaming and club charts alike.',
+    accent: '#22d3ee',
+    gear: ['Dual-Console Mixing', 'Live Dhol + DJ Rig', '60+ Film Credits', 'MB Studio Mumbai'],
+    meters: [
+      { label: 'Bollywood Hit Ratio', value: 98, color: '#22d3ee' },
+      { label: 'Club & Dance Energy', value: 99, color: '#ff1e8a' },
+      { label: 'Crowd Replay Factor', value: 96, color: '#4ade80' },
+    ],
+  },
+];
+
+export const ICONIC_COLLABS = [
+  {
+    id: 'collab-kanika',
+    artist: 'Kanika Kapoor',
+    track: 'Chittiyaan Kalaiyaan & Baby Doll',
+    film: 'Roy · Ragini MMS 2',
+    metric: '1.5B+ Combined Views',
+    trackId: 'chittiyaan-kalaiyaan',
+    accent: '#ff1e8a',
+  },
+  {
+    id: 'collab-monali',
+    artist: 'Monali Thakur',
+    track: 'Cham Cham',
+    film: 'Baaghi · 2016',
+    metric: '1.3B+ Views',
+    trackId: 'cham-cham',
+    accent: '#bef264',
+  },
+  {
+    id: 'collab-arijit',
+    artist: 'Arijit Singh',
+    track: 'Main Tera Boyfriend',
+    film: 'Raabta · 2017',
+    metric: '740M+ Views',
+    trackId: 'main-tera-boyfriend',
+    accent: '#22d3ee',
+  },
+  {
+    id: 'collab-jubin',
+    artist: 'Jubin Nautiyal',
+    track: 'Dil Galti Kar Baitha Hai',
+    film: 'MB Indie · 2021',
+    metric: '700M+ Views',
+    trackId: 'dil-galti-kar-baitha-hai',
+    accent: '#a855f7',
+  },
+  {
+    id: 'collab-salman',
+    artist: 'Salman Khan & Shreya Ghoshal',
+    track: 'Hangover',
+    film: 'Kick · 2014',
+    metric: '320M+ Views',
+    trackId: 'hangover',
+    accent: '#facc15',
+  },
+  {
+    id: 'collab-neha',
+    artist: 'Neha Kakkar',
+    track: 'Gal Ban Gayi & Chamma Chamma',
+    film: 'Single · Fraud Saiyaan',
+    metric: '600M+ Combined Views',
+    trackId: 'gal-ban-gayi',
+    accent: '#fb923c',
+  },
+];
+
+export const STUDIO_TRACK_STEMS = [
+  {
+    id: 'chittiyaan-kalaiyaan',
+    title: 'Chittiyaan Kalaiyaan',
+    film: 'Roy · 2015',
+    bpm: 128,
+    keySignature: 'F# Minor',
+    stems: [
+      { id: 'dhol', name: 'Dhol & Tumbi Groove', level: 88, color: '#ff1e8a' },
+      { id: 'bass', name: 'Club Sub & Kick', level: 82, color: '#22d3ee' },
+      { id: 'vocals', name: 'Lead Hook & Harmonies', level: 94, color: '#facc15' },
+      { id: 'synth', name: 'Electro Plucks & Claps', level: 76, color: '#a855f7' },
+    ],
+  },
+  {
+    id: 'cham-cham',
+    title: 'Cham Cham',
+    film: 'Baaghi · 2016',
+    bpm: 118,
+    keySignature: 'G Major',
+    stems: [
+      { id: 'dhol', name: 'Monsoon Percussion', level: 84, color: '#bef264' },
+      { id: 'bass', name: 'Warm Groove Bass', level: 78, color: '#22d3ee' },
+      { id: 'vocals', name: 'Chorus & Ad-Libs', level: 95, color: '#ff1e8a' },
+      { id: 'synth', name: 'Acoustic & Strings', level: 86, color: '#facc15' },
+    ],
+  },
+  {
+    id: 'baby-doll',
+    title: 'Baby Doll',
+    film: 'Ragini MMS 2 · 2014',
+    bpm: 126,
+    keySignature: 'C# Minor',
+    stems: [
+      { id: 'dhol', name: 'Bhangra Snare & Dhol', level: 90, color: '#ff1e8a' },
+      { id: 'bass', name: '808 Drop Bass', level: 88, color: '#a855f7' },
+      { id: 'vocals', name: 'Signature Hook Vocal', level: 92, color: '#22d3ee' },
+      { id: 'synth', name: 'Lead Saw Riser', level: 80, color: '#bef264' },
+    ],
+  },
+  {
+    id: 'dil-galti-kar-baitha-hai',
+    title: 'Dil Galti Kar Baitha Hai',
+    film: 'MB Indie · 2021',
+    bpm: 98,
+    keySignature: 'A Minor',
+    stems: [
+      { id: 'dhol', name: 'Acoustic Tabla & Snap', level: 74, color: '#facc15' },
+      { id: 'bass', name: 'Deep Moog Sub', level: 80, color: '#a855f7' },
+      { id: 'vocals', name: 'Soulful Lead & Backing', level: 96, color: '#ff1e8a' },
+      { id: 'synth', name: 'Atmospheric Pads & Keys', level: 85, color: '#38bdf8' },
+    ],
+  },
+];
+
+export const PLATFORM_TELEMETRY = [
+  { name: 'YouTube Official & Label Plays', share: 96, metric: '3.5B+ Views', color: '#ff1e8a' },
+  { name: 'Spotify Monthly & Playlist Reach', share: 84, metric: '18M+ Reach', color: '#4ade80' },
+  { name: 'JioSaavn & Gaana Chart Runs', share: 90, metric: '#1 Party Charts', color: '#22d3ee' },
+  { name: 'Apple Music & Global Diaspora', share: 78, metric: '40+ Countries', color: '#a855f7' },
+];
+
+export const MOOD_PLAYLISTS = [
+  {
+    id: 'sangeet-bangers',
+    title: 'Sangeet & Baraat',
+    vibe: 'High-Energy Dancefloor',
+    trackCount: '14 Tracks',
+    trackId: 'chittiyaan-kalaiyaan',
+    accent: '#ff1e8a',
+  },
+  {
+    id: 'gym-bass',
+    title: 'Afterhours 808',
+    vibe: 'Heavy Electro & Remixes',
+    trackCount: '10 Tracks',
+    trackId: 'high-heels',
+    accent: '#22d3ee',
+  },
+  {
+    id: 'late-night',
+    title: 'Midnight Indie Drive',
+    vibe: 'Melodic & Unplugged',
+    trackCount: '9 Tracks',
+    trackId: 'dil-galti-kar-baitha-hai',
+    accent: '#a855f7',
+  },
+];
+
+export const FAN_REACTIONS = [
+  { id: 'fire', emoji: '🔥', label: 'Banger', initialCount: 14820, color: '#ff1e8a' },
+  { id: 'dance', emoji: '🕺', label: 'Dancefloor', initialCount: 11240, color: '#facc15' },
+  { id: 'repeat', emoji: '🎧', label: 'On Repeat', initialCount: 9650, color: '#22d3ee' },
+  { id: 'dhol', emoji: '🥁', label: 'Dhol Drop', initialCount: 8410, color: '#bef264' },
+];
+
+export const RECORD_MILESTONES = [
+  {
+    id: 'views-club',
+    value: 28,
+    suffix: 'B+',
+    decimals: 1,
+    displayScale: 0.1,
+    rawNumber: 2.8,
+    label: 'Combined Streaming & Video Views',
+    percent: 94,
+    color: '#4ade80',
+  },
+  {
+    id: 'film-scores',
+    value: 60,
+    suffix: '+',
+    decimals: 0,
+    label: 'Bollywood Soundtracks & Scores',
+    percent: 86,
+    color: '#22d3ee',
+  },
+  {
+    id: 'major-awards',
+    value: 15,
+    suffix: '+',
+    decimals: 0,
+    label: 'Major Honours & Trophy Wins',
+    percent: 82,
+    color: '#facc15',
+  },
+  {
+    id: 'billion-hits',
+    value: 3,
+    suffix: 'x',
+    decimals: 0,
+    label: 'Flagship 700M–1.3B Chart Anthems',
+    percent: 90,
+    color: '#ff1e8a',
+  },
+];
+
+export const WINNING_SOUNDTRACKS = [
+  {
+    id: 'roy-2015',
+    film: 'Roy',
+    year: '2015',
+    award: 'Filmfare & TOIFA Best Music Album',
+    song: 'Chittiyaan Kalaiyaan',
+    views: '1B+ Views',
+    trackId: 'chittiyaan-kalaiyaan',
+    accent: '#ff1e8a',
+    note: 'Swept popular music honours across 2015–16 and became one of India’s most-replayed wedding and radio anthems.',
+  },
+  {
+    id: 'baaghi-2016',
+    film: 'Baaghi',
+    year: '2016',
+    award: 'IIFA & Mirchi Chartbuster Honour',
+    song: 'Cham Cham',
+    views: '1.3B+ Views',
+    trackId: 'cham-cham',
+    accent: '#4ade80',
+    note: 'A joyous monsoon singalong that climbed past 1.3 billion views and cemented Meet Bros’ melodic versatility.',
+  },
+  {
+    id: 'ragini-2014',
+    film: 'Ragini MMS 2',
+    year: '2014',
+    award: 'Breakout Dance Song of the Year',
+    song: 'Baby Doll',
+    views: '500M+ Views',
+    trackId: 'baby-doll',
+    accent: '#22d3ee',
+    note: 'Redefined Bollywood club music in 2014 with an unmistakable hook and relentless percussive bounce.',
+  },
+  {
+    id: 'kick-2014',
+    film: 'Kick',
+    year: '2014',
+    award: 'Blockbuster Soundtrack Recognition',
+    song: 'Hangover',
+    views: '320M+ Views',
+    trackId: 'hangover',
+    accent: '#a855f7',
+    note: 'Paired effortless late-night groove with star vocals to dominate nationwide countdown charts.',
+  },
+];
+
+export const ECOSYSTEM_PILLARS = {
+  academy: {
+    id: 'academy',
+    label: 'MB Music Academy',
+    eyebrow: 'CAREER-ORIENTED TRAINING',
+    headline: 'Training the Next Wave of Producers & Performers',
+    summary:
+      'Hands-on studio mentorship rooted in real Bollywood and indie production workflows—from DAW beatmaking to live stage craft.',
+    accent: '#a855f7',
+    cards: [
+      {
+        title: 'Music Production & DAW',
+        detail: 'Arrangement, drum programming, synth layering and commercial hook writing.',
+        badge: 'Studio Core',
+      },
+      {
+        title: 'Playback & Pop Vocals',
+        detail: 'Mic technique, breath control, harmony stacking and studio recording.',
+        badge: 'Vocal Lab',
+      },
+      {
+        title: 'Mixing & Mastering',
+        detail: 'Low-end punch, vocal clarity and club-ready loudness standards.',
+        badge: 'Sound Engineering',
+      },
+      {
+        title: 'DJ & Live Hybrid Sets',
+        detail: 'Crowd reading, live percussion sync and festival transition control.',
+        badge: 'Stage Ready',
+      },
+    ],
+  },
+  live101: {
+    id: 'live101',
+    label: 'Live 101 Network',
+    eyebrow: '10,000+ ARTIST ROSTER',
+    headline: 'Powering Concerts, Festivals & Curated Live Experiences',
+    summary:
+      'A nationwide and global artist-booking engine linking bands, DJs, playback singers and headliners with world-class stages.',
+    accent: '#22d3ee',
+    cards: [
+      {
+        title: 'Arena & Festival Tours',
+        detail: 'High-octane headliner production across Mumbai, Delhi, Dubai and London.',
+        badge: 'Global Circuit',
+      },
+      {
+        title: '10,000+ Verified Artists',
+        detail: 'Instant discovery across singers, DJs, live bands and instrumentalists.',
+        badge: 'Curated Roster',
+      },
+      {
+        title: 'Campus & Corporate Shows',
+        detail: 'Turnkey sound, lighting and artist logistics scaled for packed crowds.',
+        badge: 'Turnkey Live',
+      },
+      {
+        title: 'Luxury Celebrations',
+        detail: 'Bespoke sangeet & destination concert curations with star performers.',
+        badge: 'Signature Events',
+      },
+    ],
+  },
+};
