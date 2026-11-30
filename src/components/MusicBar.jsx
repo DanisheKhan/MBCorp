@@ -150,9 +150,9 @@ export default function MusicBar({
     }
   }, [toggleSignal]);
 
-  // Poll live playback time while track is active
+  // Poll live playback time only while audio is actively playing
   useEffect(() => {
-    if (!track) return undefined;
+    if (!track || !isPlaying) return undefined;
     const timer = window.setInterval(() => {
       const player = playerRef.current;
       if (!readyRef.current || !player) return;
@@ -163,7 +163,7 @@ export default function MusicBar({
     }, 350);
 
     return () => window.clearInterval(timer);
-  }, [track]);
+  }, [track, isPlaying]);
 
   const handleTogglePlay = () => {
     const player = playerRef.current;
@@ -267,26 +267,21 @@ export default function MusicBar({
                       transition={{ duration: 0.16 }}
                       className="flex min-w-0 items-center gap-3"
                     >
-                      <motion.div
-                        animate={isPlaying ? { rotate: 360 } : { rotate: 0 }}
-                        transition={
-                          isPlaying
-                            ? { repeat: Infinity, duration: 3, ease: 'linear' }
-                            : { duration: 0.35 }
-                        }
-                        className="vinyl-surface relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25"
-                        style={
-                          isPlaying
-                            ? { boxShadow: `0 0 18px ${track.glow}` }
-                            : undefined
-                        }
+                      <div
+                        className={`vinyl-surface relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 ${
+                          isPlaying ? 'animate-vinyl-spin' : ''
+                        }`}
+                        style={{
+                          '--vinyl-duration': '3s',
+                          boxShadow: isPlaying ? `0 0 18px ${track.glow}` : undefined,
+                        }}
                       >
                         <span
                           className="h-4 w-4 rounded-full"
                           style={{ backgroundColor: track.color }}
                         />
                         <span className="absolute h-1.5 w-1.5 rounded-full bg-[#09080f]" />
-                      </motion.div>
+                      </div>
 
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">

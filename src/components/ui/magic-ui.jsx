@@ -10,6 +10,7 @@ import { cn } from '../../lib/utils';
 
 /**
  * Magic UI-style animated neon border beam traveling around a rounded card.
+ * Pauses automatically when scrolled offscreen to keep frame rates silky smooth.
  */
 export function BorderBeam({
   className,
@@ -18,8 +19,12 @@ export function BorderBeam({
   colorTo = '#22d3ee',
   delay = 0,
 }) {
+  const beamRef = useRef(null);
+  const isInView = useInView(beamRef, { margin: '120px' });
+
   return (
     <div
+      ref={beamRef}
       aria-hidden="true"
       className={cn(
         'pointer-events-none absolute -inset-[1px] z-20 overflow-hidden rounded-[inherit]',
@@ -38,6 +43,7 @@ export function BorderBeam({
         style={{
           '--beam-duration': `${duration}s`,
           animationDelay: `${delay}s`,
+          animationPlayState: isInView ? 'running' : 'paused',
           background: `conic-gradient(from 0deg, transparent 0deg, transparent 250deg, ${colorFrom} 305deg, ${colorTo} 345deg, transparent 360deg)`,
         }}
       />
@@ -98,8 +104,13 @@ export function OrbitingCircles({
   reverse = false,
   className,
 }) {
+  const orbitRef = useRef(null);
+  const isInView = useInView(orbitRef, { margin: '120px' });
+  const playState = isInView ? 'running' : 'paused';
+
   return (
     <div
+      ref={orbitRef}
       className={cn(
         'pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.08]',
         className,
@@ -111,7 +122,7 @@ export function OrbitingCircles({
           'relative h-full w-full',
           reverse ? 'animate-orbit-reverse' : 'animate-orbit',
         )}
-        style={{ '--orbit-duration': `${duration}s` }}
+        style={{ '--orbit-duration': `${duration}s`, animationPlayState: playState }}
       >
         {items.map((item, idx) => {
           const angle = (idx / items.length) * 360;
@@ -125,10 +136,10 @@ export function OrbitingCircles({
             >
               <div
                 className={cn(
-                  'pointer-events-auto flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-[#0e0b1a]/95 px-2.5 py-1 text-[10px] font-bold tracking-wider text-white/90 uppercase shadow-[0_6px_20px_rgba(0,0,0,0.6)] backdrop-blur-md',
+                  'pointer-events-auto flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-[#0e0b1a]/95 px-2.5 py-1 text-[10px] font-bold tracking-wider text-white/90 uppercase shadow-[0_6px_20px_rgba(0,0,0,0.6)]',
                   reverse ? 'animate-orbit' : 'animate-orbit-reverse',
                 )}
-                style={{ '--orbit-duration': `${duration}s` }}
+                style={{ '--orbit-duration': `${duration}s`, animationPlayState: playState }}
               >
                 <span
                   className="h-1.5 w-1.5 rounded-full"
@@ -260,7 +271,7 @@ export function DockIcon({
 }
 
 /**
- * Reusable animated 3-bar audio equalizer indicator for active/hovered tracks.
+ * Reusable GPU-composited 3-bar audio equalizer indicator for active/hovered tracks.
  */
 export function MiniEqualizer({
   active = true,
@@ -273,25 +284,19 @@ export function MiniEqualizer({
       className={cn('inline-flex h-3.5 items-end gap-[2.5px]', className)}
     >
       {[0, 0.16, 0.32].map((delay, idx) => (
-        <motion.span
+        <span
           key={idx}
-          animate={
-            active
-              ? { scaleY: [0.35, 1, 0.45, 0.85, 0.35] }
-              : { scaleY: 0.35 }
-          }
-          transition={
-            active
-              ? {
-                  repeat: Infinity,
-                  duration: 0.75 + idx * 0.1,
-                  delay,
-                  ease: 'easeInOut',
-                }
-              : { duration: 0.2 }
-          }
-          className="h-full w-[2.5px] rounded-full"
-          style={{ backgroundColor: color, transformOrigin: 'bottom' }}
+          className={cn(
+            'h-full w-[2.5px] rounded-full transition-transform duration-200',
+            active && 'animate-eq-bar',
+          )}
+          style={{
+            backgroundColor: color,
+            transformOrigin: 'bottom',
+            transform: active ? undefined : 'scaleY(0.35)',
+            '--eq-duration': `${0.75 + idx * 0.12}s`,
+            animationDelay: `${delay}s`,
+          }}
         />
       ))}
     </span>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { AWARDS_LIST } from '../data/siteData';
 import RecordMilestones from '../components/RecordMilestones';
@@ -51,7 +51,7 @@ function AwardBadgeIcon({ type }) {
 }
 
 function TrophyCard({ award, index }) {
-  const [spotlight, setSpotlight] = useState({ x: 0, y: 0, active: false });
+  const spotRef = useRef(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -68,17 +68,19 @@ function TrophyCard({ award, index }) {
     const rect = e.currentTarget.getBoundingClientRect();
     mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
     mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-    setSpotlight({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      active: true,
-    });
+    if (spotRef.current) {
+      spotRef.current.style.setProperty('--tx', `${e.clientX - rect.left}px`);
+      spotRef.current.style.setProperty('--ty', `${e.clientY - rect.top}px`);
+      spotRef.current.style.opacity = '1';
+    }
   };
 
   const handlePointerLeave = () => {
     mouseX.set(0);
     mouseY.set(0);
-    setSpotlight((prev) => ({ ...prev, active: false }));
+    if (spotRef.current) {
+      spotRef.current.style.opacity = '0';
+    }
   };
 
   return (
@@ -91,14 +93,15 @@ function TrophyCard({ award, index }) {
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="group relative isolate h-full overflow-hidden rounded-2xl border border-amber-400/30 bg-[#0b0915]/90 p-3 shadow-[0_14px_38px_rgba(0,0,0,0.6)] transition-colors duration-300 hover:border-amber-400/80 hover:shadow-[0_20px_48px_rgba(250,204,21,0.22)]"
+        className="group relative isolate h-full overflow-hidden rounded-2xl border border-amber-400/30 bg-[#0b0915]/92 p-3 shadow-[0_14px_38px_rgba(0,0,0,0.6)] transition-colors duration-300 hover:border-amber-400/80 hover:shadow-[0_20px_48px_rgba(250,204,21,0.22)]"
       >
         <div
+          ref={spotRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 transition-opacity duration-300"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-300"
           style={{
-            opacity: spotlight.active ? 1 : 0,
-            background: `radial-gradient(280px circle at ${spotlight.x}px ${spotlight.y}px, rgba(250, 204, 21, 0.18), transparent 70%)`,
+            background:
+              'radial-gradient(280px circle at var(--tx, 50%) var(--ty, 50%), rgba(250, 204, 21, 0.18), transparent 70%)',
           }}
         />
         <span

@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { cn } from '../../lib/utils';
 
@@ -45,7 +45,7 @@ export function HoverEffectCard({
 }) {
   const { hoveredIdx, setHoveredIdx, layoutId } = useContext(HoverGridContext);
   const isHovered = hoveredIdx === index;
-  const [cursor, setCursor] = useState({ x: 0, y: 0 });
+  const spotRef = useRef(null);
   const Tag = onClick ? motion.button : motion.div;
 
   return (
@@ -80,11 +80,13 @@ export function HoverEffectCard({
         whileHover={{ y: -5, scale: 1.015 }}
         whileTap={onClick ? { scale: 0.98 } : undefined}
         onMouseMove={(e) => {
+          if (!spotRef.current) return;
           const rect = e.currentTarget.getBoundingClientRect();
-          setCursor({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+          spotRef.current.style.setProperty('--cx', `${e.clientX - rect.left}px`);
+          spotRef.current.style.setProperty('--cy', `${e.clientY - rect.top}px`);
         }}
         className={cn(
-          'group relative z-10 flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-[#0b0915]/90 text-left backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-300',
+          'group relative z-10 flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-[#0b0915]/92 text-left transition-[border-color,box-shadow,background-color] duration-300',
           onClick && 'cursor-pointer',
           cardClassName,
         )}
@@ -95,13 +97,14 @@ export function HoverEffectCard({
             : 'none',
         }}
       >
-        {/* Subtle cursor radial spotlight */}
+        {/* Subtle cursor radial spotlight (CSS variable driven, zero re-renders) */}
         <span
+          ref={spotRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           style={{
             opacity: isHovered ? 1 : 0,
-            background: `radial-gradient(240px circle at ${cursor.x}px ${cursor.y}px, ${accentColor}22, transparent 70%)`,
+            background: `radial-gradient(240px circle at var(--cx, 50%) var(--cy, 50%), ${accentColor}22, transparent 70%)`,
           }}
         />
 

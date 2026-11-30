@@ -21,7 +21,6 @@
     background-color: #06050a;
     color: #ffffff;
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
   }
 
   body {
@@ -95,12 +94,14 @@
 .animate-marquee {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marquee-scroll 72s linear infinite;
 }
 
 .animate-marquee-reverse {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marquee-scroll-reverse 80s linear infinite;
 }
 
@@ -115,7 +116,10 @@
   .animate-border-beam,
   .animate-shiny-text,
   .animate-orbit,
-  .animate-orbit-reverse {
+  .animate-orbit-reverse,
+  .animate-eq-bar,
+  .animate-float-slow,
+  .animate-vinyl-spin {
     animation: none !important;
   }
 }
@@ -131,6 +135,8 @@
 }
 
 .animate-border-beam {
+  will-change: transform;
+  backface-visibility: hidden;
   animation: border-beam-spin var(--beam-duration, 8s) linear infinite;
 }
 
@@ -154,11 +160,63 @@
 }
 
 .animate-orbit {
+  will-change: transform;
   animation: orbit-spin var(--orbit-duration, 24s) linear infinite;
 }
 
 .animate-orbit-reverse {
+  will-change: transform;
   animation: orbit-counter-spin var(--orbit-duration, 24s) linear infinite;
+}
+
+/* Pure GPU compositor equalizer / float / vinyl animations */
+@keyframes eq-bar-pulse {
+  0%, 100% {
+    transform: scaleY(0.38);
+  }
+  35% {
+    transform: scaleY(1);
+  }
+  65% {
+    transform: scaleY(0.56);
+  }
+  85% {
+    transform: scaleY(0.88);
+  }
+}
+
+.animate-eq-bar {
+  transform-origin: bottom;
+  will-change: transform;
+  animation: eq-bar-pulse var(--eq-duration, 0.9s) ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+.animate-float-slow {
+  will-change: transform;
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+@keyframes vinyl-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-spin {
+  will-change: transform;
+  animation: vinyl-spin var(--vinyl-duration, 9s) linear infinite;
 }
 
 /* React Bits ShinyText sweep */

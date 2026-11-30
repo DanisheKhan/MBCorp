@@ -153,35 +153,24 @@ export default function StudioMixer() {
                     {stem.name}
                   </h3>
 
-                  {/* 8-Segment LED VU Meter */}
+                  {/* 8-Segment LED VU Meter (GPU-composited CSS) */}
                   <div className="mt-4 flex h-12 items-end gap-1.5" aria-hidden="true">
                     {Array.from({ length: 8 }).map((_, barIdx) => {
                       const lit = barIdx < activeBars;
                       return (
-                        <motion.span
+                        <span
                           key={barIdx}
-                          animate={
-                            lit
-                              ? {
-                                  scaleY: [0.65, 1, 0.72, 0.95, 0.65],
-                                }
-                              : { scaleY: 0.25 }
-                          }
-                          transition={
-                            lit
-                              ? {
-                                  repeat: Infinity,
-                                  duration: 0.6 + barIdx * 0.08,
-                                  ease: 'easeInOut',
-                                }
-                              : { duration: 0.2 }
-                          }
                           style={{
                             height: `${35 + barIdx * 8}%`,
                             backgroundColor: lit ? stem.color : 'rgba(255,255,255,0.1)',
                             transformOrigin: 'bottom',
+                            transform: lit ? undefined : 'scaleY(0.25)',
+                            '--eq-duration': `${0.62 + barIdx * 0.08}s`,
+                            animationDelay: `${barIdx * 0.07}s`,
                           }}
-                          className="flex-1 rounded-sm"
+                          className={`flex-1 rounded-sm transition-transform duration-200 ${
+                            lit ? 'animate-eq-bar' : ''
+                          }`}
                         />
                       );
                     })}

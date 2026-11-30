@@ -64,22 +64,18 @@ export default function EcosystemSpotlight() {
                 </p>
               </div>
 
-              {/* Animated Waveform Accent */}
+              {/* Animated Waveform Accent (GPU-composited CSS) */}
               <div className="flex h-8 items-end gap-1" aria-hidden="true">
                 {[0.5, 0.9, 0.65, 1, 0.7, 0.85, 0.45].map((h, idx) => (
-                  <motion.span
+                  <span
                     key={idx}
-                    animate={{ scaleY: [h * 0.4, h, h * 0.55, h * 0.4] }}
-                    transition={{
-                      repeat: Infinity,
-                      duration: 1.2 + idx * 0.12,
-                      ease: 'easeInOut',
-                    }}
                     style={{
+                      height: `${Math.round(h * 100)}%`,
                       backgroundColor: current.accent,
-                      transformOrigin: 'bottom',
+                      '--eq-duration': `${1.15 + idx * 0.12}s`,
+                      animationDelay: `${idx * 0.09}s`,
                     }}
-                    className="h-full w-1.5 rounded-full opacity-80"
+                    className="animate-eq-bar w-1.5 rounded-full opacity-80"
                   />
                 ))}
               </div>

@@ -1,4 +1,7 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AnimatePresence, MotionConfig as FramerMotionConfig, motion } from 'framer-motion';
 import { MotionConfig } from 'motion/react';
 import {
@@ -15,11 +18,14 @@ import Footer from './components/Footer';
 import MusicBar from './components/MusicBar';
 import { MiniEqualizer } from './components/ui/magic-ui';
 import HomePage from './pages/HomePage';
-import BrothersPage from './pages/BrothersPage';
-import MusicPage from './pages/MusicPage';
-import AwardsPage from './pages/AwardsPage';
-import UniversePage from './pages/UniversePage';
 import { ALL_CRATE_TRACKS, CRATE_TRACKS, NAV_ITEMS } from './data/siteData';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const BrothersPage = lazy(() => import('./pages/BrothersPage'));
+const MusicPage = lazy(() => import('./pages/MusicPage'));
+const AwardsPage = lazy(() => import('./pages/AwardsPage'));
+const UniversePage = lazy(() => import('./pages/UniversePage'));
 
 const VALID_PAGES = new Set(NAV_ITEMS.map((item) => item.id));
 
@@ -42,6 +48,7 @@ function findTrackById(trackId) {
 }
 
 export default function App() {
+  const lenisRef = useRef(null);
   const [activePage, setActivePage] = useState(getInitialPage);
   const [activeTrack, setActiveTrack] = useState(null);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
@@ -49,13 +56,45 @@ export default function App() {
   const [selectedCrateCategory, setSelectedCrateCategory] = useState('Top Hits');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  // Smooth inertia scrolling via Lenis synced to GSAP ScrollTrigger
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+
+    const lenis = new Lenis({
+      lerp: 0.1,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+    });
+    lenisRef.current = lenis;
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const onTick = (time) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(onTick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(onTick);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
   useEffect(() => {
     const onHashChange = () => {
       const next = window.location.hash.replace('#', '');
       if (VALID_PAGES.has(next)) {
         setActivePage(next);
         setIsMobileMenuOpen(false);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(0, { immediate: false });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       }
     };
     window.addEventListener('hashchange', onHashChange);
@@ -67,7 +106,11 @@ export default function App() {
     setActivePage(pageId);
     setIsMobileMenuOpen(false);
     window.history.replaceState(null, '', `#${pageId}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0 });
+    }
   };
 
   const handlePlayTrackById = (trackId) => {
@@ -123,18 +166,15 @@ export default function App() {
       }}
       className="group relative z-20 flex items-center justify-self-start gap-2.5 rounded-full py-0.5 pr-3 pl-1 text-white transition-colors hover:bg-white/[0.05]"
     >
-      <motion.span
-        animate={isAudioPlaying ? { rotate: 360 } : { rotate: 0 }}
-        transition={
-          isAudioPlaying
-            ? { repeat: Infinity, duration: 4, ease: 'linear' }
-            : { duration: 0.3 }
-        }
-        className="vinyl-surface relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 transition-transform duration-300 group-hover:scale-105"
+      <span
+        className={`vinyl-surface relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 transition-transform duration-300 group-hover:scale-105 ${
+          isAudioPlaying ? 'animate-vinyl-spin' : ''
+        }`}
+        style={{ '--vinyl-duration': '4s' }}
       >
         <span className="h-3 w-3 rounded-full bg-gradient-to-br from-[#ff1e8a] to-[#a855f7]" />
         <span className="absolute h-1 w-1 rounded-full bg-[#06050a]" />
-      </motion.span>
+      </span>
       <span className="font-display text-lg tracking-wider text-white">
         MEET <span className="text-[#ff1e8a]">BROS</span>
       </span>
@@ -145,14 +185,30 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <FramerMotionConfig reducedMotion="user">
         <div className="relative flex min-h-screen flex-col bg-[#06050a] text-white">
-          {/* Ambient Fixed Nocturnal Stage Glows */}
+          {/* Ambient Fixed Nocturnal Stage Glows (Zero-blur radial gradients for 60fps scroll) */}
           <div
             aria-hidden="true"
             className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+            style={{ transform: 'translate3d(0, 0, 0)' }}
           >
-            <div className="absolute -top-36 -left-32 h-[520px] w-[520px] rounded-full bg-[#ff1e8a]/14 blur-[140px]" />
-            <div className="absolute top-1/4 -right-40 h-[560px] w-[560px] rounded-full bg-[#7c3aed]/16 blur-[150px]" />
-            <div className="absolute -bottom-44 left-1/3 h-[500px] w-[500px] rounded-full bg-[#22d3ee]/10 blur-[150px]" />
+            <div
+              className="absolute -top-44 -left-40 h-[720px] w-[720px] rounded-full"
+              style={{
+                background: 'radial-gradient(circle, rgba(255, 30, 138, 0.14) 0%, transparent 68%)',
+              }}
+            />
+            <div
+              className="absolute top-1/4 -right-48 h-[760px] w-[760px] rounded-full"
+              style={{
+                background: 'radial-gradient(circle, rgba(124, 58, 237, 0.16) 0%, transparent 68%)',
+              }}
+            />
+            <div
+              className="absolute -bottom-52 left-1/3 h-[680px] w-[680px] rounded-full"
+              style={{
+                background: 'radial-gradient(circle, rgba(34, 211, 238, 0.10) 0%, transparent 68%)',
+              }}
+            />
           </div>
 
           <Navbar>
@@ -259,51 +315,53 @@ export default function App() {
           </Navbar>
 
           <main className="relative z-10 flex-1">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" onExitComplete={() => ScrollTrigger.refresh()}>
               <motion.div
                 key={activePage}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               >
-                {activePage === 'home' && (
-                  <HomePage
-                    onNavigate={handleNavigate}
-                    onPlayTrackById={handlePlayTrackById}
-                    onPlayInBar={handlePlayInBar}
-                    activeTrack={activeTrack}
-                    onOpenCrateCategory={handleOpenCrateCategory}
-                  />
-                )}
-                {activePage === 'brothers' && (
-                  <BrothersPage
-                    activeTrack={activeTrack}
-                    onPlayInBar={handlePlayInBar}
-                    onNavigate={handleNavigate}
-                  />
-                )}
-                {activePage === 'music' && (
-                  <MusicPage
-                    activeTrack={activeTrack}
-                    isAudioPlaying={isAudioPlaying}
-                    onSelectTrack={handleSelectOrToggleTrack}
-                    activeCategory={selectedCrateCategory}
-                    onSelectCategory={setSelectedCrateCategory}
-                    onPlayInBar={handlePlayInBar}
-                    onNavigate={handleNavigate}
-                  />
-                )}
-                {activePage === 'awards' && (
-                  <AwardsPage
-                    activeTrack={activeTrack}
-                    onPlayInBar={handlePlayInBar}
-                    onNavigate={handleNavigate}
-                  />
-                )}
-                {activePage === 'universe' && (
-                  <UniversePage onNavigate={handleNavigate} />
-                )}
+                <Suspense fallback={<div className="min-h-[65vh]" />}>
+                  {activePage === 'home' && (
+                    <HomePage
+                      onNavigate={handleNavigate}
+                      onPlayTrackById={handlePlayTrackById}
+                      onPlayInBar={handlePlayInBar}
+                      activeTrack={activeTrack}
+                      onOpenCrateCategory={handleOpenCrateCategory}
+                    />
+                  )}
+                  {activePage === 'brothers' && (
+                    <BrothersPage
+                      activeTrack={activeTrack}
+                      onPlayInBar={handlePlayInBar}
+                      onNavigate={handleNavigate}
+                    />
+                  )}
+                  {activePage === 'music' && (
+                    <MusicPage
+                      activeTrack={activeTrack}
+                      isAudioPlaying={isAudioPlaying}
+                      onSelectTrack={handleSelectOrToggleTrack}
+                      activeCategory={selectedCrateCategory}
+                      onSelectCategory={setSelectedCrateCategory}
+                      onPlayInBar={handlePlayInBar}
+                      onNavigate={handleNavigate}
+                    />
+                  )}
+                  {activePage === 'awards' && (
+                    <AwardsPage
+                      activeTrack={activeTrack}
+                      onPlayInBar={handlePlayInBar}
+                      onNavigate={handleNavigate}
+                    />
+                  )}
+                  {activePage === 'universe' && (
+                    <UniversePage onNavigate={handleNavigate} />
+                  )}
+                </Suspense>
               </motion.div>
             </AnimatePresence>
           </main>

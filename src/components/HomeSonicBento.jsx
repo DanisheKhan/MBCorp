@@ -98,10 +98,9 @@ export default function HomeSonicBento({
                 onClick={handleRandomHit}
                 whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.95 }}
-                animate={{ rotate: 360 }}
-                transition={{ repeat: Infinity, duration: 9, ease: 'linear' }}
                 aria-label="Spin random Meet Bros hit"
-                className="vinyl-surface relative z-20 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-white/25"
+                className="vinyl-surface animate-vinyl-spin relative z-20 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-white/25"
+                style={{ '--vinyl-duration': '9s' }}
               >
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#ff1e8a] to-[#a855f7] font-display text-[10px] tracking-wider text-white">
                   MB
@@ -221,20 +220,16 @@ export default function HomeSonicBento({
             </div>
           </div>
 
-          {/* Animated decorative audio pulse wave */}
+          {/* Animated decorative audio pulse wave (GPU-composited CSS) */}
           <div className="mt-6 flex h-8 items-end gap-1" aria-hidden="true">
             {[0.4, 0.85, 0.6, 1, 0.72, 0.5, 0.92, 0.68, 0.45, 0.88, 0.62, 0.95, 0.55, 0.78].map(
               (base, idx) => (
-                <motion.span
+                <span
                   key={idx}
-                  animate={{ scaleY: [base * 0.45, base, base * 0.55, base * 0.9, base * 0.45] }}
-                  transition={{
-                    repeat: Infinity,
-                    duration: 1.1 + (idx % 4) * 0.22,
-                    ease: 'easeInOut',
-                  }}
                   style={{
-                    transformOrigin: 'bottom',
+                    height: `${Math.round(base * 100)}%`,
+                    '--eq-duration': `${1.05 + (idx % 4) * 0.22}s`,
+                    animationDelay: `${(idx % 5) * 0.14}s`,
                     background:
                       idx % 3 === 0
                         ? '#ff1e8a'
@@ -242,7 +237,7 @@ export default function HomeSonicBento({
                           ? '#22d3ee'
                           : '#bef264',
                   }}
-                  className="h-full flex-1 rounded-full opacity-75"
+                  className="animate-eq-bar flex-1 rounded-full opacity-75"
                 />
               ),
             )}

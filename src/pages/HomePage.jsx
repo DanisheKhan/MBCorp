@@ -123,18 +123,18 @@ export default function HomePage({
             className="flex justify-center lg:col-span-5 lg:justify-end"
           >
             <div className="relative w-full max-w-[360px] sm:max-w-[390px]">
-              {/* Ambient multi-color neon aura */}
+              {/* Ambient multi-color neon aura (pre-blended radial gradient) */}
               <div
                 aria-hidden="true"
-                className="absolute -inset-4 rounded-t-full rounded-b-[40px] bg-gradient-to-tr from-[#ff1e8a]/35 via-[#a855f7]/25 to-[#f59e0b]/30 opacity-80 blur-2xl"
+                className="pointer-events-none absolute -inset-8 rounded-t-full rounded-b-[48px] opacity-85"
+                style={{
+                  background:
+                    'radial-gradient(circle at 50% 45%, rgba(255,30,138,0.28) 0%, rgba(168,85,247,0.18) 42%, rgba(245,158,11,0.14) 65%, transparent 76%)',
+                }}
               />
 
-              {/* Subtle floating motion */}
-              <motion.div
-                animate={{ y: [0, -7, 0] }}
-                transition={{ repeat: Infinity, duration: 5.5, ease: 'easeInOut' }}
-                className="relative rounded-t-full rounded-b-[28px] bg-gradient-to-b from-[#ff1e8a] via-[#a855f7] to-[#f97316] p-[2.5px] shadow-[0_20px_60px_rgba(255,30,138,0.28)]"
-              >
+              {/* Subtle floating motion (GPU-composited CSS) */}
+              <div className="animate-float-slow relative rounded-t-full rounded-b-[28px] bg-gradient-to-b from-[#ff1e8a] via-[#a855f7] to-[#f97316] p-[2.5px] shadow-[0_20px_60px_rgba(255,30,138,0.28)]">
                 <div className="overflow-hidden rounded-t-full rounded-b-[26px] bg-[#09080f] p-2">
                   <div className="relative aspect-[4/4.6] overflow-hidden rounded-t-full rounded-b-[20px]">
                     <img
@@ -145,7 +145,7 @@ export default function HomePage({
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#09080f]/80 via-[#09080f]/20 to-transparent" />
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
         </div>

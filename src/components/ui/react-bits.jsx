@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { cn } from '../../lib/utils';
 
 /**
  * React Bits-style pointer-tracking radial neon spotlight card.
+ * Updates CSS custom properties directly on DOM refs to avoid React re-renders on pointer move.
  */
 export function SpotlightCard({
   children,
@@ -11,25 +12,31 @@ export function SpotlightCard({
   spotlightColor = 'rgba(255, 30, 138, 0.22)',
 }) {
   const cardRef = useRef(null);
-  const [coords, setCoords] = useState({ x: 0, y: 0, active: false });
+  const spotRef = useRef(null);
 
   const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    setCoords({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      active: true,
-    });
+    const card = cardRef.current;
+    const spot = spotRef.current;
+    if (!card || !spot) return;
+    const rect = card.getBoundingClientRect();
+    spot.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+    spot.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+    spot.style.opacity = '1';
+  };
+
+  const handleMouseLeave = () => {
+    if (spotRef.current) {
+      spotRef.current.style.opacity = '0';
+    }
   };
 
   return (
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseLeave={() => setCoords((prev) => ({ ...prev, active: false }))}
+      onMouseLeave={handleMouseLeave}
       className={cn(
-        'relative isolate rounded-3xl border border-white/12 bg-[#0b0915]/85 backdrop-blur-md transition-colors duration-300',
+        'relative isolate rounded-3xl border border-white/12 bg-[#0b0915]/92 transition-colors duration-300',
         className,
       )}
     >
@@ -38,10 +45,10 @@ export function SpotlightCard({
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]"
       >
         <div
-          className="absolute -inset-px transition-opacity duration-300"
+          ref={spotRef}
+          className="absolute -inset-px opacity-0 transition-opacity duration-300"
           style={{
-            opacity: coords.active ? 1 : 0,
-            background: `radial-gradient(420px circle at ${coords.x}px ${coords.y}px, ${spotlightColor}, transparent 65%)`,
+            background: `radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), ${spotlightColor}, transparent 65%)`,
           }}
         />
       </div>
