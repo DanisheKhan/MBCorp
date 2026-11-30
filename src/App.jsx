@@ -106,8 +106,9 @@ export default function App() {
               {funkyBrand}
               <NavItems
                 items={RESIZABLE_NAV_ITEMS}
+                activeLink={`#${activePage}`}
                 className="font-semibold tracking-wide text-white/75 hover:text-white"
-                onItemClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                onItemClick={(item) => handleNavigate(item.link.replace('#', ''))}
               />
               <div className="relative z-20 flex items-center gap-3">
                 <NavbarButton
@@ -126,10 +127,15 @@ export default function App() {
             <MobileNav className="rounded-full border border-[#ff1e8a]/30 bg-[#0c0816]/85 px-4 py-2 backdrop-blur-2xl shadow-[0_10px_32px_rgba(168,85,247,0.22),inset_0_1px_0_rgba(255,255,255,0.15)] dark:bg-[#0c0816]/88">
               <MobileNavHeader>
                 {funkyBrand}
-                <MobileNavToggle
-                  isOpen={isMobileMenuOpen}
-                  onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-                />
+                <div className="flex items-center gap-2.5">
+                  <span className="rounded-full border border-[#ff1e8a]/40 bg-[#ff1e8a]/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-[#ff85c0]">
+                    {NAV_ITEMS.find((i) => i.id === activePage)?.label}
+                  </span>
+                  <MobileNavToggle
+                    isOpen={isMobileMenuOpen}
+                    onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+                  />
+                </div>
               </MobileNavHeader>
 
               <MobileNavMenu

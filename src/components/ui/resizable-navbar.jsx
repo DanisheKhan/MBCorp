@@ -71,7 +71,7 @@ export const NavBody = ({ children, className, visible }) => {
   );
 };
 
-export const NavItems = ({ items, className, onItemClick }) => {
+export const NavItems = ({ items, className, onItemClick, activeLink }) => {
   const [hovered, setHovered] = useState(null);
 
   return (
@@ -82,23 +82,41 @@ export const NavItems = ({ items, className, onItemClick }) => {
         className,
       )}
     >
-      {items.map((item, idx) => (
-        <a
-          onMouseEnter={() => setHovered(idx)}
-          onClick={onItemClick}
-          className="relative px-4 py-2 text-neutral-600 dark:text-neutral-300"
-          key={`link-${idx}`}
-          href={item.link}
-        >
-          {hovered === idx && (
-            <motion.div
-              layoutId="hovered"
-              className="absolute inset-0 h-full w-full rounded-full bg-gray-100 dark:bg-neutral-800"
-            />
-          )}
-          <span className="relative z-20">{item.name}</span>
-        </a>
-      ))}
+      {items.map((item, idx) => {
+        const isActive = activeLink === item.link;
+        return (
+          <a
+            onMouseEnter={() => setHovered(idx)}
+            onClick={(e) => {
+              if (onItemClick) {
+                onItemClick(item, e);
+              }
+            }}
+            aria-current={isActive ? "page" : undefined}
+            className={cn(
+              "relative px-4 py-2 text-neutral-600 transition-colors dark:text-neutral-300",
+              isActive && "font-semibold text-black dark:text-white",
+            )}
+            key={`link-${idx}`}
+            href={item.link}
+          >
+            {isActive && (
+              <motion.div
+                layoutId="active-nav"
+                transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                className="absolute inset-0 h-full w-full rounded-full border border-[#ff1e8a]/60 bg-gradient-to-r from-[#ff1e8a]/25 via-[#d946ef]/20 to-[#7c3aed]/25 shadow-[0_0_16px_rgba(255,30,138,0.28)]"
+              />
+            )}
+            {hovered === idx && !isActive && (
+              <motion.div
+                layoutId="hovered"
+                className="absolute inset-0 h-full w-full rounded-full bg-gray-100 dark:bg-neutral-800"
+              />
+            )}
+            <span className="relative z-20">{item.name}</span>
+          </a>
+        );
+      })}
     </motion.div>
   );
 };
