@@ -11,14 +11,21 @@ export default function MusicBar({ track, onClose }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 28, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-            className="pointer-events-auto flex w-full max-w-2xl items-center justify-between gap-3 rounded-2xl border border-white/25 bg-gradient-to-r from-[#ff1e8a]/90 via-[#d946ef]/85 to-[#7c3aed]/90 px-4 py-3 shadow-[0_14px_45px_rgba(255,30,138,0.45)] backdrop-blur-xl sm:px-5"
+            className="pointer-events-auto flex w-full max-w-2xl items-center justify-between gap-3 rounded-full border border-white/25 bg-gradient-to-r from-[#ff1e8a]/90 via-[#d946ef]/85 to-[#7c3aed]/90 px-4 py-2.5 shadow-[0_14px_45px_rgba(255,30,138,0.45),inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-2xl sm:px-5"
           >
-            <div className="flex min-w-0 items-center gap-3.5">
+            <div className="flex min-w-0 items-center gap-3">
+              {/* Mac dock indicator dots */}
+              <div className="hidden items-center gap-1 sm:flex" aria-hidden="true">
+                <span className="h-1.5 w-1.5 rounded-full bg-white/80" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#bef264]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#22d3ee]" />
+              </div>
+
               {/* Spinning mini vinyl disc */}
               <motion.div
                 animate={{ rotate: 360 }}
                 transition={{ repeat: Infinity, duration: 3, ease: 'linear' }}
-                className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-[#0b0a12]"
+                className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-[#0b0a12]"
               >
                 <span
                   className="h-4 w-4 rounded-full"
@@ -49,7 +56,7 @@ export default function MusicBar({ track, onClose }) {
                     ))}
                   </div>
                 </div>
-                <p className="truncate text-xs text-white/80">
+                <p className="truncate text-xs text-white/85">
                   Now playing &middot; Meet Bros
                 </p>
               </div>

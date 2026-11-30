@@ -74,14 +74,13 @@ export default function App() {
     handleNavigate('music');
   };
 
-  const brandLogo = (
+  const funkyBrand = (
     <a
       href="#home"
       onClick={() => handleNavigate('home')}
-      className="relative z-20 mr-4 flex items-center space-x-2 px-2 py-1 text-sm font-normal text-black dark:text-white"
+      className="group relative z-20 flex items-center gap-2 rounded-full px-2.5 py-1 text-sm font-normal text-white transition-colors hover:bg-white/[0.06]"
     >
-      <img src="/favicon.svg" alt="Meet Bros logo" width={26} height={26} />
-      <span className="font-display text-lg tracking-wider text-black dark:text-white">
+      <span className="font-display text-lg tracking-wider text-white">
         MEET <span className="text-[#ff4da6]">BROS</span>
       </span>
     </a>
@@ -102,29 +101,31 @@ export default function App() {
           </div>
 
           <Navbar className="top-3">
-            {/* Desktop Navigation */}
-            <NavBody>
-              {brandLogo}
+            {/* Desktop / Mac Dock Bar */}
+            <NavBody className="rounded-full border border-[#ff1e8a]/25 bg-[#0c0816]/80 px-4 py-2 backdrop-blur-2xl shadow-[0_12px_40px_rgba(255,30,138,0.18),inset_0_1px_0_rgba(255,255,255,0.16)] dark:bg-[#0c0816]/85">
+              {funkyBrand}
               <NavItems
                 items={RESIZABLE_NAV_ITEMS}
+                className="font-semibold tracking-wide text-white/75 hover:text-white"
                 onItemClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               />
-              <div className="relative z-20 flex items-center gap-4">
+              <div className="relative z-20 flex items-center gap-3">
                 <NavbarButton
                   as="button"
                   type="button"
-                  variant="primary"
+                  variant="gradient"
                   onClick={() => handleNavigate('music')}
+                  className="rounded-full border border-white/20 bg-gradient-to-r from-[#ff1e8a] via-[#d946ef] to-[#7c3aed] px-4 py-1.5 text-xs font-extrabold tracking-wider text-white uppercase shadow-[0_0_24px_rgba(255,30,138,0.45)]"
                 >
-                  {activeTrack ? 'Now Playing' : 'Play Vinyls'}
+                  {activeTrack ? '♪ Playing' : 'Play Vinyls'}
                 </NavbarButton>
               </div>
             </NavBody>
 
-            {/* Mobile Navigation */}
-            <MobileNav>
+            {/* Mobile / Web Bar */}
+            <MobileNav className="rounded-full border border-[#ff1e8a]/30 bg-[#0c0816]/85 px-4 py-2 backdrop-blur-2xl shadow-[0_10px_32px_rgba(168,85,247,0.22),inset_0_1px_0_rgba(255,255,255,0.15)] dark:bg-[#0c0816]/88">
               <MobileNavHeader>
-                {brandLogo}
+                {funkyBrand}
                 <MobileNavToggle
                   isOpen={isMobileMenuOpen}
                   onClick={() => setIsMobileMenuOpen((prev) => !prev)}
@@ -134,26 +135,37 @@ export default function App() {
               <MobileNavMenu
                 isOpen={isMobileMenuOpen}
                 onClose={() => setIsMobileMenuOpen(false)}
+                className="rounded-3xl border border-[#ff1e8a]/30 bg-[#0b0814]/95 px-6 py-6 backdrop-blur-2xl shadow-[0_24px_60px_rgba(255,30,138,0.28)] dark:bg-[#0b0814]/95"
               >
-                {RESIZABLE_NAV_ITEMS.map((item, idx) => (
-                  <a
-                    key={`mobile-link-${idx}`}
-                    href={item.link}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="relative text-neutral-600 dark:text-neutral-300"
-                  >
-                    <span className="block">{item.name}</span>
-                  </a>
-                ))}
-                <div className="flex w-full flex-col gap-4">
+                {RESIZABLE_NAV_ITEMS.map((item, idx) => {
+                  const isCurrent = `#${activePage}` === item.link;
+                  return (
+                    <a
+                      key={`mobile-link-${idx}`}
+                      href={item.link}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className={`font-display relative flex w-full items-center justify-between rounded-xl px-3 py-1.5 text-xl tracking-wide uppercase transition-colors ${
+                        isCurrent
+                          ? 'bg-white/[0.06] text-[#ff4da6]'
+                          : 'text-white/80 hover:text-white'
+                      }`}
+                    >
+                      <span>{item.name}</span>
+                      {isCurrent && (
+                        <span className="h-2 w-2 rounded-full bg-[#ff1e8a] shadow-[0_0_10px_#ff1e8a]" />
+                      )}
+                    </a>
+                  );
+                })}
+                <div className="mt-2 flex w-full flex-col gap-3">
                   <NavbarButton
                     as="button"
                     type="button"
                     onClick={() => handleNavigate('music')}
-                    variant="primary"
-                    className="w-full"
+                    variant="gradient"
+                    className="w-full rounded-full border border-white/20 bg-gradient-to-r from-[#ff1e8a] via-[#d946ef] to-[#7c3aed] py-2.5 text-xs font-extrabold tracking-wider text-white uppercase shadow-[0_0_24px_rgba(255,30,138,0.45)]"
                   >
-                    {activeTrack ? 'Now Playing' : 'Play Vinyls'}
+                    {activeTrack ? '♪ Now Playing' : 'Play Vinyls ▶'}
                   </NavbarButton>
                 </div>
               </MobileNavMenu>

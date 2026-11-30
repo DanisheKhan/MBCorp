@@ -1,7 +1,14 @@
+import { TextHoverEffect } from './ui/text-hover-effect';
+
 export default function Footer() {
   return (
     <footer className="relative z-10 mx-auto mt-16 w-full max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
-      <div className="border-t border-white/10 pt-10 text-center">
+      <div className="border-t border-white/10 pt-8 text-center">
+        {/* Interactive Text Hover Effect Wordmark */}
+        <div className="mx-auto mb-2 flex h-32 w-full max-w-4xl items-center justify-center sm:h-48">
+          <TextHoverEffect text="BROS" duration={0.2} />
+        </div>
+
         <p className="font-serif-accent inline-flex items-center gap-2 text-lg text-white/85 sm:text-xl">
           <span>Music bajta rahe</span>
           <svg
@@ -9,7 +16,7 @@ export default function Footer() {
             height="16"
             viewBox="0 0 24 24"
             fill="currentColor"
-            className="text-white/90"
+            className="text-[#ff4da6]"
             aria-hidden="true"
           >
             <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />

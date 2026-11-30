@@ -24,12 +24,20 @@ const fadeUp = {
 };
 
 export default function HomePage({ onNavigate, onPlayTrackById }) {
-  const repeatedMarquee = [...MARQUEE_SONGS, ...MARQUEE_SONGS];
+  // 6 copies (2 halves of 3x) ensures each half exceeds ultra-wide viewports so text never runs empty
+  const repeatedMarquee = [
+    ...MARQUEE_SONGS,
+    ...MARQUEE_SONGS,
+    ...MARQUEE_SONGS,
+    ...MARQUEE_SONGS,
+    ...MARQUEE_SONGS,
+    ...MARQUEE_SONGS,
+  ];
 
   return (
-    <div className="space-y-20 sm:space-y-24">
+    <div>
       {/* HERO SECTION */}
-      <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+      <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-20 lg:px-8 lg:pt-24">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Left Hero Copy */}
           <motion.div
@@ -130,16 +138,39 @@ export default function HomePage({ onNavigate, onPlayTrackById }) {
         </div>
       </section>
 
-      {/* TILTED DIAGONAL MARQUEE */}
-      <section aria-label="Hit tracks marquee" className="overflow-hidden py-7">
-        <div className="marquee-wrapper -mx-4 -rotate-[1.4deg] bg-gradient-to-r from-[#ff1e8a] via-[#d946ef] to-[#7c3aed] py-3.5 shadow-[0_0_45px_rgba(255,30,138,0.3)] sm:-mx-6 lg:-mx-8">
+      {/* CRISSCROSSING DIAGONAL MARQUEES */}
+      <section
+        aria-label="Hit tracks marquee"
+        className="relative mt-[63px] h-32 w-full overflow-hidden sm:mt-[79px] sm:h-36"
+      >
+        {/* Back Strip (+2.5deg, scrolling reverse) */}
+        <div
+          aria-hidden="true"
+          className="marquee-wrapper absolute top-1/2 left-1/2 w-[112vw] -translate-x-1/2 -translate-y-1/2 rotate-[2.5deg] border-y border-white/15 bg-gradient-to-r from-[#4c1d95] via-[#2563eb] to-[#0891b2] py-2.5 shadow-[0_0_35px_rgba(34,211,238,0.22)] sm:py-3"
+        >
+          <div className="animate-marquee-reverse items-center">
+            {repeatedMarquee.map((song, idx) => (
+              <div key={`reverse-${song}-${idx}`} className="flex items-center">
+                <span className="font-display px-5 text-lg tracking-wider text-white/95 uppercase sm:text-2xl">
+                  {song}
+                </span>
+                <span className="text-sm text-[#bef264]" aria-hidden="true">
+                  ✦
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Front Strip (-2.5deg, primary hot-pink-to-purple ribbon) */}
+        <div className="marquee-wrapper absolute top-1/2 left-1/2 z-10 w-[112vw] -translate-x-1/2 -translate-y-1/2 -rotate-[2.5deg] border-y border-white/25 bg-gradient-to-r from-[#ff1e8a] via-[#d946ef] to-[#7c3aed] py-2.5 shadow-[0_12px_45px_rgba(0,0,0,0.65),0_0_42px_rgba(255,30,138,0.38)] sm:py-3">
           <div className="animate-marquee items-center">
             {repeatedMarquee.map((song, idx) => (
               <div key={`${song}-${idx}`} className="flex items-center">
-                <span className="font-display px-5 text-xl tracking-wider text-white uppercase sm:text-2xl">
+                <span className="font-display px-5 text-lg tracking-wider text-white uppercase sm:text-2xl">
                   {song}
                 </span>
-                <span className="text-sm text-white/85" aria-hidden="true">
+                <span className="text-sm text-white/90" aria-hidden="true">
                   ✦
                 </span>
               </div>
@@ -149,7 +180,7 @@ export default function HomePage({ onNavigate, onPlayTrackById }) {
       </section>
 
       {/* STATS STRIP */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="mx-auto mt-10 max-w-6xl px-4 sm:mt-14 sm:px-6 lg:px-8">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -176,7 +207,7 @@ export default function HomePage({ onNavigate, onPlayTrackById }) {
       </section>
 
       {/* THE 1B CLUB */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="mx-auto mt-20 max-w-6xl px-4 sm:mt-24 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -237,7 +268,7 @@ export default function HomePage({ onNavigate, onPlayTrackById }) {
       </section>
 
       {/* EXPLORE KARO */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="mx-auto mt-20 max-w-6xl px-4 sm:mt-24 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
