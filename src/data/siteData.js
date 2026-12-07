@@ -2,6 +2,7 @@ export const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'brothers', label: 'The Brothers' },
   { id: 'music', label: 'Music' },
+  { id: 'milestone', label: 'Milestone' },
   { id: 'awards', label: 'Awards' },
   { id: 'universe', label: 'Universe' },
 ];
@@ -69,6 +70,14 @@ export const EXPLORE_CARDS = [
     accentColor: '#22d3ee',
     glow: 'hover:border-[#22d3ee]/70 hover:shadow-[0_0_32px_rgba(34,211,238,0.25)]',
     accent: 'group-hover:text-[#22d3ee]',
+  },
+  {
+    id: 'milestone',
+    title: 'MILESTONE',
+    subtitle: 'Cinema, spirituality & public life',
+    accentColor: '#4ade80',
+    glow: 'hover:border-[#4ade80]/70 hover:shadow-[0_0_32px_rgba(74,222,128,0.25)]',
+    accent: 'group-hover:text-[#4ade80]',
   },
   {
     id: 'awards',
@@ -1030,3 +1039,196 @@ export const ECOSYSTEM_PILLARS = {
     ],
   },
 };
+
+export const MILESTONE_WORLD_FILTERS = [
+  'All Moments',
+  'Cinema',
+  'Public Life',
+  'Spirituality',
+];
+
+export const MILESTONE_SCALE = [
+  {
+    id: 'scale-bandeya',
+    value: 20000,
+    suffix: '',
+    decimals: 0,
+    label: 'People heard Sadhguru sing Bandeya live',
+    accentColor: '#ff1e8a',
+  },
+  {
+    id: 'scale-maadi-hrs',
+    value: 48,
+    suffix: ' HRS',
+    decimals: 0,
+    label: 'To Compose Maadi, Per The Duo',
+    accentColor: '#a855f7',
+  },
+  {
+    id: 'scale-maadi-views',
+    value: 100,
+    suffix: 'K',
+    decimals: 0,
+    label: 'Maadi views in 5 hours (As reported)',
+    accentColor: '#22d3ee',
+  },
+  {
+    id: 'scale-three-worlds',
+    value: 3,
+    suffix: ' WORLDS',
+    decimals: 0,
+    label: 'Cinema, Spirituality, Public life',
+    accentColor: '#bef264',
+  },
+];
+
+export const MILESTONE_MOMENTS = [
+  {
+    id: 'salman-khan',
+    world: 'Cinema',
+    eyebrow: 'CINEMA · KICK (2014)',
+    title: 'SALMAN KHAN',
+    serifTagline: 'Bhai ne gaana gaya.',
+    kicker: 'MAKING A SUPERSTAR SING.',
+    initials: 'SK',
+    year: '2014',
+    images: [{ src: '/milestones/salman-khan.jpg', alt: 'Salman Khan' }],
+    accentColor: '#facc15',
+    archGradient: 'from-[#facc15] via-[#a855f7] to-[#ff1e8a]',
+    description:
+      'Hangover (Kick, 2014) is a duet with Shreya Ghoshal, credited as Meet Bros feat. Salman Khan. Meet Bros composed it and added rap verses.',
+    songsLabel: 'SONGS: HANGOVER, HAI YEHI ZINDAGI (KICK, 2014)',
+    footnote: 'Salman agreed to the feat. credit line, as the duo tell it.',
+    trackId: 'hangover',
+    trackLabel: 'Play Hangover',
+  },
+  {
+    id: 'anil-john',
+    world: 'Cinema',
+    eyebrow: 'CINEMA · SHOOTOUT AT WADALA (2013)',
+    title: 'ANIL KAPOOR & JOHN ABRAHAM',
+    serifTagline: 'Do stars, ek mic.',
+    kicker: 'TWO LEADS ON ONE TRACK.',
+    initials: 'AJ',
+    year: '2013',
+    images: [
+      { src: '/milestones/anil-kapoor.jpg', alt: 'Anil Kapoor' },
+      { src: '/milestones/john-abraham.jpg', alt: 'John Abraham' },
+    ],
+    accentColor: '#a855f7',
+    archGradient: 'from-[#facc15] via-[#a855f7] to-[#22d3ee]',
+    description:
+      'For Shootout at Wadala (2013), Meet Bros Anjjan composed Goli with Anil Kapoor and John Abraham among the credited vocalists, alongside Sudesh Bhosle and the duo.',
+    songsLabel: 'SONG: GOLI · SHOOTOUT AT WADALA (2013)',
+    footnote: 'Made in the Meet Bros Anjjan era, before the 2015 split.',
+  },
+  {
+    id: 'narendra-modi',
+    world: 'Public Life',
+    eyebrow: 'PUBLIC LIFE · 2023 & 2025',
+    title: 'NARENDRA MODI',
+    serifTagline: "A PM's words, Meet Bros' music.",
+    kicker: 'FROM NAVRATRI GARBA TO NATIONAL ANTHEMS.',
+    initials: 'NM',
+    year: '2023–25',
+    images: [{ src: '/milestones/narendra-modi.png', alt: 'Narendra Modi', isCutout: true }],
+    accentColor: '#22d3ee',
+    archGradient: 'from-[#facc15] via-[#a855f7] to-[#22d3ee]',
+    releases: [
+      {
+        title: 'MAADI',
+        badge: 'The duo had about 48 hours to compose it.',
+        detail:
+          'A Gujarati Garba with lyrics by Narendra Modi, composed by Meet Bros, vocals by Divya Kumar, released as Navratri began in October 2023.',
+      },
+      {
+        title: 'MODI HAI TOH MUMKIN HAI',
+        badge: 'T-Series · 2025',
+        detail:
+          'Composed by Meet Bros, vocals by Meet Bros, Adarsh Shukla and Divya Bhatt, lyrics by Nadaan.',
+      },
+    ],
+  },
+  {
+    id: 'sadhguru',
+    world: 'Spirituality',
+    eyebrow: 'SPIRITUALITY · SAVE SOIL (2022)',
+    title: 'SADHGURU',
+    serifTagline: 'A Yogi finds his beat.',
+    kicker: 'Making a Spiritual Leader Sing.',
+    initials: 'SG',
+    year: '2022',
+    images: [{ src: '/milestones/sadhguru.jpg', alt: 'Sadhguru' }],
+    accentColor: '#bef264',
+    archGradient: 'from-[#facc15] via-[#a855f7] to-[#bef264]',
+    description:
+      'Bandeya, the Save Soil theme, composed by Meet Bros and sung with Sachet–Parampara with Sadhguru lending his voice. Launched at Vigyan Bhavan, Delhi in June 2022.',
+    songsLabel: 'SONG: BANDEYA · SAVE SOIL THEME (JUNE 2022)',
+    footnote:
+      'Sadhguru later sang it live with the duo before about 20,000 people in Mumbai.',
+  },
+];
+
+export const MILESTONE_DEBUTS = [
+  {
+    id: 'debut-sonakshi',
+    artist: 'SONAKSHI SINHA',
+    badge: 'SINGING DEBUT',
+    trackTitle: 'Aaj Mood Ishqholic Hai',
+    year: 'Dec 2015',
+    image: '/milestones/sonakshi-sinha.jpg',
+    accentColor: '#ff1e8a',
+    details: [
+      'Hip-hop single composed by Meet Bros Anjjan',
+      'Lyrics by Kumaar · T-Series',
+      'She raps on it',
+    ],
+  },
+  {
+    id: 'debut-kanika',
+    artist: 'KANIKA KAPOOR',
+    badge: 'BOLLYWOOD PLAYBACK DEBUT',
+    trackTitle: 'Baby Doll',
+    year: 'Ragini MMS 2 · 2014',
+    image: '/milestones/kanika-kapoor.jpg',
+    accentColor: '#a855f7',
+    details: [
+      'After her indie hit Jugni Ji (2012)',
+      'Reunited on Chittiyaan Kalaiyaan (2015)',
+    ],
+    trackId: 'baby-doll',
+    trackLabel: 'Play Baby Doll',
+  },
+  {
+    id: 'debut-neha',
+    artist: 'NEHA KAKKAR',
+    badge: 'DEBUT ALBUM',
+    trackTitle: 'Neha The Rockstar',
+    year: '2008',
+    image: '/milestones/neha-kakkar.jpg',
+    accentColor: '#22d3ee',
+    details: [
+      'With music by Meet Bros Anjjan',
+      'Teamed again on Gal Ban Gayi (2016)',
+    ],
+    trackId: 'gal-ban-gayi',
+    trackLabel: 'Play Gal Ban Gayi',
+  },
+];
+
+export const MILESTONE_UNIVERSE_VOICES = [
+  { name: 'Kanika Kapoor', trackId: 'chittiyaan-kalaiyaan', color: '#ff1e8a' },
+  { name: 'Neha Kakkar', trackId: 'gal-ban-gayi', color: '#22d3ee' },
+  { name: 'Sonu Nigam', trackId: null, color: '#facc15' },
+  { name: 'Papon', trackId: null, color: '#bef264' },
+  { name: 'Monali Thakur', trackId: 'cham-cham', color: '#4ade80' },
+  { name: 'Sukhbir', trackId: null, color: '#fb923c' },
+  { name: 'Honey Singh', trackId: 'high-heels', color: '#a855f7' },
+  { name: 'Jubin Nautiyal', trackId: 'dil-galti-kar-baitha-hai', color: '#38bdf8' },
+  { name: 'Shreya Ghoshal', trackId: 'hangover', color: '#f472b6' },
+];
+
+export const MILESTONE_SCREEN_ICONS = [
+  { name: 'Riteish Deshmukh', image: '/milestones/riteish-deshmukh.jpg' },
+  { name: 'Arjun Kapoor', image: '/milestones/arjun-kapoor.jpg' },
+];

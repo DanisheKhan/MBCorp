@@ -24,6 +24,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const BrothersPage = lazy(() => import('./pages/BrothersPage'));
 const MusicPage = lazy(() => import('./pages/MusicPage'));
+const MilestonePage = lazy(() => import('./pages/MilestonePage'));
 const AwardsPage = lazy(() => import('./pages/AwardsPage'));
 const UniversePage = lazy(() => import('./pages/UniversePage'));
 
@@ -347,6 +348,13 @@ export default function App() {
                       onSelectTrack={handleSelectOrToggleTrack}
                       activeCategory={selectedCrateCategory}
                       onSelectCategory={setSelectedCrateCategory}
+                      onPlayInBar={handlePlayInBar}
+                      onNavigate={handleNavigate}
+                    />
+                  )}
+                  {activePage === 'milestone' && (
+                    <MilestonePage
+                      activeTrack={activeTrack}
                       onPlayInBar={handlePlayInBar}
                       onNavigate={handleNavigate}
                     />

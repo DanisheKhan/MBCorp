@@ -10,7 +10,7 @@ export default function Footer({ hasActiveTrack = false }) {
       <div className="border-t border-white/10 pt-8 text-center">
         {/* Interactive Text Hover Effect Wordmark */}
         <div className="mx-auto mb-2 flex h-32 w-full max-w-4xl items-center justify-center sm:h-48">
-          <TextHoverEffect text="BROS" duration={0.2} />
+          <TextHoverEffect text="MEET BROS" duration={0.2} viewBox="0 0 440 100" />
         </div>
 
         <p className="font-serif-accent inline-flex items-center gap-2 text-lg text-white/85 sm:text-xl">

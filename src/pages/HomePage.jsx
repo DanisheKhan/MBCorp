@@ -424,7 +424,7 @@ export default function HomePage({
 
         <HoverEffectGrid
           layoutId="explore-karo-hover"
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-5"
         >
           {EXPLORE_CARDS.map((card, index) => (
             <HoverEffectCard
@@ -433,7 +433,12 @@ export default function HomePage({
               delay={index * 0.06}
               accentColor={card.accentColor}
               onClick={() => onNavigate(card.id)}
-              cardClassName="p-7"
+              className={
+                index === EXPLORE_CARDS.length - 1
+                  ? 'sm:col-span-2 lg:col-span-1'
+                  : undefined
+              }
+              cardClassName="p-6"
             >
               {({ isHovered }) => (
                 <div className="flex h-full flex-col justify-between">

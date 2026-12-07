@@ -266,12 +266,12 @@ export default function MusicPage({
 
       <PageNextStep
         eyebrow="Next Chapter"
-        title="TROPHY SHELF & HONOURS"
-        description="Explore Filmfare, IIFA and TOIFA wins, radial record books, and winning soundtracks."
-        ctaLabel="View Awards"
-        targetPage="awards"
+        title="OUR ICONIC MILESTONES"
+        description="Explore stories across cinema, spirituality, and public life — from Salman Khan and Sadhguru to debut launches."
+        ctaLabel="View Milestones"
+        targetPage="milestone"
         onNavigate={onNavigate}
-        accentColor="#facc15"
+        accentColor="#4ade80"
       />
     </PageShell>
   );
