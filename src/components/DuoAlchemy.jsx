@@ -14,9 +14,9 @@ export default function DuoAlchemy() {
   return (
     <section>
       <SectionHeader
-        primary="DUO"
-        accent="alchemy"
-        subtitle="Toggle between Manmeet, Harmeet, and the combined jodi to inspect their studio roles and sonic DNA."
+        primary="CREATIVE"
+        accent="roles"
+        subtitle="Explore how Manmeet Singh, Harmeet Singh, and their combined partnership shape Meet Bros' compositions and production."
         blurSubtitle
         action={
           <PillTabs
@@ -29,7 +29,7 @@ export default function DuoAlchemy() {
       />
 
       <SpotlightCard
-        spotlightColor={`${current.accent}30`}
+        spotlightColor={`${current.accent}28`}
         className="relative p-6 sm:p-8"
       >
         <BorderBeam
@@ -45,10 +45,10 @@ export default function DuoAlchemy() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="grid gap-8 lg:grid-cols-12"
+            className="grid items-stretch gap-8 lg:grid-cols-12"
           >
-            {/* Left Narrative + Studio Gear */}
-            <div className="flex flex-col justify-between lg:col-span-6">
+            {/* Left Formal Role Overview + Studio Focus */}
+            <div className="flex flex-col justify-between lg:col-span-5">
               <div>
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[10px] font-bold tracking-[0.2em] uppercase">
                   <ShinyText>{current.badge}</ShinyText>
@@ -61,54 +61,64 @@ export default function DuoAlchemy() {
                 </p>
               </div>
 
-              <div className="mt-6">
+              <div className="mt-6 border-t border-white/10 pt-5">
                 <div className="text-[11px] font-bold tracking-[0.18em] text-white/45 uppercase">
-                  Signature Studio Toolkit
+                  Core Studio Disciplines
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {current.gear.map((item, idx) => (
                     <motion.span
                       key={item}
-                      initial={{ opacity: 0, scale: 0.9 }}
+                      initial={{ opacity: 0, scale: 0.94 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      whileHover={{ y: -2, scale: 1.05 }}
                       transition={{ duration: 0.22, delay: idx * 0.04 }}
-                      className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-white/85 transition-colors hover:border-white/35 hover:bg-white/[0.08] hover:text-white"
+                      className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-white/85"
                     >
-                      ✦ {item}
+                      {item}
                     </motion.span>
                   ))}
                 </div>
               </div>
             </div>
 
-            {/* Right Animated Craft Meters */}
-            <div className="flex flex-col justify-center space-y-5 rounded-2xl border border-white/10 bg-white/[0.025] p-5 sm:p-6 lg:col-span-6">
-              {current.meters.map((meter, idx) => (
-                <div key={meter.label}>
-                  <div className="mb-2 flex items-center justify-between text-xs font-semibold tracking-wider uppercase">
-                    <span className="text-white/80">{meter.label}</span>
-                    <span className="font-display text-base text-white">
-                      {meter.value}%
+            {/* Right Structured Responsibilities & Musical Focus */}
+            <div className="grid grid-cols-1 gap-3.5 lg:col-span-7">
+              {current.pillars.map((pillar, idx) => (
+                <motion.div
+                  key={pillar.title}
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.3,
+                    delay: idx * 0.06,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-white/25 hover:bg-white/[0.05]"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className="font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border text-xs"
+                        style={{
+                          borderColor: `${current.accent}55`,
+                          backgroundColor: `${current.accent}18`,
+                          color: current.accent,
+                        }}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <h4 className="font-display text-lg tracking-wide text-white uppercase sm:text-xl">
+                        {pillar.title}
+                      </h4>
+                    </div>
+                    <span className="rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.16em] text-white/65 uppercase">
+                      {pillar.tag}
                     </span>
                   </div>
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/10">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${meter.value}%` }}
-                      transition={{
-                        duration: 0.8,
-                        delay: idx * 0.1,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      className="h-full rounded-full"
-                      style={{
-                        background: `linear-gradient(90deg, ${meter.color}, #ffffff)`,
-                        boxShadow: `0 0 14px ${meter.color}88`,
-                      }}
-                    />
-                  </div>
-                </div>
+                  <p className="mt-2.5 text-xs leading-relaxed text-white/65 sm:pl-10 sm:text-sm">
+                    {pillar.detail}
+                  </p>
+                </motion.div>
               ))}
             </div>
           </motion.div>

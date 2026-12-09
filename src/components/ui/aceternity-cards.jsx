@@ -234,6 +234,7 @@ export function InfiniteMovingCards({
   reverse = false,
   renderItem,
   className,
+  itemClassName = 'w-[320px] sm:w-[350px]',
 }) {
   const repeated = [...items, ...items];
 
@@ -246,12 +247,12 @@ export function InfiniteMovingCards({
     >
       <div
         className={cn(
-          'flex w-max gap-4 py-2',
+          'flex w-max items-stretch gap-4 py-2',
           reverse ? 'animate-marquee-reverse' : 'animate-marquee',
         )}
       >
         {repeated.map((item, idx) => (
-          <div key={`${item.id}-${idx}`} className="w-[300px] shrink-0 sm:w-[340px]">
+          <div key={`${item.id}-${idx}`} className={cn('flex shrink-0', itemClassName)}>
             {renderItem(item)}
           </div>
         ))}

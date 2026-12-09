@@ -381,10 +381,24 @@ export default function MusicBar({
                         }}
                       >
                         <span
-                          className="h-4 w-4 rounded-full"
-                          style={{ backgroundColor: track.color }}
-                        />
-                        <span className="absolute h-1.5 w-1.5 rounded-full bg-[#09080f]" />
+                          className="relative flex h-5 w-5 items-center justify-center overflow-hidden rounded-full border"
+                          style={{
+                            backgroundColor: track.color,
+                            borderColor: track.color,
+                          }}
+                        >
+                          {(track.cover || track.youtubeId) && (
+                            <img
+                              src={
+                                track.cover ||
+                                `https://i.ytimg.com/vi/${track.youtubeId}/mqdefault.jpg`
+                              }
+                              alt=""
+                              className="h-full w-full object-cover"
+                            />
+                          )}
+                          <span className="absolute h-1.5 w-1.5 rounded-full bg-[#09080f]" />
+                        </span>
                       </div>
 
                       <div className="min-w-0 flex-1">

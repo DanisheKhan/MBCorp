@@ -6,7 +6,6 @@ import {
   MARQUEE_SONGS,
   ONE_BILLION_CLUB,
 } from '../data/siteData';
-import HomeSonicBento from '../components/HomeSonicBento';
 import HomeErasSpotlight from '../components/HomeErasSpotlight';
 import { HoverEffectCard, HoverEffectGrid } from '../components/ui/aceternity-cards';
 import { BorderBeam, MiniEqualizer, NumberTicker } from '../components/ui/magic-ui';
@@ -44,7 +43,6 @@ export default function HomePage({
   onPlayTrackById,
   onPlayInBar,
   activeTrack,
-  onOpenCrateCategory,
 }) {
   const [hoveredClubIdx, setHoveredClubIdx] = useState(null);
   // 6 copies (2 halves of 3x) ensures each half exceeds ultra-wide viewports so text never runs empty
@@ -56,8 +54,6 @@ export default function HomePage({
     ...MARQUEE_SONGS,
     ...MARQUEE_SONGS,
   ];
-
-  const isHeroTrackPlaying = activeTrack?.id === 'chittiyaan-kalaiyaan';
 
   return (
     <div className="pb-20 sm:pb-28">
@@ -182,19 +178,8 @@ export default function HomePage({
                 }}
               />
 
-              {/* Subtle floating motion wrapping apex badge + arch card together */}
+              {/* Subtle floating motion wrapping arch card */}
               <div className="animate-float-slow relative z-10">
-                {/* Centered Apex Streams Badge */}
-                <div className="pointer-events-none absolute -top-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-[#0b0915]/95 px-4 py-1.5 shadow-[0_12px_30px_rgba(0,0,0,0.65)]">
-                  <span className="h-2 w-2 rounded-full bg-[#4ade80] shadow-[0_0_10px_#4ade80]" />
-                  <span className="font-display text-xs tracking-wide text-white sm:text-sm">
-                    2.8B+ VIEWS
-                  </span>
-                  <span className="text-[10px] font-semibold tracking-widest text-white/50 uppercase">
-                    &middot; Global Streams
-                  </span>
-                </div>
-
                 <div className="relative rounded-t-full rounded-b-[32px] bg-gradient-to-b from-[#ff1e8a] via-[#a855f7] to-[#f97316] p-[2.5px] shadow-[0_20px_60px_rgba(255,30,138,0.28)]">
                 <div className="overflow-hidden rounded-t-full rounded-b-[30px] bg-[#09080f] p-2">
                   <div className="relative aspect-[4/4.5] overflow-hidden rounded-t-full rounded-b-[24px]">
@@ -205,25 +190,16 @@ export default function HomePage({
                     />
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#09080f] via-[#09080f]/45 to-transparent" />
 
-                    {/* Hero Quick-Drop Anthem Pill */}
-                    <button
-                      type="button"
-                      onClick={() => onPlayInBar('chittiyaan-kalaiyaan')}
-                      className="group absolute inset-x-3 bottom-3 flex cursor-pointer items-center justify-between gap-2.5 rounded-2xl border border-white/15 bg-[#0b0915]/90 px-3.5 py-2.5 text-left shadow-[0_10px_28px_rgba(0,0,0,0.7)] transition hover:border-[#ff1e8a]/60 hover:bg-[#120e22]"
-                    >
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 text-[9px] font-extrabold tracking-[0.18em] text-[#ff85c0] uppercase">
-                          <MiniEqualizer active={isHeroTrackPlaying} color="#ff1e8a" />
-                          <span>{isHeroTrackPlaying ? 'Now Playing' : 'Instant Preview'}</span>
-                        </div>
-                        <div className="font-display truncate text-base tracking-wide text-white uppercase">
-                          Chittiyaan Kalaiyaan
-                        </div>
-                      </div>
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#ff1e8a] to-[#a855f7] text-xs text-white shadow-[0_0_16px_rgba(255,30,138,0.45)] transition-transform group-hover:scale-105">
-                        {isHeroTrackPlaying ? '❚❚' : '▶'}
+                    {/* Bottom Global Views Pill */}
+                    <div className="pointer-events-none absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-[#0b0915]/92 px-4 py-2 shadow-[0_12px_30px_rgba(0,0,0,0.7)] backdrop-blur-md">
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-[#4ade80] shadow-[0_0_10px_#4ade80]" />
+                      <span className="font-display text-xs tracking-wide text-white sm:text-sm">
+                        2.8B+ VIEWS
                       </span>
-                    </button>
+                      <span className="text-[10px] font-semibold tracking-widest text-white/55 uppercase">
+                        &middot; Global Streams
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -317,13 +293,6 @@ export default function HomePage({
           ))}
         </HoverEffectGrid>
       </section>
-
-      {/* THE SOUND — MAGIC UI BENTO HUB */}
-      <HomeSonicBento
-        activeTrack={activeTrack}
-        onPlayInBar={onPlayInBar}
-        onOpenCrateCategory={onOpenCrateCategory}
-      />
 
       {/* THE 1B CLUB */}
       <section className="mx-auto mt-28 max-w-6xl px-4 sm:mt-36 sm:px-6 lg:px-8">

@@ -151,13 +151,6 @@ export default function App() {
     setActiveTrack(ALL_CRATE_TRACKS[nextIdx]);
   };
 
-  const handleOpenCrateCategory = (category) => {
-    if (category) {
-      setSelectedCrateCategory(category);
-    }
-    handleNavigate('music');
-  };
-
   const funkyBrand = (
     <a
       href="#home"
@@ -331,7 +324,6 @@ export default function App() {
                       onPlayTrackById={handlePlayTrackById}
                       onPlayInBar={handlePlayInBar}
                       activeTrack={activeTrack}
-                      onOpenCrateCategory={handleOpenCrateCategory}
                     />
                   )}
                   {activePage === 'brothers' && (
@@ -348,7 +340,6 @@ export default function App() {
                       onSelectTrack={handleSelectOrToggleTrack}
                       activeCategory={selectedCrateCategory}
                       onSelectCategory={setSelectedCrateCategory}
-                      onPlayInBar={handlePlayInBar}
                       onNavigate={handleNavigate}
                     />
                   )}

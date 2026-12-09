@@ -295,7 +295,7 @@ export default function BrothersPage({ activeTrack, onPlayInBar, onNavigate }) {
       <PageNextStep
         eyebrow="Next Chapter"
         title="STEP INTO THE CRATE"
-        description="Spin 25+ interactive vinyls and solo studio stems inside the Meet Bros mixing console."
+        description="Spin 50+ interactive vinyls across Meet Bros' Bollywood blockbusters, indie hits, and official remixes."
         ctaLabel="Open Music Crate"
         targetPage="music"
         onNavigate={onNavigate}

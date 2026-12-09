@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { UNIVERSE_VENTURES } from '../data/siteData';
 import { MBCorpEmblem, VentureLogo } from '../components/VentureLogos';
-import EcosystemSpotlight from '../components/EcosystemSpotlight';
 import BookingStrip from '../components/BookingStrip';
 import { HoverEffectCard, HoverEffectGrid } from '../components/ui/aceternity-cards';
 import { BorderBeam } from '../components/ui/magic-ui';
@@ -144,16 +143,13 @@ export default function UniversePage({ onNavigate }) {
       </HoverEffectGrid>
       </section>
 
-      {/* ECOSYSTEM IN MOTION */}
-      <EcosystemSpotlight />
-
       {/* BOOK THE BROS */}
       <BookingStrip />
 
       <PageNextStep
         eyebrow="Back To Stage"
         title="RETURN TO THE MAIN STAGE"
-        description="Revisit the 1B Club, Sonic DNA Orbit, and Iconic Eras on the Meet Bros home stage."
+        description="Revisit the 1B Club, Iconic Eras, and the Meet Bros legacy on the home stage."
         ctaLabel="Back to Home"
         targetPage="home"
         onNavigate={onNavigate}
