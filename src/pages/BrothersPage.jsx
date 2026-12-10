@@ -2,7 +2,6 @@ import { motion } from 'framer-motion';
 import { BROTHERS_PROFILES, LEGACY_CARDS } from '../data/siteData';
 import { Timeline } from '../components/ui/timeline';
 import DuoAlchemy from '../components/DuoAlchemy';
-import IconicCollabs from '../components/IconicCollabs';
 import { HoverEffectCard, HoverEffectGrid } from '../components/ui/aceternity-cards';
 import { BorderBeam } from '../components/ui/magic-ui';
 import { SpotlightCard } from '../components/ui/react-bits';
@@ -151,7 +150,7 @@ const SAFARNAMA_TIMELINE_DATA = [
           <div className="flex flex-col justify-between rounded-2xl border border-white/12 bg-[#0e0b1a]/80 p-5">
             <div className="space-y-2 text-xs text-white/75 md:text-sm">
               <div>✦ Music Direction &amp; Scores</div>
-              <div>✦ Artist Talent Management</div>
+              <div>✦ Artistic Talent Management</div>
               <div>✦ MB Music Academy</div>
               <div>✦ Yantra Films &amp; Live 101</div>
             </div>
@@ -165,7 +164,7 @@ const SAFARNAMA_TIMELINE_DATA = [
   },
 ];
 
-export default function BrothersPage({ activeTrack, onPlayInBar, onNavigate }) {
+export default function BrothersPage({ onNavigate }) {
   return (
     <PageShell>
       {/* Header */}
@@ -270,9 +269,6 @@ export default function BrothersPage({ activeTrack, onPlayInBar, onNavigate }) {
           })}
         </HoverEffectGrid>
       </section>
-
-      {/* ICONIC COLLABS — INFINITE MOVING CARDS */}
-      <IconicCollabs activeTrack={activeTrack} onPlayInBar={onPlayInBar} />
 
       {/* SAFARNAMA TIMELINE */}
       <section className="relative w-full overflow-clip rounded-3xl border border-white/12">

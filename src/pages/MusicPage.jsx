@@ -6,6 +6,7 @@ import {
   CRATE_TRACKS,
   FEATURED_ALBUMS,
 } from '../data/siteData';
+import IconicCollabs from '../components/IconicCollabs';
 import { InfiniteMovingCards } from '../components/ui/aceternity-cards';
 import { MiniEqualizer } from '../components/ui/magic-ui';
 import { PageNextStep, PageShell, PillTabs, SectionHeader } from '../components/ui/layout-primitives';
@@ -159,6 +160,7 @@ export default function MusicPage({
   onSelectTrack,
   activeCategory = 'Top Hits',
   onSelectCategory,
+  onPlayInBar,
   onNavigate,
 }) {
   const [searchQuery, setSearchQuery] = useState('');
@@ -689,6 +691,9 @@ export default function MusicPage({
           }}
         />
       </section>
+
+      {/* SECTION 4: ICONIC COLLABS — INFINITE MOVING CARDS */}
+      <IconicCollabs activeTrack={activeTrack} onPlayInBar={onPlayInBar} />
 
       <PageNextStep
         eyebrow="Next Chapter"

@@ -327,11 +327,7 @@ export default function App() {
                     />
                   )}
                   {activePage === 'brothers' && (
-                    <BrothersPage
-                      activeTrack={activeTrack}
-                      onPlayInBar={handlePlayInBar}
-                      onNavigate={handleNavigate}
-                    />
+                    <BrothersPage onNavigate={handleNavigate} />
                   )}
                   {activePage === 'music' && (
                     <MusicPage
@@ -340,6 +336,7 @@ export default function App() {
                       onSelectTrack={handleSelectOrToggleTrack}
                       activeCategory={selectedCrateCategory}
                       onSelectCategory={setSelectedCrateCategory}
+                      onPlayInBar={handlePlayInBar}
                       onNavigate={handleNavigate}
                     />
                   )}

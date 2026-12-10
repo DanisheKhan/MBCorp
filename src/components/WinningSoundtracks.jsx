@@ -56,33 +56,87 @@ export default function WinningSoundtracks({ activeTrack, onPlayInBar }) {
               transition={{ duration: 0.25 }}
               className="grid items-center gap-8 md:grid-cols-12"
             >
-              {/* Vinyl Sleeve Visual */}
-              <div className="flex justify-center md:col-span-4">
-                <div className="relative flex h-44 w-44 items-center justify-center">
+              {/* Album Poster + Peeking Vinyl Visual */}
+              <div className="flex justify-center md:col-span-5 lg:col-span-4">
+                <div className="relative flex w-full max-w-[290px] items-center justify-start pr-12">
+                  {/* Peeking Spinning Vinyl Disc */}
                   <motion.div
-                    animate={isPlaying ? { rotate: 360 } : { rotate: 18 }}
+                    animate={
+                      isPlaying
+                        ? { rotate: 360, x: 14 }
+                        : { rotate: 16, x: 0 }
+                    }
                     transition={
                       isPlaying
-                        ? { repeat: Infinity, duration: 4, ease: 'linear' }
+                        ? {
+                            rotate: { repeat: Infinity, duration: 4, ease: 'linear' },
+                            x: { type: 'spring', stiffness: 200, damping: 20 },
+                          }
                         : { type: 'spring', stiffness: 180, damping: 20 }
                     }
-                    className="vinyl-surface flex h-40 w-40 items-center justify-center rounded-full border border-white/15"
+                    className="vinyl-surface absolute right-0 z-0 flex h-32 w-32 items-center justify-center rounded-full border border-white/15 sm:h-36 sm:w-36"
                     style={{
-                      boxShadow: `0 0 38px ${current.accent}45`,
+                      boxShadow: `0 0 32px ${current.accent}40`,
                     }}
                   >
                     <div
-                      className="flex h-16 w-16 items-center justify-center rounded-full font-display text-lg text-[#09080f]"
-                      style={{ backgroundColor: current.accent }}
+                      className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border"
+                      style={{
+                        borderColor: current.accent,
+                        backgroundColor: current.accent,
+                      }}
                     >
-                      {current.year}
+                      {current.cover && (
+                        <img
+                          src={current.cover}
+                          alt=""
+                          className="h-full w-full object-cover"
+                        />
+                      )}
+                      <span className="absolute h-2 w-2 rounded-full bg-[#09080f]" />
                     </div>
                   </motion.div>
+
+                  {/* Official Album Poster Sleeve */}
+                  <button
+                    type="button"
+                    onClick={() => onPlayInBar(current.trackId)}
+                    aria-label={`${isPlaying ? 'Pause' : 'Play'} ${current.song}`}
+                    className="group relative z-10 aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-2xl border border-white/15 bg-[#09080f] shadow-[0_18px_40px_rgba(0,0,0,0.75)] transition-transform duration-300 hover:scale-[1.02] focus:outline-none"
+                    style={{
+                      boxShadow: `0 18px 40px rgba(0,0,0,0.78), 0 0 28px ${current.accent}28`,
+                    }}
+                  >
+                    <img
+                      src={current.cover}
+                      alt={`${current.film} — ${current.song} album poster`}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06050a]/85 via-transparent to-transparent" />
+                    <div className="absolute right-3 bottom-2.5 left-3 flex items-center justify-between gap-2">
+                      <span
+                        className="rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold tracking-widest uppercase backdrop-blur-md"
+                        style={{
+                          borderColor: `${current.accent}66`,
+                          backgroundColor: '#09080fcc',
+                          color: current.accent,
+                        }}
+                      >
+                        {current.film} &middot; {current.year}
+                      </span>
+                      <span
+                        className="flex h-7 w-7 items-center justify-center rounded-full text-[10px] text-[#09080f] shadow"
+                        style={{ backgroundColor: current.accent }}
+                      >
+                        {isPlaying ? '❚❚' : '▶'}
+                      </span>
+                    </div>
+                  </button>
                 </div>
               </div>
 
               {/* Award & Track Story */}
-              <div className="md:col-span-8">
+              <div className="md:col-span-7 lg:col-span-8">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span
                     className="rounded-full border px-3 py-1 text-[10px] font-extrabold tracking-[0.18em] uppercase"

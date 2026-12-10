@@ -32,7 +32,7 @@ export default function UniversePage({ onNavigate }) {
             className="group relative border-[#ff1e8a]/45 bg-[#0b0915]/90 p-6 text-center shadow-[0_0_50px_rgba(255,30,138,0.16)]"
           >
           <BorderBeam duration={10} colorFrom="#ff1e8a" colorTo="#22d3ee" />
-          <div className="flex items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[0.02] py-6 transition-all duration-300 group-hover:border-[#ff1e8a]/45 group-hover:bg-white/[0.04]">
+          <div className="flex h-32 items-center justify-center overflow-hidden rounded-2xl border border-dashed border-white/15 bg-white/[0.02] transition-all duration-300 group-hover:border-[#ff1e8a]/45 group-hover:bg-white/[0.04]">
             <div className="transition-transform duration-300 group-hover:scale-105">
               <MBCorpEmblem />
             </div>
@@ -42,7 +42,7 @@ export default function UniversePage({ onNavigate }) {
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-white/65 sm:text-sm">
             The parent universe: a group of companies in music and entertainment,
-            bridging artistic mastery with global business infrastructure.
+            bridging artistic mastery across the MB Universe.
           </p>
         </SpotlightCard>
       </motion.div>
@@ -110,14 +110,14 @@ export default function UniversePage({ onNavigate }) {
               {({ isHovered }) => (
                 <div className="flex h-full flex-col">
                   <div
-                    className="flex items-center justify-center rounded-xl border border-dashed border-white/15 bg-white/[0.02] py-5 transition-colors duration-300"
+                    className="flex h-24 items-center justify-center rounded-xl border border-dashed border-white/15 bg-white/[0.02] px-4 transition-colors duration-300"
                     style={{
                       borderColor: isHovered ? `${venture.accentColor}65` : undefined,
                     }}
                   >
                     <motion.div
                       animate={
-                        isHovered ? { scale: 1.12, rotate: -4 } : { scale: 1, rotate: 0 }
+                        isHovered ? { scale: 1.06 } : { scale: 1 }
                       }
                       transition={{ type: 'spring', stiffness: 320, damping: 18 }}
                     >
